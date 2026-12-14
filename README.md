@@ -14,6 +14,8 @@ craftsperson carries. Made by gaps inc. Website: [eddeh.app](https://eddeh.app).
 
 Every tool has a hotkey with ⌃⌥ (Control and Option).
 
+### Screenshots
+
 | Tool | Hotkey |
 | --- | --- |
 | Capture an area, a window or a screen, with a history of 30 days | ⌃⌥A, ⌃⌥W, ⌃⌥F, ⌃⌥H |
@@ -21,21 +23,41 @@ Every tool has a hotkey with ⌃⌥ (Control and Option).
 | Copy text from the screen, as Markdown with headings, lists and tables | ⌃⌥T |
 | Mark up a capture: arrows, boxes, circles, pen, text, highlight, blur, crop | |
 | Draw on the screen, as a presenter | ⌃⌥Q |
+
+### Text and typing
+
+| Tool | Hotkey |
+| --- | --- |
 | Clipboard history | ⌃⌥V |
 | Copy and Translate on text selected in any app | ⌃⌥X |
 | Type with your voice: hold fn, speak, let go | fn, ⌃⌥O |
 | Password and passphrase generator | ⌃⌥G |
+
+### Handy tools
+
+| Tool | Hotkey |
+| --- | --- |
 | Color picker with formats and names | ⌃⌥C |
 | Screen ruler | ⌃⌥R |
 | Download a video, its audio or its transcript (yt-dlp) | ⌃⌥Y |
 | Send files to phones and computers nearby (a QR link, or the LocalSend protocol) | ⌃⌥S |
+
+### Windows and the menu bar
+
+| Tool | Hotkey |
+| --- | --- |
 | Snap windows to halves, thirds and quarters; layouts; put windows back when screens change | ⌃⌥ arrows, ⌃⌥↩, ⌃⌥1–9 |
 | Hide menu bar icons, with live copies of the hidden ones | ⌃⌥D |
+
+### Your Mac
+
+| Tool | Hotkey |
+| --- | --- |
 | External monitor brightness (DDC), volume and microphone | ⌃⌥B |
+| Keep the Mac awake, with timers and schedules | ⌃⌥E |
 | CPU, memory, processes, battery health, SSD health | ⌃⌥M |
 | Storage: what takes the space, app by app | |
 | Internet speed test | ⌃⌥K |
-| Keep the Mac awake, with timers and schedules | ⌃⌥E |
 
 Everything runs on the Mac. Text recognition, speech and translation use
 Apple's on-device frameworks; nothing is uploaded.
