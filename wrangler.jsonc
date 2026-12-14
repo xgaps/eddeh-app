@@ -1,0 +1,7 @@
+// Deploys the eddeh.app site (the static files in site/) to Cloudflare.
+// The site is written by scripts/make-site.py; there is no build step.
+{
+  "name": "eddeh",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./site" }
+}

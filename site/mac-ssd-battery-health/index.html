@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check SSD and battery health on your Mac | Eddeh</title>
+<meta name="description" content="Check your Mac&#x27;s SSD health (wear, data written, hours on), free space, the largest folders, and battery maximum capacity, cycle count and charger.">
+<link rel="canonical" href="https://eddeh.app/mac-ssd-battery-health/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eddeh">
+<meta property="og:title" content="Check SSD and battery health on your Mac | Eddeh">
+<meta property="og:description" content="Check your Mac&#x27;s SSD health (wear, data written, hours on), free space, the largest folders, and battery maximum capacity, cycle count and charger.">
+<meta property="og:url" content="https://eddeh.app/mac-ssd-battery-health/">
+<meta property="og:image" content="https://eddeh.app/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SSD and battery health for your Mac", "description": "Check your Mac's SSD health (wear, data written, hours on), free space, the largest folders, and battery maximum capacity, cycle count and charger.", "dateModified": "2026-12-13", "mainEntityOfPage": "https://eddeh.app/mac-ssd-battery-health/", "image": "https://eddeh.app/img/battery.png", "author": {"@type": "Organization", "name": "gaps inc", "url": "https://gapsinc.xyz"}, "publisher": {"@type": "Organization", "name": "gaps inc", "url": "https://gapsinc.xyz"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I check battery health on a MacBook?", "acceptedAnswer": {"@type": "Answer", "text": "Open System Settings, Battery and look at Battery Health. Eddeh shows the same maximum capacity and also the cycle count and charger."}}, {"@type": "Question", "name": "How do I check SSD health on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "macOS doesn't show it. Eddeh reads the drive's health log: life used, data written and hours on."}}, {"@type": "Question", "name": "How do I see what is taking up space on my Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Eddeh's Storage view lists the largest items in your home folder, and you can look inside each."}}, {"@type": "Question", "name": "Does Eddeh delete files?", "acceptedAnswer": {"@type": "Answer", "text": "No. It only shows sizes."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "Storage and battery health", "item": "https://eddeh.app/mac-ssd-battery-health/"}]}</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="Eddeh home">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" width="7" height="7" rx="1.8" fill="#33a6ff"/><rect y="9" width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" y="9" width="7" height="7" rx="1.8" fill="currentColor"/></svg>
+    Eddeh
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a class="by" href="https://gapsinc.xyz">by Gaps Inc</a>
+    <a class="pill dark" href="../#kit">Download</a>
+  </nav>
+</header>
+
+<main class="tool article">
+  <header>
+    <ol class="crumbs"><li><a href="../">Eddeh</a></li><li>Storage and battery health</li></ol>
+    <h1>SSD and battery health for your Mac</h1>
+    <p class="lede">Eddeh shows how worn your Mac&#x27;s SSD is, what takes up the space, and your battery&#x27;s maximum capacity, cycle count and charger. Click Disk or Battery in the Resources tile of Eddeh&#x27;s panel, or open Activity (⌃⌥M) and click Storage or Battery.</p>
+    <p class="lede">These numbers come straight from the drive and the battery, the same ones System Settings and disk tools read, in one place.</p>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="side-box">
+        <p class="side-label">In Eddeh</p><p class="side-name">Storage and battery health</p><p class="keys"><kbd>⌃⌥M</kbd></p><p class="side-card">SSD wear, free space, the largest folders, and battery capacity and cycles.</p>
+        <p><a class="soon" href="../#kit">Download for Mac</a></p>
+        <p class="req">Free, always · macOS 13 or later</p>
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <p class="side-label">On this page</p>
+        <ol>
+        <li><a href="#battery-health">Battery health</a></li>
+        <li><a href="#ssd-health">SSD health</a></li>
+        <li><a href="#what-takes-up-space">What takes up space</a></li>
+        <li><a href="#built-in-ways">Built-in ways</a></li>
+        <li><a href="#questions">Common questions</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <article class="body">
+    <h2 id="battery-health">Battery health</h2>
+    <figure class="shot-app"><img src="../img/battery.png" alt="Eddeh&#x27;s Battery panel with maximum capacity, cycles, charge and charger" width="500" height="353" loading="lazy"><figcaption>Maximum capacity, condition and cycles, then charge, temperature and charger.</figcaption></figure>
+    <div class="table"><table><thead><tr><th>Value</th><th>What it means</th></tr></thead><tbody><tr><td>Maximum capacity</td><td>How much a full charge holds compared with new. Same number as System Settings.</td></tr><tr><td>Cycles</td><td>Full charges used, out of what the battery is rated for (often 1,000).</td></tr><tr><td>Condition</td><td>Normal, or Service Recommended.</td></tr><tr><td>Holds</td><td>The capacity in mAh against its design capacity.</td></tr><tr><td>Charger</td><td>The adapter&#x27;s watts while plugged in.</td></tr></tbody></table></div>
+    <p>Eddeh notes the capacity once a day and draws a trend once there are a few days, so you can see how quickly it falls.</p>
+    <h3>When to replace a battery</h3>
+    <p>Apple designs Mac laptop batteries to keep up to 80% of their original capacity at their rated cycle count. As capacity falls you&#x27;ll notice shorter days, and macOS shows Service Recommended when the battery needs attention.</p>
+    <h2 id="ssd-health">SSD health</h2>
+    <p>Eddeh reads the drive&#x27;s own health log, the same one tools such as smartctl read, without asking for an administrator password.</p>
+    <ul><li>Life used: how much of the drive&#x27;s rated writing endurance is spent.</li><li>Data written: everything ever written to it.</li><li>Powered on: hours the drive has run.</li><li>Temperature, power cycles, unsafe shutdowns and media errors.</li></ul>
+    <p>The drive reads Good, Worn (80% or more of its life used) or Check drive (a warning from the drive itself, media errors, or spare space running low).</p>
+    <h2 id="what-takes-up-space">What takes up space</h2>
+    <p>Storage shows free space the way System Settings counts it, then measures the largest items in your home folder: Desktop, Documents, Downloads, Movies, Music and others, plus hidden folders like caches. Click a folder to look inside it, and go deeper from there. Hover for Show in Finder.</p>
+    <p>Eddeh never deletes anything. It shows you where the space went; you decide what to remove.</p>
+    <h2 id="built-in-ways">Built-in ways</h2>
+    <p>System Settings, General, Storage shows categories and recommendations, and Battery shows battery health. Neither shows SSD wear. Eddeh puts all three together.</p>
+
+    <h2 id="questions">Common questions</h2>
+    <div class="faq">
+      <div><h3>How do I check battery health on a MacBook?</h3><p>Open System Settings, Battery and look at Battery Health. Eddeh shows the same maximum capacity and also the cycle count and charger.</p></div>
+      <div><h3>How do I check SSD health on a Mac?</h3><p>macOS doesn&#x27;t show it. Eddeh reads the drive&#x27;s health log: life used, data written and hours on.</p></div>
+      <div><h3>How do I see what is taking up space on my Mac?</h3><p>Eddeh&#x27;s Storage view lists the largest items in your home folder, and you can look inside each.</p></div>
+      <div><h3>Does Eddeh delete files?</h3><p>No. It only shows sizes.</p></div>
+    </div>
+    </article>
+  </div>
+
+  <section class="keep">
+    <h2>Keep reading</h2>
+    <ul class="cards">
+      <li><a href="../cpu-memory-monitor/"><b>Activity</b><span>CPU, memory, disk, battery and internet at a glance, and every app and process with Quit and Force Quit.</span></a></li>
+      <li><a href="../task-manager-for-mac/"><b>Task Manager for Mac</b><span>The Mac&#x27;s Task Manager is two tools: Force Quit (⌘⌥Esc) for frozen apps and Activity Monitor for what uses your CPU and memory. How to use both.</span></a></li>
+      <li><a href="../keep-mac-awake/"><b>Keep awake</b><span>Keep your Mac from sleeping for a while, while an app runs, or on a schedule.</span></a></li>
+      <li><a href="../internet-speed-test/"><b>Internet speed</b><span>Download, upload and ping from the menu bar, measured with Apple&#x27;s own test.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="../">eddeh.app</a>
+  <span>© 2026 gaps inc</span>
+</footer>
+
+</body>
+</html>

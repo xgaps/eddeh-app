@@ -1,0 +1,43 @@
+# Eddeh
+
+> Eddeh is a Mac menu bar app from gaps inc with many small everyday tools behind one icon: screenshots, text from screen, clipboard history, files sent to any phone or computer on the network, voice typing, video and transcript downloads, a process list with quit and force quit, keep awake, display brightness, volume and microphone mute, menu bar cleanup and more. Its panel opens out of the MacBook's notch or under its menu bar arrow. Nearly every tool has a ⌃⌥ hotkey. It works on the Mac, with no account.
+
+Eddeh is free, always, with every tool included. It is for macOS 13 and later and is coming soon; it is not downloadable yet. The name is Levantine Arabic عدّة (eddeh): a kit of tools. Each page below is an article with steps, tables and common questions. The full text of every page is in [llms-full.txt](https://eddeh.app/llms-full.txt).
+
+## Tools
+
+- [Screenshots](https://eddeh.app/screenshot-app/): Capture an area, a window or the whole screen. Every shot is copied and kept in a history.
+- [Whole web page](https://eddeh.app/full-page-screenshot/): Save a whole scrolling web page as one image, at desktop, tablet or phone width.
+- [Text from the screen](https://eddeh.app/copy-text-from-screen/): Drag over anything on screen and copy its text, with headings, lists and tables kept.
+- [Clipboard history](https://eddeh.app/clipboard-manager/): Everything you copied, searchable. Pin what you use often. Passwords are skipped.
+- [Send files](https://eddeh.app/send-files/): Send files to any phone or computer on your network. They scan a code and download; no app needed.
+- [Type with your voice](https://eddeh.app/voice-typing/): Hold fn, speak, let go. Your words are typed where the cursor is. Recognized on your Mac.
+- [Text actions](https://eddeh.app/translate-selected-text/): Select text in any app and a small bar offers Copy and Translate.
+- [Color picker](https://eddeh.app/color-picker/): Pick any color on screen and copy it as HEX, RGB, HSL or Display P3.
+- [Screen ruler](https://eddeh.app/screen-ruler/): Click two points to measure the distance between them, in points and pixels.
+- [Password generator](https://eddeh.app/password-generator/): A strong password or passphrase on your clipboard with one hotkey, cleared after a minute.
+- [Hidden menu bar icons](https://eddeh.app/hide-menu-bar-icons/): Hide the icons you rarely use and see them as live copies in Eddeh.
+- [Display brightness](https://eddeh.app/external-monitor-brightness/): One slider for every screen, external monitors included, and the brightness keys can follow your pointer.
+- [Volume and microphone](https://eddeh.app/mute-microphone-mac/): A slider for the volume and one for the microphone, each with a mute button.
+- [Keep awake](https://eddeh.app/keep-mac-awake/): Keep your Mac from sleeping for a while, while an app runs, or on a schedule.
+- [Activity](https://eddeh.app/cpu-memory-monitor/): CPU, memory, disk, battery and internet at a glance, and every app and process with Quit and Force Quit.
+- [Storage and battery health](https://eddeh.app/mac-ssd-battery-health/): SSD wear, free space, the largest folders, and battery capacity and cycles.
+- [Internet speed](https://eddeh.app/internet-speed-test/): Download, upload and ping from the menu bar, measured with Apple's own test.
+- [Video and audio download](https://eddeh.app/video-downloader/): Paste a link and save the video, its audio as MP3 or M4A, or a transcript.
+
+## Guides
+
+- [How to take a screenshot on a Mac](https://eddeh.app/how-to-screenshot-on-mac/): Every way to take a screenshot on a Mac: ⌘⇧3, ⌘⇧4, ⌘⇧5, a window, the clipboard, where files go, how to change the format, and what to add for more.
+- [The Snipping Tool for Mac, and what replaces it](https://eddeh.app/snipping-tool-for-mac/): There is no Snipping Tool on a Mac, but every Snipping Tool habit has a Mac shortcut. Here is the Mac version of Win+Shift+S, delays, markup and history.
+- [Task Manager for Mac: Force Quit and Activity Monitor](https://eddeh.app/task-manager-for-mac/): The Mac's Task Manager is two tools: Force Quit (⌘⌥Esc) for frozen apps and Activity Monitor for what uses your CPU and memory. How to use both.
+- [How to get a YouTube transcript](https://eddeh.app/youtube-transcript/): Get the transcript of a YouTube video: the Show transcript button on YouTube, how to copy it without timestamps, and how to save it as a clean text file.
+- [How to see your clipboard history on a Mac](https://eddeh.app/clipboard-history-mac/): A Mac's clipboard keeps one item. How to see what is on it, what newer macOS keeps, and how a clipboard manager gives you searchable copy and paste history.
+- [A Wispr Flow alternative for Mac](https://eddeh.app/wispr-flow-alternative/): A Wispr Flow alternative for Mac: compare macOS Dictation and Eddeh's voice typing, where speech is processed, what each does, and the trade-offs.
+- [Bartender alternatives for hiding menu bar icons](https://eddeh.app/bartender-alternative/): Comparing Bartender alternatives for Mac: Ice, Thaw, Hidden Bar, macOS's own settings and Eddeh, which hides icons and shows them as live copies.
+- [How to check your camera on a Mac before a call](https://eddeh.app/mac-camera-mirror/): See yourself on your Mac's camera before a call: Photo Booth, QuickTime, menu bar mirrors, macOS video effects, and a checklist for light and framing.
+- [The everyday Mac utilities, in one menu bar app](https://eddeh.app/mac-utilities-in-one-app/): The small Mac utilities people install one by one, and how one menu bar app keeps screenshots, clipboard history, a color picker and more together.
+
+## Optional
+
+- [Home page](https://eddeh.app/): all tools by group, with hotkeys
+- [Sitemap](https://eddeh.app/sitemap.xml): every page

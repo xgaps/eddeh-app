@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>Eddeh</string>
+    <key>CFBundleDisplayName</key>
+    <string>Eddeh</string>
+    <key>CFBundleIdentifier</key>
+    <string>app.eddeh.mac</string>
+    <key>CFBundleExecutable</key>
+    <string>Eddeh</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.1.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>13.0</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <!-- Web page capture loads any address typed, http too. -->
+        <key>NSAllowsArbitraryLoadsInWebContent</key>
+        <true/>
+        <!-- Send talks to devices on the local network by their address. -->
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+    </dict>
+    <!-- Send finds devices on the local network and takes files from them. -->
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>Eddeh finds phones and computers on your network to send files to them and receive files from them.</string>
+    <!-- Storage's Largest Files reads the home folder. -->
+    <key>NSDesktopFolderUsageDescription</key>
+    <string>Eddeh looks for large files here to show what takes up space.</string>
+    <key>NSDocumentsFolderUsageDescription</key>
+    <string>Eddeh looks for large files here to show what takes up space.</string>
+    <key>NSDownloadsFolderUsageDescription</key>
+    <string>Eddeh looks for large files here to show what takes up space.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>Eddeh turns your speech into text on this Mac, to type with your voice and to transcribe videos without captions.</string>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>Eddeh scrolls the page you picked in your browser to capture all of it, then puts it back as it was.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Eddeh listens only while you hold fn to type with your voice.</string>
+    <key>NSHumanReadableCopyright</key>
+    <string>© 2026 gaps inc</string>
+</dict>
+</plist>

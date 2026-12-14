@@ -1,0 +1,958 @@
+{
+ "fullAccess": false,
+ "folders": false,
+ "leftOut": [
+  "Desktop",
+  "Docker",
+  "Documents",
+  "Downloads",
+  "Mail",
+  "Photos",
+  "Slack",
+  "Telegram",
+  "Trash",
+  "iPhone and iPad backups"
+ ],
+ "containersLeftOut": true,
+ "files": 1284112,
+ "denied": 41,
+ "seconds": 96.4,
+ "units": 612,
+ "counted": 91098316800,
+ "safe": 45819494400,
+ "items": [
+  {
+   "id": "chrome",
+   "name": "Google Chrome",
+   "group": "apps",
+   "about": "Most of it is what websites stored and Chrome's own cache, kept per profile.",
+   "app": "/Applications/Google Chrome.app",
+   "symbol": null,
+   "folder": false,
+   "path": null,
+   "bytes": 15148646400,
+   "safe": 2949120000,
+   "parts": [
+    {
+     "key": "models",
+     "name": "On-device AI models",
+     "clear": "care",
+     "what": "Models Chrome downloaded for its built-in AI features.",
+     "how": "Chrome downloads them again if a feature needs them.",
+     "bytes": 9830400000,
+     "count": 1,
+     "where": [
+      {
+       "path": "/Users/you/Library/Application Support/Google/Chrome/OptGuideOnDeviceModel",
+       "bytes": 9830400000
+      }
+     ]
+    },
+    {
+     "key": "cache",
+     "name": "Cache",
+     "clear": "safe",
+     "what": "Copies kept to open things faster. The app makes them again when it needs them.",
+     "how": "Chrome › Settings › Privacy › Delete browsing data › Cached images and files.",
+     "bytes": 2949120000,
+     "count": 1,
+     "where": [
+      {
+       "path": "/Users/you/Library/Caches/Google/Chrome",
+       "bytes": 2211840000
+      },
+      {
+       "path": "/Users/you/Library/Application Support/Google/Chrome/Default/Cache",
+       "bytes": 737280000
+      }
+     ]
+    },
+    {
+     "key": "offline",
+     "name": "Offline site files",
+     "clear": "care",
+     "what": "Files websites saved so they open faster and work offline (service workers).",
+     "how": "Clear it in the browser's settings, under cached files or site data.",
+     "bytes": 1228800000,
+     "count": 1,
+     "where": [
+      {
+       "path": "/Users/you/Library/Application Support/Google/Chrome/Default/Service Worker",
+       "bytes": 1228800000
+      }
+     ]
+    },
+    {
+     "key": "webdata",
+     "name": "Website data",
+     "clear": "care",
+     "what": "What websites stored: sign-ins, databases and files for working offline.",
+     "how": "Clear it in the browser's settings. You will be signed out of sites.",
+     "bytes": 491520000,
+     "count": 1,
+     "where": [
+      {
+       "path": "/Users/you/Library/Application Support/Google/Chrome/Default/IndexedDB",
+       "bytes": 491520000
+      }
+     ]
+    },
+    {
+     "key": "extensions",
+     "name": "Extensions",
+     "clear": "keep",
+     "what": "Extensions and what they saved.",
+     "how": "",
+     "bytes": 373555200,
+     "count": 1,
+     "where": [
+      {
+       "path": "/Users/you/Library/Application Support/Google/Chrome/Profile 1/Extensions",
+       "bytes": 373555200
+      }
+     ]
+    },
+    {
+     "key": "profile",
+     "name": "Profiles",
+     "clear": "keep",
+     "what": "History, bookmarks, saved passwords and settings.",
+     "how": "",
+     "bytes": 275251200,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/Library/Application Support/Google/Chrome",
+       "bytes": 275251200
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "home:Projects",
+   "name": "Projects",
+   "group": "files",
+   "about": "A folder in your home.",
+   "app": null,
+   "symbol": null,
+   "folder": true,
+   "path": "/Users/you/Projects",
+   "bytes": 14460518400,
+   "safe": 10813440000,
+   "parts": [
+    {
+     "key": "build",
+     "name": "Build folders",
+     "clear": "safe",
+     "what": "What builds produced inside projects (.build, target, Pods, .next, DerivedData).",
+     "how": "The next build makes them again.",
+     "bytes": 5406720000,
+     "count": 2,
+     "where": [
+      {
+       "path": "/Users/you/Projects/rs/target",
+       "bytes": 4669440000
+      },
+      {
+       "path": "/Users/you/Projects/ios/Pods",
+       "bytes": 737280000
+      }
+     ]
+    },
+    {
+     "key": "node",
+     "name": "node_modules",
+     "clear": "safe",
+     "what": "Packages installed for JavaScript projects.",
+     "how": "npm install (or yarn, pnpm) in a project brings its folder back.",
+     "bytes": 5406720000,
+     "count": 1,
+     "where": [
+      {
+       "path": "/Users/you/Projects/web/node_modules",
+       "bytes": 5406720000
+      }
+     ]
+    },
+    {
+     "key": "venv",
+     "name": "Python environments",
+     "clear": "care",
+     "what": "Virtual environments inside projects (.venv, venv).",
+     "how": "Make one again with the project's requirements.",
+     "bytes": 3450470400,
+     "count": 1,
+     "where": [
+      {
+       "path": "/Users/you/Projects/api/.venv",
+       "bytes": 3450470400
+      }
+     ]
+    },
+    {
+     "key": "files",
+     "name": "Files",
+     "clear": "keep",
+     "what": "Your own files.",
+     "how": "",
+     "bytes": 196608000,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/Projects",
+       "bytes": 196608000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xcode",
+   "name": "Xcode",
+   "group": "developer",
+   "about": "The app is the small part. Simulators, build products and device files add up.",
+   "app": "/Applications/Xcode.app",
+   "symbol": null,
+   "folder": false,
+   "path": null,
+   "bytes": 13290700800,
+   "safe": 9093120000,
+   "parts": [
+    {
+     "key": "derived",
+     "name": "Derived data",
+     "clear": "safe",
+     "what": "Build products and indexes for every project you opened.",
+     "how": "Xcode builds them again. The next build of each project takes longer.",
+     "bytes": 6144000000,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/Library/Developer/Xcode/DerivedData",
+       "bytes": 6144000000
+      }
+     ]
+    },
+    {
+     "key": "simdata",
+     "name": "Simulators",
+     "clear": "care",
+     "what": "Each simulator's apps and data.",
+     "how": "xcrun simctl delete unavailable removes the ones no installed Xcode can run.",
+     "bytes": 4177920000,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/Library/Developer/CoreSimulator/Devices",
+       "bytes": 4177920000
+      }
+     ]
+    },
+    {
+     "key": "devicesupport",
+     "name": "Device support",
+     "clear": "safe",
+     "what": "Symbols copied from each iPhone, iPad or Watch you connected, per OS version.",
+     "how": "Xcode copies them again when you connect a device.",
+     "bytes": 2949120000,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/Library/Developer/Xcode/iOS DeviceSupport",
+       "bytes": 2949120000
+      }
+     ]
+    },
+    {
+     "key": "data",
+     "name": "App data",
+     "clear": "keep",
+     "what": "What the app saved on this Mac: settings, accounts and its own files.",
+     "how": "",
+     "bytes": 19660800,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/Library/Developer/Xcode",
+       "bytes": 19660800
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ai-models",
+   "name": "AI models",
+   "group": "developer",
+   "about": "Models downloaded to run on this Mac.",
+   "app": null,
+   "symbol": "cpu",
+   "folder": false,
+   "path": null,
+   "bytes": 12288000000,
+   "safe": 12288000000,
+   "parts": [
+    {
+     "key": "hf",
+     "name": "Hugging Face and PyTorch",
+     "clear": "safe",
+     "what": "Models and datasets that scripts downloaded.",
+     "how": "They download again when a script asks. huggingface-cli delete-cache picks which to drop.",
+     "bytes": 12288000000,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/.cache/huggingface",
+       "bytes": 12288000000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "python",
+   "name": "Python tools",
+   "group": "developer",
+   "about": "conda, pyenv, pip and uv: environments, Python versions and downloaded packages.",
+   "app": null,
+   "symbol": "shippingbox",
+   "folder": false,
+   "path": null,
+   "bytes": 7618560000,
+   "safe": 2703360000,
+   "parts": [
+    {
+     "key": "envs",
+     "name": "Environments",
+     "clear": "care",
+     "what": "Each environment and the packages in it.",
+     "how": "conda env remove -n NAME for ones you no longer use.",
+     "bytes": 3932160000,
+     "count": 1,
+     "where": [
+      {
+       "path": "/Users/you/miniconda3/envs",
+       "bytes": 3932160000
+      }
+     ]
+    },
+    {
+     "key": "cache",
+     "name": "Package cache",
+     "clear": "safe",
+     "what": "Downloaded packages kept so installs are quick.",
+     "how": "conda clean --all, pip cache purge, uv cache clean.",
+     "bytes": 2703360000,
+     "count": 1,
+     "where": [
+      {
+       "path": "/Users/you/miniconda3/pkgs",
+       "bytes": 1966080000
+      },
+      {
+       "path": "/Users/you/.cache/pip",
+       "bytes": 737280000
+      }
+     ]
+    },
+    {
+     "key": "versions",
+     "name": "Python versions",
+     "clear": "keep",
+     "what": "Installed Pythons and their packages.",
+     "how": "",
+     "bytes": 737280000,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/.local/share/uv",
+       "bytes": 737280000
+      }
+     ]
+    },
+    {
+     "key": "conda",
+     "name": "Base install",
+     "clear": "keep",
+     "what": "conda itself and its base environment.",
+     "how": "",
+     "bytes": 245760000,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/miniconda3",
+       "bytes": 245760000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wallpapers",
+   "name": "Wallpapers and screen savers",
+   "group": "system",
+   "about": "The moving aerial wallpapers are videos, about a gigabyte each.",
+   "app": null,
+   "symbol": "photo.on.rectangle",
+   "folder": false,
+   "path": null,
+   "bytes": 4915200000,
+   "safe": 0,
+   "parts": [
+    {
+     "key": "aerials",
+     "name": "Aerial videos",
+     "clear": "care",
+     "what": "Downloaded aerials.",
+     "how": "System Settings › Wallpaper. Pick a still one and macOS removes aerials it no longer needs.",
+     "bytes": 4915200000,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/Library/Application Support/com.apple.wallpaper",
+       "bytes": 4915200000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "app:com.example.sketchpad",
+   "name": "Sketchpad",
+   "group": "apps",
+   "about": "",
+   "app": "/Applications/Sketchpad.app",
+   "symbol": null,
+   "folder": false,
+   "path": null,
+   "bytes": 4482662400,
+   "safe": 294912000,
+   "parts": [
+    {
+     "key": "app",
+     "name": "The app",
+     "clear": "keep",
+     "what": "The application itself.",
+     "how": "",
+     "bytes": 2221670400,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/Applications/Sketchpad.app",
+       "bytes": 2221670400
+      }
+     ]
+    },
+    {
+     "key": "data",
+     "name": "App data",
+     "clear": "keep",
+     "what": "What the app saved on this Mac: settings, accounts and its own files.",
+     "how": "",
+     "bytes": 1966080000,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/Library/Application Support/com.unknown.vendor.Widget",
+       "bytes": 1966080000
+      }
+     ]
+    },
+    {
+     "key": "cache",
+     "name": "Cache",
+     "clear": "safe",
+     "what": "Copies kept to open things faster. The app makes them again when it needs them.",
+     "how": "",
+     "bytes": 294912000,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/Library/Caches/com.unknown.vendor.Widget",
+       "bytes": 294912000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "node",
+   "name": "Node.js tools",
+   "group": "developer",
+   "about": "npm, yarn, pnpm, bun and deno: downloaded packages and installed Node versions.",
+   "app": null,
+   "symbol": "shippingbox",
+   "folder": false,
+   "path": null,
+   "bytes": 3932160000,
+   "safe": 1720320000,
+   "parts": [
+    {
+     "key": "versions",
+     "name": "Node versions",
+     "clear": "care",
+     "what": "Each installed Node version and its global packages.",
+     "how": "nvm uninstall a version you no longer use.",
+     "bytes": 2211840000,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/.nvm",
+       "bytes": 2211840000
+      }
+     ]
+    },
+    {
+     "key": "cache",
+     "name": "Package cache",
+     "clear": "safe",
+     "what": "Packages kept so installs are quick.",
+     "how": "npm cache clean --force, yarn cache clean, pnpm store prune.",
+     "bytes": 1720320000,
+     "count": 1,
+     "where": [
+      {
+       "path": "/Users/you/.npm",
+       "bytes": 1474560000
+      },
+      {
+       "path": "/Users/you/.nvm/.cache",
+       "bytes": 245760000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spotify",
+   "name": "Spotify",
+   "group": "apps",
+   "about": "Songs it streamed, kept to play again without downloading, and your downloads.",
+   "app": "/Applications/Spotify.app",
+   "symbol": null,
+   "folder": false,
+   "path": null,
+   "bytes": 3686400000,
+   "safe": 3686400000,
+   "parts": [
+    {
+     "key": "cache",
+     "name": "Streaming cache",
+     "clear": "safe",
+     "what": "Copies kept to open things faster. The app makes them again when it needs them.",
+     "how": "Spotify › Settings › Storage › Clear cache.",
+     "bytes": 3686400000,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/Library/Caches/com.spotify.client",
+       "bytes": 3686400000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "movies",
+   "name": "Movies",
+   "group": "files",
+   "about": "",
+   "app": null,
+   "symbol": null,
+   "folder": true,
+   "path": null,
+   "bytes": 2457600000,
+   "safe": 0,
+   "parts": [
+    {
+     "key": "files",
+     "name": "Files",
+     "clear": "keep",
+     "what": "Your own files.",
+     "how": "",
+     "bytes": 2457600000,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/Movies",
+       "bytes": 2457600000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "notion",
+   "name": "Notion",
+   "group": "apps",
+   "about": "A local copy of pages you opened, plus cache.",
+   "app": null,
+   "symbol": null,
+   "folder": false,
+   "path": null,
+   "bytes": 2339635200,
+   "safe": 865075200,
+   "parts": [
+    {
+     "key": "data",
+     "name": "App data",
+     "clear": "keep",
+     "what": "What the app saved on this Mac: settings, accounts and its own files.",
+     "how": "",
+     "bytes": 1474560000,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/Library/Application Support/Notion",
+       "bytes": 1474560000
+      }
+     ]
+    },
+    {
+     "key": "cache",
+     "name": "Cache",
+     "clear": "safe",
+     "what": "Copies kept to open things faster. The app makes them again when it needs them.",
+     "how": "",
+     "bytes": 865075200,
+     "count": 1,
+     "where": [
+      {
+       "path": "/Users/you/Library/Application Support/Notion/Partitions/notion/Cache",
+       "bytes": 865075200
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cloud-drives",
+   "name": "Dropbox, Google Drive, OneDrive",
+   "group": "files",
+   "about": "Copies of cloud files downloaded to this Mac.",
+   "app": null,
+   "symbol": "externaldrive.badge.icloud",
+   "folder": false,
+   "path": null,
+   "bytes": 1720320000,
+   "safe": 0,
+   "parts": [
+    {
+     "key": "cache",
+     "name": "Google Drive cache",
+     "clear": "care",
+     "what": "Files Google Drive streamed or keeps offline.",
+     "how": "Google Drive › Settings, or turn off offline files.",
+     "bytes": 1720320000,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/Library/Application Support/Google/DriveFS",
+       "bytes": 1720320000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slack",
+   "name": "Slack",
+   "group": "apps",
+   "about": "A local copy of your workspaces, plus cache.",
+   "app": "/Applications/Slack.app",
+   "symbol": null,
+   "folder": false,
+   "path": null,
+   "bytes": 1700659200,
+   "safe": 1061683200,
+   "parts": [
+    {
+     "key": "cache",
+     "name": "Cache",
+     "clear": "safe",
+     "what": "Copies kept to open things faster. The app makes them again when it needs them.",
+     "how": "Slack › Help › Troubleshooting › Clear Cache and Restart.",
+     "bytes": 983040000,
+     "count": 1,
+     "where": [
+      {
+       "path": "/Users/you/Library/Application Support/Slack/Cache",
+       "bytes": 983040000
+      }
+     ]
+    },
+    {
+     "key": "store",
+     "name": "Local copy",
+     "clear": "care",
+     "what": "A copy of your account's content kept on this Mac so the app opens fast and works offline.",
+     "how": "It comes back from the service after clearing. You may need to sign in again.",
+     "bytes": 619315200,
+     "count": 1,
+     "where": [
+      {
+       "path": "/Users/you/Library/Application Support/Slack/IndexedDB",
+       "bytes": 619315200
+      }
+     ]
+    },
+    {
+     "key": "logs",
+     "name": "Logs",
+     "clear": "safe",
+     "what": "Notes the app keeps about what it did. Only useful when something goes wrong.",
+     "how": "",
+     "bytes": 78643200,
+     "count": 1,
+     "where": [
+      {
+       "path": "/Users/you/Library/Application Support/Slack/logs",
+       "bytes": 78643200
+      }
+     ]
+    },
+    {
+     "key": "data",
+     "name": "App data",
+     "clear": "keep",
+     "what": "What the app saved on this Mac: settings, accounts and its own files.",
+     "how": "",
+     "bytes": 19660800,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/Library/Application Support/Slack",
+       "bytes": 19660800
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hidden-other",
+   "name": "Hidden folders in your home",
+   "group": "developer",
+   "about": "Folders whose names start with a dot. Terminal tools keep settings and data there.",
+   "app": null,
+   "symbol": "folder.badge.gearshape",
+   "folder": false,
+   "path": null,
+   "bytes": 1277952000,
+   "safe": 0,
+   "parts": [
+    {
+     "key": "b:~/.tool",
+     "name": "~/.tool",
+     "clear": "keep",
+     "what": "",
+     "how": "",
+     "bytes": 1091174400,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/.tool",
+       "bytes": 1091174400
+      }
+     ]
+    },
+    {
+     "key": "b:~/.local/share/tool",
+     "name": "~/.local/share/tool",
+     "clear": "keep",
+     "what": "",
+     "how": "",
+     "bytes": 127795200,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/.local/share/other",
+       "bytes": 127795200
+      }
+     ]
+    },
+    {
+     "key": "b:~/.local",
+     "name": "~/.local",
+     "clear": "keep",
+     "what": "",
+     "how": "",
+     "bytes": 49152000,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/.local",
+       "bytes": 49152000
+      }
+     ]
+    },
+    {
+     "key": "b:~/.zsh_history",
+     "name": "~/.zsh_history",
+     "clear": "keep",
+     "what": "",
+     "how": "",
+     "bytes": 9830400,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/.zsh_history",
+       "bytes": 9830400
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "music",
+   "name": "Music",
+   "group": "files",
+   "about": "Your music library and downloads.",
+   "app": null,
+   "symbol": null,
+   "folder": false,
+   "path": null,
+   "bytes": 1228800000,
+   "safe": 0,
+   "parts": [
+    {
+     "key": "files",
+     "name": "Songs and downloads",
+     "clear": "keep",
+     "what": "Music you added or downloaded.",
+     "how": "",
+     "bytes": 1228800000,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/Music/Music",
+       "bytes": 1228800000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cli-caches",
+   "name": "Command-line caches",
+   "group": "developer",
+   "about": "The ~/.cache folder, where terminal tools keep downloads.",
+   "app": null,
+   "symbol": "terminal",
+   "folder": false,
+   "path": null,
+   "bytes": 196608000,
+   "safe": 196608000,
+   "parts": [
+    {
+     "key": "b:gh",
+     "name": "gh",
+     "clear": "safe",
+     "what": "A tool's downloads. It fetches them again when it needs them.",
+     "how": "",
+     "bytes": 196608000,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/.cache/gh",
+       "bytes": 196608000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pictures",
+   "name": "Pictures",
+   "group": "files",
+   "about": "",
+   "app": null,
+   "symbol": null,
+   "folder": true,
+   "path": null,
+   "bytes": 196608000,
+   "safe": 0,
+   "parts": [
+    {
+     "key": "files",
+     "name": "Files",
+     "clear": "keep",
+     "what": "Your own files.",
+     "how": "",
+     "bytes": 196608000,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/Pictures",
+       "bytes": 196608000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "safari",
+   "name": "Safari",
+   "group": "apps",
+   "about": "History, website data and cache.",
+   "app": "/Applications/Safari.app",
+   "symbol": null,
+   "folder": false,
+   "path": null,
+   "bytes": 147456000,
+   "safe": 147456000,
+   "parts": [
+    {
+     "key": "cache",
+     "name": "Cache",
+     "clear": "safe",
+     "what": "Copies kept to open things faster. The app makes them again when it needs them.",
+     "how": "",
+     "bytes": 147456000,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/Library/Caches/com.apple.Safari",
+       "bytes": 147456000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "docker",
+   "name": "Docker",
+   "group": "developer",
+   "about": "Images, containers and volumes live in one disk image file that grows and rarely shrinks by itself.",
+   "app": "/Applications/Docker.app",
+   "symbol": null,
+   "folder": false,
+   "path": null,
+   "bytes": 9830400,
+   "safe": 0,
+   "parts": [
+    {
+     "key": "data",
+     "name": "App data",
+     "clear": "keep",
+     "what": "What the app saved on this Mac: settings, accounts and its own files.",
+     "how": "",
+     "bytes": 9830400,
+     "count": 0,
+     "where": [
+      {
+       "path": "/Users/you/.docker",
+       "bytes": 9830400
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "disk": {
+  "total": 494384795648,
+  "free": 316686478848,
+  "system": 22600000000,
+  "data": 155098316800
+ }
+}

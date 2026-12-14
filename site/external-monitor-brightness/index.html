@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control external monitor brightness from your Mac | Eddeh</title>
+<meta name="description" content="Change the brightness of an external monitor from your Mac, with a slider or the keyboard brightness keys. Works over DDC with Dell, LG and other displays.">
+<link rel="canonical" href="https://eddeh.app/external-monitor-brightness/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eddeh">
+<meta property="og:title" content="Control external monitor brightness from your Mac | Eddeh">
+<meta property="og:description" content="Change the brightness of an external monitor from your Mac, with a slider or the keyboard brightness keys. Works over DDC with Dell, LG and other displays.">
+<meta property="og:url" content="https://eddeh.app/external-monitor-brightness/">
+<meta property="og:image" content="https://eddeh.app/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Change an external monitor's brightness from your Mac", "description": "Change the brightness of an external monitor from your Mac, with a slider or the keyboard brightness keys. Works over DDC with Dell, LG and other displays.", "dateModified": "2026-12-13", "mainEntityOfPage": "https://eddeh.app/external-monitor-brightness/", "image": "https://eddeh.app/img/tiles-levels.png", "author": {"@type": "Organization", "name": "gaps inc", "url": "https://gapsinc.xyz"}, "publisher": {"@type": "Organization", "name": "gaps inc", "url": "https://gapsinc.xyz"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I change the brightness of an external monitor on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Use the monitor's buttons, or an app that speaks DDC such as Eddeh, which adds a slider and keyboard control."}}, {"@type": "Question", "name": "Why don't my brightness keys work on my external monitor?", "acceptedAnswer": {"@type": "Answer", "text": "macOS only controls Apple displays and a few others. An app like Eddeh sends the change to the monitor over DDC."}}, {"@type": "Question", "name": "Is there a MonitorControl alternative?", "acceptedAnswer": {"@type": "Answer", "text": "Eddeh controls the brightness of external monitors over DDC with a slider and the brightness keys."}}, {"@type": "Question", "name": "Does it work over HDMI?", "acceptedAnswer": {"@type": "Answer", "text": "On most Macs, yes. On the M1 Pro MacBook Pro and M1 Mac mini, the HDMI port doesn't pass DDC; use USB-C."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "Display brightness", "item": "https://eddeh.app/external-monitor-brightness/"}]}</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="Eddeh home">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" width="7" height="7" rx="1.8" fill="#33a6ff"/><rect y="9" width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" y="9" width="7" height="7" rx="1.8" fill="currentColor"/></svg>
+    Eddeh
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a class="by" href="https://gapsinc.xyz">by Gaps Inc</a>
+    <a class="pill dark" href="../#kit">Download</a>
+  </nav>
+</header>
+
+<main class="tool article">
+  <header>
+    <ol class="crumbs"><li><a href="../">Eddeh</a></li><li>Display brightness</li></ol>
+    <h1>Change an external monitor&#x27;s brightness from your Mac</h1>
+    <p class="lede">Your Mac&#x27;s brightness keys ignore most external monitors, which leaves you pressing buttons under the screen. Eddeh gives every display a brightness slider in its panel, beside the volume, and can make the brightness keys work on whichever screen your pointer is on.</p>
+    <p class="lede">It talks to the monitor directly over DDC, the standard most monitors support, so the monitor&#x27;s own backlight changes.</p>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="side-box">
+        <p class="side-label">In Eddeh</p><p class="side-name">Display brightness</p><p class="keys"><kbd>⌃⌥B</kbd></p><p class="side-card">One slider for every screen, external monitors included, and the brightness keys can follow your pointer.</p>
+        <p><a class="soon" href="../#kit">Download for Mac</a></p>
+        <p class="req">Free, always · macOS 13 or later</p>
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <p class="side-label">On this page</p>
+        <ol>
+        <li><a href="#how-to-use-it">How to use it</a></li>
+        <li><a href="#brightness-keys-that-follow-the-pointer">Brightness keys that follow the pointer</a></li>
+        <li><a href="#which-monitors-work">Which monitors work</a></li>
+        <li><a href="#real-brightness-not-a-dimmed-picture">Real brightness, not a dimmed picture</a></li>
+        <li><a href="#other-tools">Other tools</a></li>
+        <li><a href="#questions">Common questions</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <article class="body">
+    <h2 id="how-to-use-it">How to use it</h2>
+    <ol><li>Press ⌃⌥B, or right-click Eddeh&#x27;s arrow in the menu bar.</li><li>Drag the slider beside the screen glyph in the Brightness and sound tile. With two screens, rest the pointer on the tile for the second one. Each slider&#x27;s tooltip names its screen.</li><li>Optional: right-click the tile and turn on the brightness keys for external displays.</li></ol>
+    <figure class="shot-app"><img src="../img/tiles-levels.png" alt="Eddeh&#x27;s panel with the Brightness and sound tile open: a slider for each of two screens, the volume and the microphone" width="500" height="393" loading="lazy"><figcaption>A slider for each screen in the Brightness and sound tile, here with the volume and the microphone.</figcaption></figure>
+    <h2 id="brightness-keys-that-follow-the-pointer">Brightness keys that follow the pointer</h2>
+    <p>With the option on, the brightness keys (F1 and F2) change the screen your pointer is on, in 16 steps, with a small note showing the level. On the built-in screen they work as usual.</p>
+    <h2 id="which-monitors-work">Which monitors work</h2>
+    <p>Most monitors from Dell, LG, Samsung, BenQ, ASUS and others support DDC/CI. It works over USB-C, Thunderbolt and DisplayPort. Some setups block it:</p>
+    <ul><li>The HDMI port on M1 Pro MacBook Pros and the M1 Mac mini doesn&#x27;t pass DDC through. Use USB-C instead.</li><li>Some monitors have DDC/CI turned off in their own menu. Turn it on there.</li><li>Some docks and adapters don&#x27;t pass DDC through.</li></ul>
+    <p>A screen Eddeh can&#x27;t control says so on its row, and its slider is off.</p>
+    <h2 id="real-brightness-not-a-dimmed-picture">Real brightness, not a dimmed picture</h2>
+    <p>Some apps dim an external screen by darkening the picture, which washes out colors. Eddeh changes the monitor&#x27;s own backlight, the same as its buttons, so colors and contrast stay right and the monitor uses less power when dimmer.</p>
+    <h2 id="other-tools">Other tools</h2>
+    <p>MonitorControl and Lunar are well-known apps for this, with more options such as volume and contrast. Eddeh does brightness, in one tile among its other tools, next to <a href="../mute-microphone-mac/">volume and microphone</a>.</p>
+
+    <h2 id="questions">Common questions</h2>
+    <div class="faq">
+      <div><h3>How do I change the brightness of an external monitor on a Mac?</h3><p>Use the monitor&#x27;s buttons, or an app that speaks DDC such as Eddeh, which adds a slider and keyboard control.</p></div>
+      <div><h3>Why don&#x27;t my brightness keys work on my external monitor?</h3><p>macOS only controls Apple displays and a few others. An app like Eddeh sends the change to the monitor over DDC.</p></div>
+      <div><h3>Is there a MonitorControl alternative?</h3><p>Eddeh controls the brightness of external monitors over DDC with a slider and the brightness keys.</p></div>
+      <div><h3>Does it work over HDMI?</h3><p>On most Macs, yes. On the M1 Pro MacBook Pro and M1 Mac mini, the HDMI port doesn&#x27;t pass DDC; use USB-C.</p></div>
+    </div>
+    </article>
+  </div>
+
+  <section class="keep">
+    <h2>Keep reading</h2>
+    <ul class="cards">
+      <li><a href="../keep-mac-awake/"><b>Keep awake</b><span>Keep your Mac from sleeping for a while, while an app runs, or on a schedule.</span></a></li>
+      <li><a href="../hide-menu-bar-icons/"><b>Hidden menu bar icons</b><span>Hide the icons you rarely use and see them as live copies in Eddeh.</span></a></li>
+      <li><a href="../cpu-memory-monitor/"><b>Activity</b><span>CPU, memory, disk, battery and internet at a glance, and every app and process with Quit and Force Quit.</span></a></li>
+      <li><a href="../mac-camera-mirror/"><b>Camera mirror for Mac</b><span>See yourself on your Mac&#x27;s camera before a call: Photo Booth, QuickTime, menu bar mirrors, macOS video effects, and a checklist for light and framing.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="../">eddeh.app</a>
+  <span>© 2026 gaps inc</span>
+</footer>
+
+</body>
+</html>
