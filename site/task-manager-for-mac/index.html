@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task Manager for Mac: force quit and see what is slow | Eddeh</title>
+<meta name="description" content="The Mac&#x27;s Task Manager is two tools: Force Quit (⌘⌥Esc) for frozen apps and Activity Monitor for what uses your CPU and memory. How to use both.">
+<link rel="canonical" href="https://eddeh.app/task-manager-for-mac/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eddeh">
+<meta property="og:title" content="Task Manager for Mac: force quit and see what is slow | Eddeh">
+<meta property="og:description" content="The Mac&#x27;s Task Manager is two tools: Force Quit (⌘⌥Esc) for frozen apps and Activity Monitor for what uses your CPU and memory. How to use both.">
+<meta property="og:url" content="https://eddeh.app/task-manager-for-mac/">
+<meta property="og:image" content="https://eddeh.app/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Task Manager for Mac: Force Quit and Activity Monitor", "description": "The Mac's Task Manager is two tools: Force Quit (⌘⌥Esc) for frozen apps and Activity Monitor for what uses your CPU and memory. How to use both.", "dateModified": "2026-12-13", "mainEntityOfPage": "https://eddeh.app/task-manager-for-mac/", "image": "https://eddeh.app/img/activity.png", "author": {"@type": "Organization", "name": "gaps inc", "url": "https://gapsinc.xyz"}, "publisher": {"@type": "Organization", "name": "gaps inc", "url": "https://gapsinc.xyz"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Ctrl+Alt+Delete on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "⌘⌥Esc. It opens the Force Quit window."}}, {"@type": "Question", "name": "Is there a Task Manager on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Not by that name. Force Quit ends frozen apps and Activity Monitor shows CPU, memory, energy, disk and network use."}}, {"@type": "Question", "name": "How do I see what is slowing down my Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Open Activity Monitor, sort the CPU tab by % CPU, and check Memory Pressure on the Memory tab."}}, {"@type": "Question", "name": "How do I force quit an app that won't close?", "acceptedAnswer": {"@type": "Answer", "text": "Press ⌘⌥Esc, select it and click Force Quit. If even that fails, hold the power button to shut down."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "Task Manager for Mac", "item": "https://eddeh.app/task-manager-for-mac/"}]}</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="Eddeh home">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" width="7" height="7" rx="1.8" fill="#33a6ff"/><rect y="9" width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" y="9" width="7" height="7" rx="1.8" fill="currentColor"/></svg>
+    Eddeh
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a class="by" href="https://gapsinc.xyz">by Gaps Inc</a>
+    <a class="pill dark" href="../#kit">Download</a>
+  </nav>
+</header>
+
+<main class="tool article">
+  <header>
+    <ol class="crumbs"><li><a href="../">Eddeh</a></li><li>Task Manager for Mac</li></ol>
+    <h1>Task Manager for Mac: Force Quit and Activity Monitor</h1>
+    <p class="lede">Press ⌘⌥Esc (Command, Option, Escape). That is the Mac&#x27;s Ctrl+Alt+Delete: a window opens with your apps, and you can force quit the one that froze.</p>
+    <p class="lede">For the rest of what Task Manager does, such as seeing which app uses the CPU or memory, open Activity Monitor. This guide covers both, how to read them, and when to restart instead.</p>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="side-box">
+        <p class="side-label">In Eddeh</p><p class="side-name"><a href="../cpu-memory-monitor/">Activity</a></p><p class="keys"><kbd>⌃⌥M</kbd></p><p class="side-card">CPU, memory, disk, battery and internet at a glance, and every app and process with Quit and Force Quit.</p>
+        <p><a class="soon" href="../#kit">Download for Mac</a></p>
+        <p class="req">Free, always · macOS 13 or later</p>
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <p class="side-label">On this page</p>
+        <ol>
+        <li><a href="#force-quit-when-an-app-freezes">Force Quit: when an app freezes</a></li>
+        <li><a href="#activity-monitor-what-is-using-my-mac">Activity Monitor: what is using my Mac</a></li>
+        <li><a href="#the-same-from-the-menu-bar">The same, from the menu bar</a></li>
+        <li><a href="#when-to-restart-instead">When to restart instead</a></li>
+        <li><a href="#questions">Common questions</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <article class="body">
+    <h2 id="force-quit-when-an-app-freezes">Force Quit: when an app freezes</h2>
+    <ol><li>Press ⌘⌥Esc.</li><li>Select the app that is not responding. Frozen apps are marked &quot;(Not Responding)&quot;.</li><li>Click Force Quit and confirm.</li></ol>
+    <p>Other ways to get there: click the Apple menu and choose Force Quit, or hold Option and right-click the app&#x27;s Dock icon. Force quitting throws away unsaved changes in that app, so give a busy app a minute before you do it.</p>
+    <h2 id="activity-monitor-what-is-using-my-mac">Activity Monitor: what is using my Mac</h2>
+    <p>Open Spotlight with ⌘Space, type Activity Monitor and press Return. It lives in Applications, Utilities. Each tab answers one question:</p>
+    <div class="table"><table><thead><tr><th>Tab</th><th>What it tells you</th></tr></thead><tbody><tr><td>CPU</td><td>Which apps and processes use the processor right now. Sort by % CPU.</td></tr><tr><td>Memory</td><td>How much memory each uses, and Memory Pressure for the whole Mac.</td></tr><tr><td>Energy</td><td>Which apps drain a laptop&#x27;s battery.</td></tr><tr><td>Disk</td><td>What is reading and writing to the drive.</td></tr><tr><td>Network</td><td>What is sending and receiving data.</td></tr></tbody></table></div>
+    <p>To stop a process, select it and click the X button in the toolbar, then Quit or Force Quit.</p>
+    <h3>Reading memory pressure</h3>
+    <p>Macs use free memory as a cache, so a high &quot;Memory Used&quot; number on its own means little. Look at the Memory Pressure graph at the bottom of the Memory tab. Green is fine. Yellow means the Mac is compressing memory to keep up. Red means it is short and slowing down: quit something heavy or restart.</p>
+    <h3>Finding the culprit</h3>
+    <p>Sort the CPU tab by % CPU. A process that stays near the top for minutes while you are doing nothing is the usual suspect. Browsers split into many processes, so one busy tab shows up as a helper process under the browser&#x27;s name.</p>
+    <h2 id="the-same-from-the-menu-bar">The same, from the menu bar</h2>
+    <p>Activity Monitor is a full window you have to open. Eddeh keeps a smaller version one click away: <a href="../cpu-memory-monitor/">Activity</a> (⌃⌥M) shows a live CPU graph, memory with pressure and swap, and every app and process you own, heaviest first.</p>
+    <figure class="shot-app"><img src="../img/activity.png" alt="Eddeh&#x27;s Activity panel with CPU, memory, storage, battery and a list of apps sorted by memory" width="500" height="634" loading="lazy"><figcaption>CPU, memory and every app you run, sorted by CPU or memory.</figcaption></figure>
+    <p>Hover a row to quit it. Nothing stops until you confirm, and Force Quit also ends the helper processes an app started. If a plain Quit doesn&#x27;t work within a few seconds, Eddeh tells you and offers Force Quit.</p>
+    <figure class="shot-app"><img src="../img/activity-quit.png" alt="Eddeh asking to confirm Quit or Force Quit on a process" width="344" height="400" loading="lazy"><figcaption>Every quit asks first: Cancel, Quit or Force Quit.</figcaption></figure>
+    <p>Eddeh also marks apps and processes that are not signed or notarized with a small shield. That doesn&#x27;t mean they are harmful (tools from Homebrew are often unsigned), but it helps you notice something unexpected.</p>
+    <h2 id="when-to-restart-instead">When to restart instead</h2>
+    <p>If many apps are slow, memory pressure stays yellow or red, and quitting the heaviest app doesn&#x27;t help, restart. It clears memory and background processes that grew over weeks. To check whether your drive or battery is the problem, see <a href="../mac-ssd-battery-health/">storage and battery health</a>.</p>
+
+    <h2 id="questions">Common questions</h2>
+    <div class="faq">
+      <div><h3>What is Ctrl+Alt+Delete on a Mac?</h3><p>⌘⌥Esc. It opens the Force Quit window.</p></div>
+      <div><h3>Is there a Task Manager on a Mac?</h3><p>Not by that name. Force Quit ends frozen apps and Activity Monitor shows CPU, memory, energy, disk and network use.</p></div>
+      <div><h3>How do I see what is slowing down my Mac?</h3><p>Open Activity Monitor, sort the CPU tab by % CPU, and check Memory Pressure on the Memory tab.</p></div>
+      <div><h3>How do I force quit an app that won&#x27;t close?</h3><p>Press ⌘⌥Esc, select it and click Force Quit. If even that fails, hold the power button to shut down.</p></div>
+    </div>
+    </article>
+  </div>
+
+  <section class="keep">
+    <h2>Keep reading</h2>
+    <ul class="cards">
+      <li><a href="../cpu-memory-monitor/"><b>Activity</b><span>CPU, memory, disk, battery and internet at a glance, and every app and process with Quit and Force Quit.</span></a></li>
+      <li><a href="../mac-ssd-battery-health/"><b>Storage and battery health</b><span>SSD wear, free space, the largest folders, and battery capacity and cycles.</span></a></li>
+      <li><a href="../snipping-tool-for-mac/"><b>Snipping Tool for Mac</b><span>There is no Snipping Tool on a Mac, but every Snipping Tool habit has a Mac shortcut. Here is the Mac version of Win+Shift+S, delays, markup and history.</span></a></li>
+      <li><a href="../keep-mac-awake/"><b>Keep awake</b><span>Keep your Mac from sleeping for a while, while an app runs, or on a schedule.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="../">eddeh.app</a>
+  <span>© 2026 gaps inc</span>
+</footer>
+
+</body>
+</html>

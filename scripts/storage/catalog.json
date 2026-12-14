@@ -1,0 +1,1048 @@
+{
+  "note": "What Storage knows about where space goes. Edit here, then run scripts/storage/make-catalog.py to write Sources/Eddeh/Tools/Storage/StorageCatalogData.swift. scripts/storage/scan.py reads this file as it is.",
+
+  "groups": [
+    {"id": "apps", "name": "Apps"},
+    {"id": "developer", "name": "Developer"},
+    {"id": "files", "name": "Your files"},
+    {"id": "system", "name": "macOS"},
+    {"id": "other", "name": "Other"}
+  ],
+
+  "words": {
+    "left": "Nothing in Applications has this name. It may be left from an app you removed, or belong to a helper of another app.",
+    "appFolder": "A folder in Applications."
+  },
+
+  "categories": {
+    "business": "A business app.", "developer-tools": "A developer tool.", "education": "An education app.",
+    "entertainment": "An entertainment app.", "finance": "A finance app.", "games": "A game.",
+    "graphics-design": "A graphics and design app.", "healthcare-fitness": "A health and fitness app.",
+    "lifestyle": "A lifestyle app.", "medical": "A medical app.", "music": "A music app.", "news": "A news app.",
+    "photography": "A photo app.", "productivity": "A productivity app.", "reference": "A reference app.",
+    "social-networking": "A chat and social app.", "sports": "A sports app.", "travel": "A travel app.",
+    "utilities": "A utility.", "video": "A video app.", "weather": "A weather app."
+  },
+
+  "categoryGroups": {"developer-tools": "developer"},
+
+  "kinds": {
+    "app": {"name": "The app", "clear": "keep", "what": "The application itself."},
+    "appfiles": {"name": "Other files in its folder", "clear": "keep", "what": "What sits in its folder in Applications besides the apps: game data, plug-ins, presets, installers."},
+    "data": {"name": "App data", "clear": "keep", "what": "What the app saved on this Mac: settings, accounts and its own files."},
+    "cache": {"name": "Cache", "clear": "safe", "what": "Copies kept to open things faster. The app makes them again when it needs them."},
+    "logs": {"name": "Logs", "clear": "safe", "what": "Notes the app keeps about what it did. Only useful when something goes wrong."},
+    "crash": {"name": "Crash reports", "clear": "safe", "what": "Reports saved when the app crashed."},
+    "updates": {"name": "Updates", "clear": "safe", "what": "Downloaded updates and older versions kept after updating."},
+    "profile": {"name": "Profiles", "clear": "keep", "what": "History, bookmarks, saved passwords and settings."},
+    "webdata": {"name": "Website data", "clear": "care", "what": "What websites stored: sign-ins, databases and files for working offline.", "how": "Clear it in the browser's settings. You will be signed out of sites."},
+    "offline": {"name": "Offline site files", "clear": "care", "what": "Files websites saved so they open faster and work offline (service workers).", "how": "Clear it in the browser's settings, under cached files or site data."},
+    "extensions": {"name": "Extensions", "clear": "keep", "what": "Extensions and what they saved."},
+    "store": {"name": "Local copy", "clear": "care", "what": "A copy of your account's content kept on this Mac so the app opens fast and works offline.", "how": "It comes back from the service after clearing. You may need to sign in again."},
+    "models": {"name": "AI models", "clear": "care", "what": "Models downloaded to run on this Mac.", "how": "They download again when a feature needs them."},
+    "media": {"name": "Photos and videos in chats", "clear": "keep", "what": "Media sent and received in your conversations."},
+    "node": {"name": "node_modules", "clear": "safe", "recentDays": "7", "what": "Packages installed for JavaScript projects.", "how": "npm install (or yarn, pnpm) in a project brings its folder back."},
+    "venv": {"name": "Python environments", "clear": "care", "recentDays": "7", "what": "Virtual environments inside projects (.venv, venv).", "how": "Make one again with the project's requirements."},
+    "build": {"name": "Build folders", "clear": "safe", "recentDays": "7", "what": "What builds produced inside projects (.build, target, Pods, .next, DerivedData).", "how": "The next build makes them again."},
+    "workspace": {"name": "Per-project data", "clear": "care", "what": "What extensions keep for each folder you opened: indexes, chat history, caches.", "how": "Folders in workspaceStorage for projects you no longer open can go."},
+    "history": {"name": "Local history", "clear": "care", "what": "Earlier versions of files you edited, kept for Timeline.", "how": "Command Palette › Local History: Delete All."},
+    "files": {"name": "Files", "clear": "keep", "what": "Your own files."},
+    "games": {"name": "Games", "clear": "care", "what": "Installed games.", "how": "Uninstall a game in its launcher."},
+    "vm": {"name": "Machines", "clear": "care", "what": "Each virtual machine's disk: a whole computer stored as files.", "how": "Delete a machine in its app."},
+    "vmdisk": {"name": "Disk image", "clear": "care", "what": "Images, containers and volumes.", "how": "Remove what you no longer use with the tool's own prune command."},
+    "downloaded": {"name": "Downloaded files", "clear": "care", "what": "Files kept here as well as in the cloud.", "how": "Right-click one in Finder and make it online-only."},
+    "projects": {"name": "Projects", "clear": "keep", "what": "Your own projects."},
+    "versions": {"name": "Installed versions", "clear": "care", "what": "Each installed version of the tool.", "how": "Uninstall the versions you no longer use with the tool's own command."},
+    "books": {"name": "Downloaded books", "clear": "care", "what": "Books kept on this Mac to read offline.", "how": "Remove the download in the app. The book stays in your library."},
+    "offlinemedia": {"name": "Downloads", "clear": "care", "what": "Music, films or episodes downloaded to play offline.", "how": "Remove downloads in the app."},
+    "agentversions": {"name": "Agent versions", "clear": "care", "what": "Each installed version of the coding agent. It keeps a few after updating.", "how": "Older versions are removed by the agent's own updates."},
+    "installers": {"name": "Installers", "clear": "care", "what": "Disk images and packages that install an app (.dmg, .pkg, .xip, .iso).", "how": "Once the app is installed, its installer can go. You can download it again."},
+    "olddownloads": {"name": "Not changed in 3 months", "clear": "care", "what": "Files and folders in Downloads that haven't changed for over 90 days. Most are kept by accident.", "how": "Look through them in Finder: sort by Date Added."}
+  },
+
+  "rules": {
+    "chromium": [
+      ["*/Service Worker", "offline"],
+      ["*/IndexedDB", "webdata"], ["*/Local Storage", "webdata"], ["*/Session Storage", "webdata"],
+      ["*/File System", "webdata"], ["*/WebStorage", "webdata"], ["*/Storage", "webdata"],
+      ["*/databases", "webdata"], ["*/blob_storage", "webdata"], ["*/shared_proto_db", "webdata"],
+      ["*/Extensions", "extensions"], ["*/Local Extension Settings", "extensions"],
+      ["*/Sync Extension Settings", "extensions"], ["*/Extension State", "extensions"],
+      ["*/Extension Rules", "extensions"], ["*/Extension Scripts", "extensions"],
+      ["*/Cache", "cache"], ["*/Code Cache", "cache"], ["*/GPUCache", "cache"], ["*/DawnCache", "cache"],
+      ["*/DawnGraphiteCache", "cache"], ["*/DawnWebGPUCache", "cache"], ["*/Application Cache", "cache"],
+      ["*/Media Cache", "cache"], ["*/optimization_guide*", "models"],
+      ["GrShaderCache", "cache"], ["ShaderCache", "cache"], ["GraphiteDawnCache", "cache"],
+      ["component_crx_cache", "cache"], ["extensions_crx_cache", "cache"], ["BrowserMetrics*", "cache"],
+      ["Safe Browsing", "cache"], ["Crashpad", "crash"],
+      ["OptGuideOnDeviceModel", "models"], ["optimization_guide_model_store", "models"],
+      ["Service Worker", "offline"], ["IndexedDB", "webdata"], ["Local Storage", "webdata"],
+      ["Session Storage", "webdata"], ["File System", "webdata"], ["WebStorage", "webdata"],
+      ["databases", "webdata"], ["blob_storage", "webdata"],
+      ["Extensions", "extensions"], ["Local Extension Settings", "extensions"],
+      ["Cache", "cache"], ["Code Cache", "cache"], ["GPUCache", "cache"], ["DawnCache", "cache"],
+      ["DawnGraphiteCache", "cache"], ["DawnWebGPUCache", "cache"]
+    ],
+    "gecko": [
+      ["Profiles/*/storage", "webdata"], ["Profiles/*/extensions", "extensions"], ["Crash Reports", "crash"]
+    ],
+    "electron": [
+      ["Cache", "cache"], ["Code Cache", "cache"], ["GPUCache", "cache"], ["DawnCache", "cache"],
+      ["DawnGraphiteCache", "cache"], ["DawnWebGPUCache", "cache"], ["CachedData", "cache"],
+      ["CachedExtensionVSIXs", "cache"], ["CachedProfilesData", "cache"], ["Service Worker", "cache"],
+      ["component_crx_cache", "cache"], ["ShaderCache", "cache"], ["GrShaderCache", "cache"],
+      ["IndexedDB", "store"], ["Local Storage", "store"], ["Session Storage", "store"],
+      ["WebStorage", "store"], ["blob_storage", "store"], ["databases", "store"],
+      ["logs", "logs"], ["Logs", "logs"], ["Crashpad", "crash"], ["sentry", "crash"],
+      ["Partitions/*/Cache", "cache"], ["Partitions/*/Code Cache", "cache"], ["Partitions/*/GPUCache", "cache"],
+      ["Partitions/*/Service Worker", "cache"], ["Partitions/*/IndexedDB", "store"],
+      ["Partitions/*/Local Storage", "store"]
+    ],
+    "container": [
+      ["Data/Library/Caches", "cache"], ["Data/Library/Logs", "logs"], ["Data/tmp", "cache"],
+      ["Data/Library/Application Support/*/Cache", "cache"],
+      ["Data/Library/Application Support/*/Code Cache", "cache"],
+      ["Data/Library/Application Support/*/GPUCache", "cache"],
+      ["Data/Library/Application Support/*/Service Worker", "cache"],
+      ["Data/Library/Application Support/*/IndexedDB", "store"],
+      ["Data/Library/Application Support/*/Local Storage", "store"],
+      ["Data/Library/Application Support/*/logs", "logs"]
+    ],
+    "vscode": [
+      ["User/workspaceStorage", "workspace"], ["User/globalStorage", "extensions"], ["User/History", "history"]
+    ],
+    "groupContainer": [
+      ["Library/Caches", "cache"], ["Library/Logs", "logs"]
+    ],
+    "projects": [
+      ["**/node_modules", "node"],
+      ["**/.venv", "venv", "child:pyvenv.cfg"], ["**/venv", "venv", "child:pyvenv.cfg"],
+      ["**/.build", "build"], ["**/Pods", "build", "sibling:Podfile"],
+      ["**/target", "build", "sibling:Cargo.toml|buildtag"], ["**/.next", "build"], ["**/.turbo", "build"],
+      ["**/DerivedData", "build"], ["**/.gradle", "build"]
+    ],
+    "downloads": [
+      ["*.dmg", "installers"], ["*.pkg", "installers"], ["*.mpkg", "installers"], ["*.xip", "installers"], ["*.iso", "installers"],
+      ["*", "olddownloads", "older:90"]
+    ]
+  },
+
+  "roots": [
+    {"path": "/Applications", "type": "apps"},
+    {"path": "~/Applications", "type": "apps"},
+    {"path": "~/Library/Application Support", "type": "appdata", "kind": "data", "rules": "electron",
+     "skipWithoutFullAccess": ["AddressBook", "CallHistoryDB", "CallHistoryTransactions", "MobileSync",
+       "com.apple.TCC", "com.apple.sharedfilelist", "Knowledge", "FileProvider", "CloudDocs", "FaceTime",
+       "DifferentialPrivacy", "com.apple.avfoundation", "iCloud", "Quick Look", "com.apple.ProtectedCloudStorage"]},
+    {"path": "~/Library/Caches", "type": "appdata", "kind": "cache"},
+    {"path": "~/Library/Containers", "type": "appdata", "kind": "data", "rules": "container", "fullAccess": true},
+    {"path": "~/Library/Group Containers", "type": "appdata", "kind": "data", "rules": "groupContainer", "fullAccess": true},
+    {"path": "~/Library/Logs", "type": "appdata", "kind": "logs"},
+    {"path": "~/Library/HTTPStorages", "type": "appdata", "kind": "cache"},
+    {"path": "~/Library/WebKit", "type": "appdata", "kind": "cache"},
+    {"path": "~/Library/Saved Application State", "type": "appdata", "kind": "cache"},
+    {"path": "/Library/Application Support", "type": "appdata", "kind": "data"},
+    {"path": "/Library/Caches", "type": "appdata", "kind": "cache"},
+    {"path": "/Library/Logs", "type": "appdata", "kind": "logs"},
+    {"path": "~/.cache", "type": "bucket", "item": "cli-caches"},
+    {"path": "~/.local/share", "type": "bucket", "item": "hidden-other"},
+    {"path": "~/.config", "type": "bucket", "item": "hidden-other"},
+    {"path": "~/Library/Developer", "type": "bucket", "item": "developer-other"},
+    {"path": "~/Library", "type": "bucket", "item": "library-other", "fullAccess": true},
+    {"path": "/Library", "type": "bucket", "item": "system-library"},
+    {"path": "/Users/Shared", "type": "bucket", "item": "shared"},
+    {"path": "/usr/local", "type": "bucket", "item": "usr-local"},
+    {"path": "~", "type": "home"}
+  ],
+
+  "items": [
+    {"id": "chrome", "name": "Google Chrome", "group": "apps", "bundles": ["com.google.Chrome"], "names": ["Google Chrome", "Chrome"],
+     "about": "Most of it is what websites stored and Chrome's own cache, kept per profile.",
+     "places": [
+       {"path": "~/Library/Application Support/Google/Chrome", "kind": "profile", "rules": "chromium"},
+       {"path": "~/Library/Caches/Google/Chrome", "kind": "cache"},
+       {"path": "~/Library/Application Support/Google/GoogleUpdater", "kind": "updates"},
+       {"path": "~/Library/Google", "kind": "updates"}
+     ],
+     "kinds": {
+       "cache": {"how": "Chrome › Settings › Privacy › Delete browsing data › Cached images and files."},
+       "models": {"name": "On-device AI models", "clear": "care", "what": "Models Chrome downloaded for its built-in AI features.", "how": "Chrome downloads them again if a feature needs them."}
+     }},
+    {"id": "edge", "name": "Microsoft Edge", "group": "apps", "bundles": ["com.microsoft.edgemac"], "names": ["Microsoft Edge"],
+     "about": "Website data and cache, kept per profile.",
+     "places": [
+       {"path": "~/Library/Application Support/Microsoft Edge", "kind": "profile", "rules": "chromium"},
+       {"path": "~/Library/Caches/Microsoft Edge", "kind": "cache"}
+     ]},
+    {"id": "brave", "name": "Brave", "group": "apps", "bundles": ["com.brave.Browser"], "names": ["Brave Browser"],
+     "about": "Website data and cache, kept per profile.",
+     "places": [
+       {"path": "~/Library/Application Support/BraveSoftware/Brave-Browser", "kind": "profile", "rules": "chromium"},
+       {"path": "~/Library/Caches/BraveSoftware/Brave-Browser", "kind": "cache"}
+     ]},
+    {"id": "arc", "name": "Arc", "group": "apps", "bundles": ["company.thebrowser.Browser"], "names": ["Arc"],
+     "about": "Website data and cache, kept per profile.",
+     "places": [
+       {"path": "~/Library/Application Support/Arc/User Data", "kind": "profile", "rules": "chromium"},
+       {"path": "~/Library/Application Support/Arc", "kind": "data"},
+       {"path": "~/Library/Caches/Arc", "kind": "cache"}
+     ]},
+    {"id": "firefox", "name": "Firefox", "group": "apps", "bundles": ["org.mozilla.firefox"], "names": ["Firefox", "Mozilla"],
+     "about": "Website data and cache, kept per profile.",
+     "places": [
+       {"path": "~/Library/Application Support/Firefox", "kind": "profile",
+        "rules": "gecko"},
+       {"path": "~/Library/Caches/Firefox", "kind": "cache"}
+     ]},
+    {"id": "safari", "name": "Safari", "group": "apps", "bundles": ["com.apple.Safari"], "names": ["Safari"],
+     "about": "History, website data and cache.",
+     "places": [
+       {"path": "~/Library/Safari", "kind": "profile", "fullAccess": true},
+       {"path": "~/Library/Containers/com.apple.Safari", "kind": "webdata", "fullAccess": true,
+        "rules": [["Data/Library/Caches", "cache"], ["Data/Library/WebKit", "webdata"]]},
+       {"path": "~/Library/Caches/com.apple.Safari", "kind": "cache"}
+     ],
+     "kinds": {"webdata": {"how": "Safari › Settings › Privacy › Manage Website Data."}}},
+    {"id": "opera", "name": "Opera", "group": "apps", "bundles": ["com.operasoftware.Opera", "com.operasoftware.OperaGX"], "names": ["Opera", "Opera GX"],
+     "about": "Website data and cache.",
+     "places": [
+       {"path": "~/Library/Application Support/com.operasoftware.Opera", "kind": "profile", "rules": "chromium"},
+       {"path": "~/Library/Application Support/com.operasoftware.OperaGX", "kind": "profile", "rules": "chromium"},
+       {"path": "~/Library/Caches/com.operasoftware.Opera", "kind": "cache"},
+       {"path": "~/Library/Caches/com.operasoftware.OperaGX", "kind": "cache"}
+     ]},
+    {"id": "vivaldi", "name": "Vivaldi", "group": "apps", "bundles": ["com.vivaldi.Vivaldi"], "names": ["Vivaldi"],
+     "about": "Website data and cache, kept per profile.",
+     "places": [
+       {"path": "~/Library/Application Support/Vivaldi", "kind": "profile", "rules": "chromium"},
+       {"path": "~/Library/Caches/Vivaldi", "kind": "cache"}
+     ]},
+    {"id": "chromium", "name": "Chromium", "group": "apps", "bundles": ["org.chromium.Chromium"], "names": ["Chromium"],
+     "about": "Website data and cache, kept per profile.",
+     "places": [
+       {"path": "~/Library/Application Support/Chromium", "kind": "profile", "rules": "chromium"},
+       {"path": "~/Library/Caches/Chromium", "kind": "cache"}
+     ]},
+    {"id": "dia", "name": "Dia", "group": "apps", "bundles": ["company.thebrowser.dia"], "names": ["Dia"],
+     "about": "Website data and cache, kept per profile.",
+     "places": [
+       {"path": "~/Library/Application Support/Dia/User Data", "kind": "profile", "rules": "chromium"},
+       {"path": "~/Library/Application Support/Dia", "kind": "data"},
+       {"path": "~/Library/Caches/Dia", "kind": "cache"}
+     ]},
+    {"id": "comet", "name": "Comet", "group": "apps", "bundles": ["ai.perplexity.comet"], "names": ["Comet"],
+     "about": "Website data and cache, kept per profile.",
+     "places": [
+       {"path": "~/Library/Application Support/Comet", "kind": "profile", "rules": "chromium"},
+       {"path": "~/Library/Caches/Comet", "kind": "cache"}
+     ]},
+    {"id": "atlas", "name": "ChatGPT Atlas", "group": "apps", "bundles": ["com.openai.atlas"], "names": ["ChatGPT Atlas"],
+     "about": "Website data and cache.",
+     "places": [{"path": "~/Library/Application Support/com.openai.atlas", "kind": "profile", "rules": "chromium"}]},
+    {"id": "duckduckgo", "name": "DuckDuckGo", "group": "apps", "bundles": ["com.duckduckgo.macos.browser", "com.duckduckgo.mobile.ios"], "names": ["DuckDuckGo"],
+     "about": "History, website data and cache.",
+     "places": [{"path": "~/Library/Containers/com.duckduckgo.macos.browser", "kind": "webdata", "rules": "container", "fullAccess": true}]},
+    {"id": "orion", "name": "Orion", "group": "apps", "bundles": ["com.kagi.kagimacOS"], "names": ["Orion"],
+     "about": "History, website data and extensions.",
+     "places": [{"path": "~/Library/Application Support/Orion", "kind": "profile"}]},
+    {"id": "zen", "name": "Zen", "group": "apps", "bundles": ["app.zen-browser.zen"], "names": ["zen", "Zen Browser"],
+     "about": "Website data and cache, kept per profile.",
+     "places": [
+       {"path": "~/Library/Application Support/zen", "kind": "profile", "rules": "gecko"},
+       {"path": "~/Library/Caches/zen", "kind": "cache"}
+     ]},
+    {"id": "librewolf", "name": "LibreWolf", "group": "apps", "bundles": ["io.gitlab.librewolf-community"], "names": ["LibreWolf"],
+     "about": "Website data and cache, kept per profile.",
+     "places": [
+       {"path": "~/Library/Application Support/librewolf", "kind": "profile", "rules": "gecko"},
+       {"path": "~/Library/Caches/librewolf", "kind": "cache"}
+     ]},
+    {"id": "tor", "name": "Tor Browser", "group": "apps", "bundles": ["org.torproject.torbrowser"], "names": ["Tor Browser", "TorBrowser-Data"],
+     "about": "The browser's own data. It keeps no history between sessions.",
+     "places": [{"path": "~/Library/Application Support/TorBrowser-Data", "kind": "profile"}]},
+
+    {"id": "slack", "name": "Slack", "group": "apps", "bundles": ["com.tinyspeck.slackmacgap"], "names": ["Slack"],
+     "about": "A local copy of your workspaces, plus cache.",
+     "places": [
+       {"path": "~/Library/Application Support/Slack", "kind": "data", "rules": "electron"},
+       {"path": "~/Library/Containers/com.tinyspeck.slackmacgap", "kind": "data", "rules": "container", "fullAccess": true}
+     ],
+     "kinds": {"cache": {"how": "Slack › Help › Troubleshooting › Clear Cache and Restart."}}},
+    {"id": "discord", "name": "Discord", "group": "apps", "bundles": ["com.hnc.Discord"], "names": ["Discord"],
+     "about": "Mostly cache of images and media you scrolled past.",
+     "places": [{"path": "~/Library/Application Support/discord", "kind": "data", "rules": "electron"}]},
+    {"id": "teams", "name": "Microsoft Teams", "group": "apps", "bundles": ["com.microsoft.teams2", "com.microsoft.teams"], "names": ["Microsoft Teams"],
+     "about": "A local copy of chats and files, plus cache.",
+     "places": [
+       {"path": "~/Library/Containers/com.microsoft.teams2", "kind": "data", "rules": "container", "fullAccess": true},
+       {"path": "~/Library/Group Containers/UBF8T346G9.com.microsoft.teams", "kind": "data", "rules": "groupContainer", "fullAccess": true},
+       {"path": "~/Library/Application Support/Microsoft/Teams", "kind": "data", "rules": "electron"}
+     ]},
+    {"id": "zoom", "name": "Zoom", "group": "apps", "bundles": ["us.zoom.xos"], "names": ["zoom.us", "Zoom"],
+     "about": "Settings and cached data. Recordings are in Documents › Zoom.",
+     "places": [{"path": "~/Library/Application Support/zoom.us", "kind": "data", "rules": [["AutoUpdater", "updates"], ["data", "data"]]}]},
+    {"id": "whatsapp", "name": "WhatsApp", "group": "apps", "bundles": ["net.whatsapp.WhatsApp"], "names": ["WhatsApp"],
+     "about": "Your chats and the photos and videos in them.",
+     "places": [
+       {"path": "~/Library/Group Containers/group.net.whatsapp.WhatsApp.shared", "kind": "data", "fullAccess": true,
+        "rules": [["Message/Media", "media"], ["Library/Caches", "cache"]]},
+       {"path": "~/Library/Containers/net.whatsapp.WhatsApp", "kind": "data", "rules": "container", "fullAccess": true}
+     ],
+     "kinds": {"media": {"clear": "care", "how": "WhatsApp › Settings › Storage and Data › Manage Storage."}}},
+    {"id": "telegram", "name": "Telegram", "group": "apps", "bundles": ["ru.keepcoder.Telegram", "org.telegram.desktop"], "names": ["Telegram"],
+     "about": "Mostly media it downloaded from your chats. It stays in the cloud too.",
+     "places": [
+       {"path": "~/Library/Group Containers/*.ru.keepcoder.Telegram", "kind": "data", "fullAccess": true,
+        "rules": [["*/account-*/postbox/media", "tgmedia"]]},
+       {"path": "~/Library/Application Support/Telegram Desktop", "kind": "data", "rules": [["tdata/user_data", "tgmedia"]]}
+     ],
+     "kinds": {"tgmedia": {"name": "Downloaded media", "clear": "care", "what": "Photos, videos and files from chats, kept so they open at once.", "how": "Telegram › Settings › Data and Storage › Storage Usage › Clear."}}},
+    {"id": "signal", "name": "Signal", "group": "apps", "bundles": ["org.whispersystems.signal-desktop"], "names": ["Signal"],
+     "about": "Your messages and attachments. They exist only on your devices.",
+     "places": [{"path": "~/Library/Application Support/Signal", "kind": "data",
+                 "rules": [["attachments.noindex", "media"], ["Cache", "cache"], ["Code Cache", "cache"], ["GPUCache", "cache"], ["logs", "logs"]]}]},
+    {"id": "wechat", "name": "WeChat", "group": "apps", "bundles": ["com.tencent.xinWeChat"], "names": ["WeChat"],
+     "about": "Your chats and the photos, videos and files sent in them. WeChat keeps them on your devices, not on a server.",
+     "places": [{"path": "~/Library/Containers/com.tencent.xinWeChat", "kind": "chats", "rules": "container", "fullAccess": true}],
+     "kinds": {"chats": {"name": "Chats and files", "clear": "keep", "what": "Messages and everything sent and received in them.", "how": "WeChat's own settings have a storage page that clears cache and old files chat by chat."}}},
+    {"id": "qq", "name": "QQ", "group": "apps", "bundles": ["com.tencent.qq"], "names": ["QQ"],
+     "about": "Your chats and the files sent in them.",
+     "places": [{"path": "~/Library/Containers/com.tencent.qq", "kind": "data", "rules": "container", "fullAccess": true}]},
+    {"id": "line", "name": "LINE", "group": "apps", "bundles": ["jp.naver.line.mac"], "names": ["LINE"],
+     "about": "Your chats and the photos and files in them.",
+     "places": [{"path": "~/Library/Containers/jp.naver.line.mac", "kind": "data", "rules": "container", "fullAccess": true}]},
+    {"id": "kakaotalk", "name": "KakaoTalk", "group": "apps", "bundles": ["com.kakao.KakaoTalkMac"], "names": ["KakaoTalk"],
+     "about": "Your chats and the photos and files in them.",
+     "places": [{"path": "~/Library/Containers/com.kakao.KakaoTalkMac", "kind": "data", "rules": "container", "fullAccess": true}]},
+    {"id": "viber", "name": "Viber", "group": "apps", "bundles": ["com.viber.osx"], "names": ["Viber", "ViberPC"],
+     "about": "Your chats and the photos and files in them."},
+    {"id": "messenger", "name": "Messenger", "group": "apps", "bundles": ["com.facebook.archon", "com.facebook.archon.developerID"], "names": ["Messenger"],
+     "about": "A local copy of your chats, plus cache."},
+    {"id": "skype", "name": "Skype", "group": "apps", "bundles": ["com.skype.skype"], "names": ["Skype", "Skype for Desktop"],
+     "about": "A local copy of your chats, plus cache. Skype itself closed in 2025."},
+    {"id": "webex", "name": "Webex", "group": "apps", "bundles": ["Cisco-Systems.Spark", "com.webex.meetingmanager", "com.cisco.webexmeetingsapp"],
+     "names": ["Webex", "Cisco Spark", "Webex Meetings", "WebEx Folder"],
+     "about": "A local copy of chats and meetings, plus cache."},
+    {"id": "element", "name": "Element", "group": "apps", "bundles": ["im.riot.app"], "names": ["Element", "Riot"],
+     "about": "A local copy of your rooms, plus cache."},
+    {"id": "lark", "name": "Lark and Feishu", "group": "apps", "bundles": ["com.electron.lark", "com.bytedance.macos.feishu"], "names": ["Lark", "Feishu", "LarkShell"],
+     "about": "A local copy of chats and documents, plus cache."},
+    {"id": "dingtalk", "name": "DingTalk", "group": "apps", "bundles": ["com.alibaba.DingTalkMac"], "names": ["DingTalk", "DingTalkMac"],
+     "about": "A local copy of chats and files, plus cache."},
+    {"id": "loom", "name": "Loom", "group": "apps", "bundles": ["com.loom.desktop"], "names": ["Loom"],
+     "about": "Recordings waiting to upload, plus cache."},
+    {"id": "messages", "name": "Messages", "group": "apps", "bundles": ["com.apple.MobileSMS"], "names": ["Messages"],
+     "about": "Your conversations and everything sent in them.",
+     "places": [{"path": "~/Library/Messages", "kind": "data", "fullAccess": true, "rules": [["Attachments", "media"]]}],
+     "kinds": {"media": {"clear": "care", "how": "System Settings › General › Storage › Messages lists the largest attachments."}}},
+    {"id": "mail", "name": "Mail", "group": "apps", "bundles": ["com.apple.mail"], "names": ["Mail"],
+     "about": "Messages and attachments downloaded from your accounts.",
+     "places": [
+       {"path": "~/Library/Mail", "kind": "store", "fullAccess": true},
+       {"path": "~/Library/Containers/com.apple.mail", "kind": "data", "fullAccess": true,
+        "rules": [["Data/Library/Mail Downloads", "maildl"], ["Data/Library/Caches", "cache"]]}
+     ],
+     "kinds": {
+       "store": {"name": "Downloaded mail", "what": "Messages and attachments kept on this Mac. They stay on the mail server too.", "how": "Mail › Settings › Accounts › Download Attachments: Recent or None."},
+       "maildl": {"name": "Opened attachments", "clear": "safe", "what": "Copies of attachments you opened from Mail."}
+     }},
+    {"id": "thunderbird", "name": "Thunderbird", "group": "apps", "bundles": ["org.mozilla.thunderbird"], "names": ["Thunderbird"],
+     "about": "Messages and attachments downloaded from your accounts.",
+     "places": [
+       {"path": "~/Library/Thunderbird", "kind": "store", "rules": [["Crash Reports", "crash"]]},
+       {"path": "~/Library/Caches/Thunderbird", "kind": "cache"}
+     ],
+     "kinds": {"store": {"name": "Downloaded mail", "what": "Messages and attachments kept on this Mac, plus your settings. IMAP mail stays on the server too.", "how": "Account Settings › Synchronization & Storage sets how much each account keeps here."}}},
+    {"id": "office", "name": "Microsoft Office", "group": "apps",
+     "bundles": ["com.microsoft.Word", "com.microsoft.Excel", "com.microsoft.Powerpoint", "com.microsoft.Outlook", "com.microsoft.onenote.mac", "com.microsoft.autoupdate2"],
+     "names": ["Microsoft", "Microsoft Office", "Microsoft AutoUpdate"],
+     "about": "Word, Excel, PowerPoint, Outlook and OneNote, and the data they share. Outlook's mail is usually the large part.",
+     "places": [
+       {"path": "~/Library/Group Containers/UBF8T346G9.Office", "kind": "data", "fullAccess": true,
+        "rules": [["Outlook", "olmail"], ["Library/Caches", "cache"], ["Library/Logs", "logs"]]},
+       {"path": "~/Library/Group Containers/UBF8T346G9.ms", "kind": "data", "fullAccess": true},
+       {"path": "~/Library/Group Containers/UBF8T346G9.OfficeOsfWebHost", "kind": "cache", "fullAccess": true}
+     ],
+     "kinds": {
+       "app": {"name": "The apps", "what": "Word, Excel, PowerPoint, Outlook and OneNote themselves."},
+       "olmail": {"name": "Outlook mail", "clear": "keep", "what": "Messages, attachments and calendars Outlook keeps on this Mac. Folders under On My Computer exist only here."}
+     }},
+    {"id": "spotify", "name": "Spotify", "group": "apps", "bundles": ["com.spotify.client"], "names": ["Spotify"],
+     "about": "Songs it streamed, kept to play again without downloading, and your downloads.",
+     "places": [
+       {"path": "~/Library/Caches/com.spotify.client", "kind": "cache"},
+       {"path": "~/Library/Application Support/Spotify", "kind": "data", "rules": [["PersistentCache", "spdl"]]}
+     ],
+     "kinds": {
+       "cache": {"name": "Streaming cache", "how": "Spotify › Settings › Storage › Clear cache."},
+       "spdl": {"name": "Downloads", "clear": "care", "what": "Music and podcasts downloaded to play offline.", "how": "Remove downloads in Spotify."}
+     }},
+
+    {"id": "photos", "name": "Photos", "group": "files", "bundles": ["com.apple.Photos"], "names": ["Photos"],
+     "about": "Your photo library.",
+     "places": [{"path": "~/Pictures/*.photoslibrary", "kind": "data", "fullAccess": true,
+                 "rules": [["originals", "originals"], ["Masters", "originals"], ["resources/derivatives", "previews"], ["resources/renders", "previews"]]}],
+     "kinds": {
+       "originals": {"name": "Photos and videos", "clear": "care", "what": "The originals.", "how": "With iCloud Photos on, Photos › Settings › iCloud › Optimize Mac Storage keeps small versions here."},
+       "previews": {"name": "Previews and edits", "clear": "keep", "what": "Thumbnails and edited versions Photos made."},
+       "data": {"name": "Library data", "what": "The library's database, faces and search index."}
+     }},
+    {"id": "music", "name": "Music", "group": "files", "bundles": ["com.apple.Music"], "names": ["Music"],
+     "about": "Your music library and downloads.",
+     "places": [
+       {"path": "~/Music/Music", "kind": "files"},
+       {"path": "~/Music/iTunes", "kind": "files"},
+       {"path": "~/Library/Caches/com.apple.Music", "kind": "cache"}
+     ],
+     "kinds": {"files": {"name": "Songs and downloads", "what": "Music you added or downloaded."}}},
+    {"id": "podcasts", "name": "Podcasts", "group": "apps", "bundles": ["com.apple.podcasts"], "names": ["Podcasts"],
+     "about": "Downloaded episodes.",
+     "places": [{"path": "~/Library/Group Containers/*.groups.com.apple.podcasts", "kind": "episodes", "fullAccess": true}],
+     "kinds": {"episodes": {"name": "Episodes", "clear": "care", "what": "Episodes downloaded to play offline.", "how": "Podcasts › Settings › Remove Played Downloads."}}},
+    {"id": "tv", "name": "TV", "group": "files", "bundles": ["com.apple.TV"], "symbol": "tv",
+     "about": "Films and shows downloaded in the TV app.",
+     "places": [{"path": "~/Movies/TV", "kind": "offlinemedia"}]},
+    {"id": "books", "name": "Books", "group": "files", "bundles": ["com.apple.iBooksX", "com.apple.BKAgentService"], "symbol": "book",
+     "about": "Books and audiobooks downloaded in the Books app.",
+     "places": [
+       {"path": "~/Library/Containers/com.apple.BKAgentService", "kind": "books", "fullAccess": true},
+       {"path": "~/Library/Containers/com.apple.iBooksX", "kind": "data", "rules": "container", "fullAccess": true}
+     ]},
+    {"id": "notes", "name": "Notes", "group": "files", "bundles": ["com.apple.Notes"], "symbol": "note.text",
+     "about": "Your notes and what is attached to them.",
+     "places": [{"path": "~/Library/Group Containers/group.com.apple.notes", "kind": "data", "fullAccess": true}],
+     "kinds": {"data": {"name": "Notes and attachments", "what": "Your notes, with their photos, scans and files."}}},
+    {"id": "voice-memos", "name": "Voice Memos", "group": "files", "bundles": ["com.apple.VoiceMemos"], "symbol": "waveform",
+     "about": "Your recordings.",
+     "places": [{"path": "~/Library/Group Containers/group.com.apple.VoiceMemos.shared", "kind": "recordings", "fullAccess": true}],
+     "kinds": {"recordings": {"name": "Recordings", "clear": "keep", "what": "Your voice memos."}}},
+    {"id": "kindle", "name": "Kindle", "group": "apps", "bundles": ["com.amazon.Lassen", "com.amazon.Kindle"], "names": ["Kindle"],
+     "about": "Books downloaded to read offline.",
+     "places": [
+       {"path": "~/Library/Containers/com.amazon.Lassen", "kind": "books", "rules": "container", "fullAccess": true},
+       {"path": "~/Library/Containers/com.amazon.Kindle", "kind": "books", "rules": "container", "fullAccess": true}
+     ]},
+    {"id": "plex", "name": "Plex", "group": "apps", "bundles": ["com.plexapp.plexmediaserver", "tv.plex.desktop", "tv.plex.plexamp"],
+     "names": ["Plex", "Plex Media Server", "PlexMediaServer", "Plexamp"],
+     "about": "Artwork, previews and cache for your media library. The films and music are wherever you keep them.",
+     "places": [{"path": "~/Library/Application Support/Plex Media Server", "kind": "data",
+                 "rules": [["Cache", "cache"], ["Logs", "logs"], ["Crash Reports", "crash"], ["Metadata", "plexart"], ["Media", "plexart"]]}],
+     "kinds": {"plexart": {"name": "Artwork and previews", "clear": "care", "what": "Posters, thumbnails and preview images Plex made for your library.", "how": "Plex makes them again when it scans the library, which takes a while."}}},
+    {"id": "obs", "name": "OBS", "group": "apps", "bundles": ["com.obsproject.obs-studio"], "names": ["OBS", "obs-studio"],
+     "about": "Settings, scenes and plug-ins. Recordings go to Movies unless you chose another folder."},
+    {"id": "davinci", "name": "DaVinci Resolve", "group": "apps",
+     "bundles": ["com.blackmagic-design.DaVinciResolve", "com.blackmagic-design.DaVinciResolveLite"], "names": ["DaVinci Resolve", "Blackmagic Design"],
+     "about": "Render cache and project databases. Your footage is wherever you keep it.",
+     "places": [
+       {"path": "~/Movies/CacheClip", "kind": "rendercache"},
+       {"path": "~/Movies/.gallery", "kind": "data"},
+       {"path": "~/Library/Application Support/Blackmagic Design", "kind": "data"},
+       {"path": "/Library/Application Support/Blackmagic Design", "kind": "data"}
+     ],
+     "kinds": {
+       "rendercache": {"name": "Render cache", "clear": "safe", "what": "Frames Resolve rendered ahead so playback is smooth.", "how": "Resolve › Playback › Delete Render Cache. It renders again when needed."},
+       "data": {"name": "Projects and settings", "what": "Project databases, stills and settings."}
+     }},
+    {"id": "capcut", "name": "CapCut", "group": "apps", "bundles": ["com.lemon.lvoverseas"], "names": ["CapCut"],
+     "about": "Your drafts and the media CapCut copied for them.",
+     "places": [{"path": "~/Movies/CapCut", "kind": "projects", "rules": [["User Data/Cache", "cache"]]}],
+     "kinds": {"projects": {"name": "Drafts", "what": "Your projects and their media."}}},
+    {"id": "ableton", "name": "Ableton Live", "group": "apps", "bundles": ["com.ableton.live"], "names": ["Ableton"],
+     "about": "Packs, the user library and caches. Your projects are wherever you saved them.",
+     "places": [{"path": "~/Music/Ableton", "kind": "sounds"}],
+     "kinds": {"sounds": {"name": "Packs and user library", "clear": "keep", "what": "Sounds, instruments and presets."}}},
+    {"id": "audio-plugins", "name": "Audio plug-ins and sounds", "group": "apps", "symbol": "waveform",
+     "names": ["Native Instruments", "Avid", "Waves", "iZotope", "Arturia", "Steinberg", "Spitfire Audio"],
+     "about": "Instruments, effects and sample libraries that music apps share.",
+     "places": [
+       {"path": "/Library/Audio", "kind": "plugins"},
+       {"path": "~/Library/Audio", "kind": "plugins"},
+       {"path": "/Users/Shared/Native Instruments", "kind": "plugins"}
+     ],
+     "kinds": {"plugins": {"name": "Plug-ins and samples", "clear": "keep", "what": "Installed by music apps and plug-in makers."}}},
+    {"id": "garageband", "name": "GarageBand and Logic sounds", "group": "apps", "bundles": ["com.apple.garageband10", "com.apple.logic10"], "symbol": "pianokeys",
+     "about": "Instruments and loops for GarageBand and Logic.",
+     "places": [
+       {"path": "/Library/Application Support/GarageBand", "kind": "sounds"},
+       {"path": "/Library/Application Support/Logic", "kind": "sounds"},
+       {"path": "/Library/Audio/Apple Loops", "kind": "sounds"}
+     ],
+     "kinds": {"sounds": {"name": "Sound library", "clear": "care", "what": "Instruments, loops and lessons.", "how": "System Settings › General › Storage › Music Creation › Remove."}}},
+    {"id": "video-projects", "name": "Video projects", "group": "files", "bundles": ["com.apple.FinalCut", "com.apple.iMovieApp"], "symbol": "film",
+     "about": "Final Cut and iMovie libraries.",
+     "places": [
+       {"path": "~/Movies/*.fcpbundle", "kind": "files"},
+       {"path": "~/Movies/*.imovielibrary", "kind": "files"},
+       {"path": "~/Movies/Final Cut Backups.localized", "kind": "fcbackups"},
+       {"path": "~/Movies/Final Cut Backups", "kind": "fcbackups"}
+     ],
+     "kinds": {
+       "files": {"name": "Libraries", "what": "Your projects and the media inside them."},
+       "fcbackups": {"name": "Library backups", "clear": "care", "what": "Copies of each library's database that Final Cut saves by itself. They hold no media.", "how": "Old ones can go. Final Cut keeps making new ones."}
+     }},
+    {"id": "backups", "name": "iPhone and iPad backups", "group": "files", "symbol": "iphone",
+     "about": "Backups made to this Mac.",
+     "places": [
+       {"path": "~/Library/Application Support/MobileSync", "kind": "backups", "fullAccess": true},
+       {"path": "~/Library/iTunes", "kind": "ipsw"}
+     ],
+     "kinds": {
+       "backups": {"name": "Backups", "clear": "care", "what": "Full copies of your devices.", "how": "System Settings › General › Storage › iOS Files, or Finder › your iPhone › Manage Backups."},
+       "ipsw": {"name": "iPhone software updates", "clear": "safe", "what": "Update files downloaded to install on an iPhone or iPad.", "how": "They download again if you update a device through the Mac."}
+     }},
+    {"id": "icloud", "name": "iCloud Drive", "group": "files", "symbol": "icloud",
+     "about": "Copies of iCloud files downloaded to this Mac.",
+     "places": [{"path": "~/Library/Mobile Documents", "kind": "downloaded", "fullAccess": true}],
+     "kinds": {"downloaded": {"name": "Downloaded files", "clear": "care", "what": "Files kept here as well as in iCloud.", "how": "Right-click one in Finder › Remove Download. It stays in iCloud."}}},
+    {"id": "dropbox", "name": "Dropbox", "group": "files", "bundles": ["com.getdropbox.dropbox"], "names": ["Dropbox"],
+     "about": "Copies of your Dropbox files kept on this Mac.",
+     "places": [
+       {"path": "~/Library/CloudStorage/Dropbox*", "kind": "downloaded", "fullAccess": true, "rules": [[".dropbox.cache", "cache"]]},
+       {"path": "~/Library/Application Support/Dropbox", "kind": "data"},
+       {"path": "~/Library/Dropbox", "kind": "data"},
+       {"path": "~/.dropbox", "kind": "data"}
+     ]},
+    {"id": "google-drive", "name": "Google Drive", "group": "files", "bundles": ["com.google.drivefs"], "names": ["Google Drive"],
+     "about": "Copies of your Google Drive files kept on this Mac.",
+     "places": [
+       {"path": "~/Library/CloudStorage/GoogleDrive*", "kind": "downloaded", "fullAccess": true},
+       {"path": "~/Library/Application Support/Google/DriveFS", "kind": "drivecache"}
+     ],
+     "kinds": {"drivecache": {"name": "Streamed and offline files", "clear": "care", "what": "Files Google Drive streamed or keeps for offline use.", "how": "Turn off offline for folders you don't need. Don't delete the folder while Drive is syncing."}}},
+    {"id": "onedrive", "name": "OneDrive", "group": "files", "bundles": ["com.microsoft.OneDrive", "com.microsoft.OneDrive-mac"], "names": ["OneDrive"],
+     "about": "Copies of your OneDrive files kept on this Mac.",
+     "places": [
+       {"path": "~/Library/CloudStorage/OneDrive*", "kind": "downloaded", "fullAccess": true},
+       {"path": "~/Library/Group Containers/UBF8T346G9.OneDriveStandaloneSuite", "kind": "data", "rules": "groupContainer", "fullAccess": true},
+       {"path": "~/Library/Group Containers/UBF8T346G9.OneDriveSyncClientSuite", "kind": "data", "rules": "groupContainer", "fullAccess": true}
+     ],
+     "kinds": {"downloaded": {"how": "Right-click one in Finder › Free Up Space. It stays in OneDrive."}}},
+    {"id": "box", "name": "Box", "group": "files", "bundles": ["com.box.desktop"], "names": ["Box"],
+     "about": "Copies of your Box files kept on this Mac.",
+     "places": [{"path": "~/Library/CloudStorage/Box*", "kind": "downloaded", "fullAccess": true}]},
+    {"id": "cloud-drives", "name": "Other cloud drives", "group": "files", "symbol": "externaldrive.badge.icloud",
+     "about": "Copies of cloud files kept on this Mac: Proton Drive, pCloud, Nextcloud and other drives that show in Finder's sidebar.",
+     "places": [{"path": "~/Library/CloudStorage", "kind": "downloaded", "fullAccess": true}]},
+    {"id": "trash", "name": "Trash", "group": "files", "symbol": "trash",
+     "about": "Things you deleted that are still on the disk.",
+     "places": [{"path": "~/.Trash", "kind": "trash", "fullAccess": true}],
+     "kinds": {"trash": {"name": "In the Trash", "clear": "safe", "what": "Deleted items, kept until the Trash is emptied.", "how": "Finder › Empty Trash."}}},
+
+    {"id": "xcode", "name": "Xcode", "group": "developer", "bundles": ["com.apple.dt.Xcode"], "names": ["Xcode"],
+     "about": "The app is the small part. Simulators, build products and device files add up.",
+     "places": [
+       {"path": "~/Library/Developer/Xcode/DerivedData", "kind": "derived", "rules": [["*", "derived"]]},
+       {"path": "~/Library/Developer/Xcode/Archives", "kind": "archives"},
+       {"path": "~/Library/Developer/Xcode/* DeviceSupport", "kind": "devicesupport"},
+       {"path": "~/Library/Developer/Xcode", "kind": "data", "rules": [["DocumentationCache", "cache"], ["DocumentationIndex", "cache"]]},
+       {"path": "~/Library/Developer/CoreSimulator/Devices", "kind": "simdata", "rules": [["*-*-*-*-*", "simdata"]]},
+       {"path": "~/Library/Developer/CoreSimulator/Caches", "kind": "cache"},
+       {"path": "~/Library/Developer/CoreSimulator", "kind": "simdata"},
+       {"path": "~/Library/Developer/XCPGDevices", "kind": "previews"},
+       {"path": "~/Library/Developer/XCTestDevices", "kind": "simdata", "rules": [["*-*-*-*-*", "simdata"]]},
+       {"path": "/Library/Developer/CoreSimulator", "kind": "runtimes"},
+       {"path": "/Library/Developer/CommandLineTools", "kind": "clt"},
+       {"path": "~/Library/Caches/org.swift.swiftpm", "kind": "cache"},
+       {"path": "~/Library/org.swift.swiftpm", "kind": "cache"},
+       {"path": "~/Library/Caches/org.carthage.CarthageKit", "kind": "cache"},
+       {"path": "~/Library/Logs/CoreSimulator", "kind": "logs"}
+     ],
+     "kinds": {
+       "derived": {"name": "Derived data", "clear": "safe", "recentDays": "7", "what": "Build products and indexes for every project you opened.", "how": "Xcode builds them again. The next build of each project takes longer."},
+       "archives": {"name": "Archives", "clear": "care", "what": "Builds you archived to ship or share.", "how": "Xcode › Window › Organizer. Keep the ones for versions still in use: they hold the crash symbols."},
+       "devicesupport": {"name": "Device support", "clear": "safe", "what": "Symbols copied from each iPhone, iPad or Watch you connected, per OS version.", "how": "Xcode copies them again when you connect a device."},
+       "simdata": {"name": "Simulators", "clear": "care", "what": "Each simulator's apps and data.", "how": "xcrun simctl delete unavailable removes the ones no installed Xcode can run."},
+       "previews": {"name": "Preview simulators", "clear": "safe", "what": "Simulators SwiftUI previews run in.", "how": "xcrun simctl --set previews delete all"},
+       "runtimes": {"name": "Simulator systems", "clear": "care", "what": "The iOS, watchOS, tvOS and visionOS versions simulators run.", "how": "Xcode › Settings › Components."},
+       "clt": {"name": "Command Line Tools", "clear": "keep", "what": "Compilers and git for the terminal."}
+     }},
+    {"id": "docker", "name": "Docker", "group": "developer", "bundles": ["com.docker.docker"], "names": ["Docker", "Docker Desktop"],
+     "about": "Images, containers and volumes live in one disk image file that grows and rarely shrinks by itself.",
+     "places": [
+       {"path": "~/Library/Containers/com.docker.docker", "kind": "data", "fullAccess": true,
+        "rules": [["Data/vms", "dockerdisk"], ["Data/log", "logs"]]},
+       {"path": "~/Library/Group Containers/group.com.docker", "kind": "data", "fullAccess": true},
+       {"path": "~/.docker", "kind": "data"}
+     ],
+     "kinds": {"dockerdisk": {"name": "Disk image", "clear": "care", "what": "Images, containers, volumes and build cache.", "how": "docker system prune removes what nothing uses. Docker Desktop › Troubleshoot › Clean / Purge data empties it."}}},
+    {"id": "orbstack", "name": "OrbStack", "group": "developer", "bundles": ["dev.kdrag0n.MacVirt"], "names": ["OrbStack"],
+     "about": "Containers, images and Linux machines.",
+     "places": [
+       {"path": "~/Library/Group Containers/*.dev.orbstack", "kind": "vmdisk", "fullAccess": true},
+       {"path": "~/.orbstack", "kind": "data"}
+     ],
+     "kinds": {"vmdisk": {"name": "Disk image", "clear": "care", "what": "Images, containers, volumes and machines.", "how": "docker system prune, or remove machines in OrbStack."}}},
+    {"id": "colima", "name": "Colima and Lima", "group": "developer", "symbol": "shippingbox",
+     "about": "Linux machines that run containers.",
+     "places": [{"path": "~/.colima", "kind": "vmdisk"}, {"path": "~/.lima", "kind": "vmdisk"}],
+     "kinds": {"vmdisk": {"name": "Machine disks", "clear": "care", "what": "Each machine's disk with its images and containers.", "how": "colima delete, or limactl delete."}}},
+    {"id": "parallels", "name": "Parallels Desktop", "group": "apps",
+     "bundles": ["com.parallels.desktop.console", "com.parallels.desktop.appstore"], "names": ["Parallels", "Parallels Desktop"],
+     "about": "Each virtual machine is one large file that grows as the system inside it fills up.",
+     "places": [
+       {"path": "~/Parallels", "kind": "vm"},
+       {"path": "/Users/Shared/Parallels", "kind": "vm"},
+       {"path": "~/Library/Parallels", "kind": "data"},
+       {"path": "~/Library/Group Containers/*.com.parallels.desktop.appstore", "kind": "vm", "fullAccess": true}
+     ],
+     "kinds": {"vm": {"how": "Parallels › File › Free Up Disk Space, or remove a machine in Control Center."}}},
+    {"id": "vmware", "name": "VMware Fusion", "group": "apps", "bundles": ["com.vmware.fusion"], "names": ["VMware Fusion"],
+     "about": "Each virtual machine is a bundle that grows as the system inside it fills up.",
+     "places": [{"path": "~/Virtual Machines.localized", "kind": "vm"}, {"path": "~/Virtual Machines", "kind": "vm"}]},
+    {"id": "virtualbox", "name": "VirtualBox", "group": "apps", "bundles": ["org.virtualbox.app.VirtualBox"], "names": ["VirtualBox"],
+     "about": "Virtual machines and their disks.",
+     "places": [{"path": "~/VirtualBox VMs", "kind": "vm"}]},
+    {"id": "utm", "name": "UTM", "group": "apps", "bundles": ["com.utmapp.UTM"], "names": ["UTM"],
+     "about": "Virtual machines and their disks.",
+     "places": [{"path": "~/Library/Containers/com.utmapp.UTM", "kind": "vm", "rules": "container", "fullAccess": true}]},
+    {"id": "wine", "name": "CrossOver and Whisky", "group": "apps", "bundles": ["com.codeweavers.CrossOver", "com.isaacmarovitz.Whisky"], "names": ["CrossOver", "Whisky"],
+     "about": "Windows apps and games, each set in a bottle: a Windows drive stored as a folder.",
+     "places": [
+       {"path": "~/Library/Application Support/CrossOver", "kind": "data", "rules": [["Bottles", "bottles"]]},
+       {"path": "~/Library/Containers/com.isaacmarovitz.Whisky", "kind": "bottles", "rules": "container", "fullAccess": true}
+     ],
+     "kinds": {"bottles": {"name": "Bottles", "clear": "care", "what": "Each bottle holds the Windows apps and games installed in it.", "how": "Delete a bottle in the app."}}},
+    {"id": "vagrant", "name": "Vagrant", "group": "developer", "symbol": "shippingbox",
+     "about": "Downloaded boxes: the base images machines are made from.",
+     "places": [{"path": "~/.vagrant.d", "kind": "boxes"}],
+     "kinds": {"boxes": {"name": "Boxes", "clear": "care", "what": "Base images.", "how": "vagrant box list, then vagrant box remove NAME."}}},
+    {"id": "podman", "name": "Podman", "group": "developer", "bundles": ["io.podman_desktop.PodmanDesktop"], "names": ["Podman Desktop"], "symbol": "shippingbox",
+     "about": "The Linux machine that runs your containers, with its images.",
+     "places": [{"path": "~/.local/share/containers", "kind": "vmdisk"}, {"path": "~/.config/containers", "kind": "data"}],
+     "kinds": {"vmdisk": {"name": "Machine disks", "how": "podman system prune, or podman machine rm."}}},
+    {"id": "rancher", "name": "Rancher Desktop", "group": "developer", "bundles": ["io.rancherdesktop.app"], "names": ["Rancher Desktop", "rancher-desktop"],
+     "about": "The Linux machine that runs your containers, with its images.",
+     "places": [
+       {"path": "~/Library/Application Support/rancher-desktop", "kind": "data", "rules": [["lima", "vmdisk"]]},
+       {"path": "~/Library/Caches/rancher-desktop", "kind": "cache"},
+       {"path": "~/.rd", "kind": "data"}
+     ],
+     "kinds": {"vmdisk": {"name": "Machine disk", "how": "Rancher Desktop › Troubleshooting › Reset Kubernetes or Factory Reset."}}},
+    {"id": "kubernetes", "name": "Kubernetes tools", "group": "developer", "symbol": "shippingbox",
+     "about": "minikube's machines and kubectl's caches.",
+     "places": [
+       {"path": "~/.minikube", "kind": "cluster"},
+       {"path": "~/.kube", "kind": "data", "rules": [["cache", "cache"], ["http-cache", "cache"]]}
+     ],
+     "kinds": {"cluster": {"name": "minikube", "clear": "care", "what": "Each cluster's machine and the images in it.", "how": "minikube delete --all"}}},
+    {"id": "android", "name": "Android Studio", "group": "developer", "bundles": ["com.google.android.studio"], "names": ["Android Studio"],
+     "about": "The SDK and emulators outweigh the app.",
+     "places": [
+       {"path": "~/Library/Android/sdk", "kind": "sdk", "rules": [["system-images", "emuimg"]]},
+       {"path": "~/.android", "kind": "data", "rules": [["avd", "avd"], ["cache", "cache"]]},
+       {"path": "~/Library/Application Support/Google/AndroidStudio*", "kind": "data"},
+       {"path": "~/Library/Caches/Google/AndroidStudio*", "kind": "cache"}
+     ],
+     "kinds": {
+       "sdk": {"name": "SDK", "clear": "keep", "what": "Platforms and build tools."},
+       "emuimg": {"name": "Emulator systems", "clear": "care", "what": "The Android versions emulators run.", "how": "Android Studio › SDK Manager."},
+       "avd": {"name": "Emulators", "clear": "care", "what": "Each virtual device and its data.", "how": "Android Studio › Device Manager."}
+     }},
+    {"id": "gradle", "name": "Gradle and Maven", "group": "developer", "symbol": "shippingbox",
+     "about": "Downloaded libraries and build caches for Java, Kotlin, Scala and Android.",
+     "places": [
+       {"path": "~/.gradle", "kind": "data", "rules": [["caches", "cache"], ["wrapper", "cache"], ["daemon", "logs"]]},
+       {"path": "~/.m2", "kind": "cache"},
+       {"path": "~/.konan", "kind": "cache"},
+       {"path": "~/.ivy2", "kind": "cache"},
+       {"path": "~/.sbt", "kind": "cache"},
+       {"path": "~/Library/Caches/Coursier", "kind": "cache"}
+     ],
+     "kinds": {"cache": {"name": "Downloaded libraries", "how": "The next build downloads what it needs."}}},
+    {"id": "homebrew", "name": "Homebrew", "group": "developer", "symbol": "shippingbox",
+     "about": "Tools and apps installed with brew.",
+     "places": [
+       {"path": "/opt/homebrew", "kind": "brew", "rules": [["var", "brewvar"]]},
+       {"path": "/usr/local/Homebrew", "kind": "brew"},
+       {"path": "/usr/local/Cellar", "kind": "brew"},
+       {"path": "~/Library/Caches/Homebrew", "kind": "cache"}
+     ],
+     "kinds": {
+       "brew": {"name": "Installed packages", "clear": "keep", "what": "Everything brew installed."},
+       "brewvar": {"name": "Service data", "clear": "keep", "what": "What services installed with brew store, such as local databases and their logs."},
+       "cache": {"name": "Downloads", "how": "brew cleanup"}
+     }},
+    {"id": "node", "name": "Node.js tools", "group": "developer", "symbol": "shippingbox",
+     "about": "npm, yarn, pnpm, bun and deno: downloaded packages and installed Node versions.",
+     "places": [
+       {"path": "~/.npm", "kind": "cache"},
+       {"path": "~/Library/Caches/Yarn", "kind": "cache"},
+       {"path": "~/.yarn", "kind": "cache"},
+       {"path": "~/Library/pnpm", "kind": "cache"},
+       {"path": "~/Library/Caches/pnpm", "kind": "cache"},
+       {"path": "~/.bun", "kind": "data", "rules": [["install/cache", "cache"]]},
+       {"path": "~/.deno", "kind": "data"},
+       {"path": "~/Library/Caches/deno", "kind": "cache"},
+       {"path": "~/Library/Caches/node-gyp", "kind": "cache"},
+       {"path": "~/Library/Caches/typescript", "kind": "cache"},
+       {"path": "~/Library/Caches/electron", "kind": "cache"},
+       {"path": "~/.nvm", "kind": "versions", "rules": [[".cache", "cache"]]},
+       {"path": "~/.volta", "kind": "versions"},
+       {"path": "~/.fnm", "kind": "versions"},
+       {"path": "~/.local/share/fnm", "kind": "versions"},
+       {"path": "~/.cache/yarn", "kind": "cache"},
+       {"path": "~/.pnpm-store", "kind": "cache"},
+       {"path": "~/.local/share/pnpm", "kind": "cache"},
+       {"path": "~/.expo", "kind": "cache"}
+     ],
+     "kinds": {
+       "cache": {"name": "Package cache", "what": "Packages kept so installs are quick.", "how": "npm cache clean --force, yarn cache clean, pnpm store prune."},
+       "versions": {"name": "Node versions", "clear": "care", "what": "Each installed Node version and its global packages.", "how": "nvm uninstall a version you no longer use."}
+     }},
+    {"id": "python", "name": "Python tools", "group": "developer", "symbol": "shippingbox",
+     "about": "conda, pyenv, pip and uv: environments, Python versions and downloaded packages.",
+     "places": [
+       {"path": "~/miniconda3", "kind": "conda", "rules": [["pkgs", "cache"], ["envs", "envs"]]},
+       {"path": "~/anaconda3", "kind": "conda", "rules": [["pkgs", "cache"], ["envs", "envs"]]},
+       {"path": "~/miniforge3", "kind": "conda", "rules": [["pkgs", "cache"], ["envs", "envs"]]},
+       {"path": "~/mambaforge", "kind": "conda", "rules": [["pkgs", "cache"], ["envs", "envs"]]},
+       {"path": "~/opt/anaconda3", "kind": "conda", "rules": [["pkgs", "cache"], ["envs", "envs"]]},
+       {"path": "~/.conda", "kind": "envs", "rules": [["pkgs", "cache"]]},
+       {"path": "~/.pyenv", "kind": "versions"},
+       {"path": "~/.virtualenvs", "kind": "envs"},
+       {"path": "~/Library/Python", "kind": "versions"},
+       {"path": "~/Library/Caches/pip", "kind": "cache"},
+       {"path": "~/.cache/pip", "kind": "cache"},
+       {"path": "~/.cache/uv", "kind": "cache"},
+       {"path": "~/.local/share/uv", "kind": "versions"},
+       {"path": "~/Library/Caches/pypoetry", "kind": "cache"},
+       {"path": "~/.cache/pypoetry", "kind": "cache"},
+       {"path": "~/micromamba", "kind": "conda", "rules": [["pkgs", "cache"], ["envs", "envs"]]},
+       {"path": "/opt/anaconda3", "kind": "conda", "rules": [["pkgs", "cache"], ["envs", "envs"]]},
+       {"path": "/opt/miniconda3", "kind": "conda", "rules": [["pkgs", "cache"], ["envs", "envs"]]},
+       {"path": "~/.local/pipx", "kind": "envs"},
+       {"path": "~/Library/Application Support/pypoetry", "kind": "envs"},
+       {"path": "~/.cache/pre-commit", "kind": "cache"}
+     ],
+     "kinds": {
+       "conda": {"name": "Base install", "clear": "keep", "what": "conda itself and its base environment."},
+       "envs": {"name": "Environments", "clear": "care", "what": "Each environment and the packages in it.", "how": "conda env remove -n NAME for ones you no longer use."},
+       "versions": {"name": "Python versions", "clear": "keep", "what": "Installed Pythons and their packages."},
+       "cache": {"name": "Package cache", "what": "Downloaded packages kept so installs are quick.", "how": "conda clean --all, pip cache purge, uv cache clean."}
+     }},
+    {"id": "rust", "name": "Rust", "group": "developer", "symbol": "shippingbox",
+     "about": "Toolchains and downloaded crates.",
+     "places": [
+       {"path": "~/.cargo", "kind": "data", "rules": [["registry", "cache"], ["git", "cache"]]},
+       {"path": "~/.rustup", "kind": "toolchains"}
+     ],
+     "kinds": {
+       "cache": {"name": "Downloaded crates", "how": "cargo downloads what a build needs."},
+       "toolchains": {"name": "Toolchains", "clear": "care", "what": "Each installed Rust version.", "how": "rustup toolchain uninstall for ones you no longer use."}
+     }},
+    {"id": "go", "name": "Go", "group": "developer", "symbol": "shippingbox",
+     "about": "Downloaded modules and build cache.",
+     "places": [
+       {"path": "~/go/pkg", "kind": "cache"},
+       {"path": "~/go", "kind": "data"},
+       {"path": "~/Library/Caches/go-build", "kind": "cache"}
+     ],
+     "kinds": {"cache": {"name": "Modules and build cache", "how": "go clean -modcache and go clean -cache."}}},
+    {"id": "ruby", "name": "Ruby and CocoaPods", "group": "developer", "symbol": "shippingbox",
+     "about": "Ruby versions, gems and the CocoaPods spec list.",
+     "places": [
+       {"path": "~/.rbenv", "kind": "data"}, {"path": "~/.rvm", "kind": "data"}, {"path": "~/.gem", "kind": "data"},
+       {"path": "~/.cocoapods", "kind": "cache"}, {"path": "~/Library/Caches/CocoaPods", "kind": "cache"}
+     ]},
+    {"id": "flutter", "name": "Flutter and Dart", "group": "developer", "symbol": "shippingbox",
+     "about": "The SDK and downloaded packages.",
+     "places": [{"path": "~/.pub-cache", "kind": "cache"}, {"path": "~/flutter", "kind": "data"}, {"path": "~/fvm", "kind": "data"},
+                {"path": "~/.dartServer", "kind": "cache"}]},
+    {"id": "arduino", "name": "Arduino", "group": "developer", "bundles": ["cc.arduino.IDE2"], "names": ["Arduino IDE"],
+     "about": "Boards, compilers and libraries the Arduino IDE downloaded.",
+     "places": [{"path": "~/Library/Arduino15", "kind": "data", "rules": [["staging", "cache"], ["packages", "boards"]]},
+                {"path": "~/.arduinoIDE", "kind": "data"}],
+     "kinds": {"boards": {"name": "Boards and compilers", "clear": "care", "what": "The tools for each kind of board you installed.", "how": "Remove boards you no longer use in the Boards Manager."},
+               "cache": {"name": "Downloads", "what": "Downloaded archives, kept after installing."}}},
+    {"id": "tart", "name": "Tart", "group": "developer", "symbol": "server.rack",
+     "about": "Mac and Linux virtual machines run with Tart.",
+     "places": [{"path": "~/.tart", "kind": "data", "rules": [["vms", "vm"], ["cache", "cache"]]}],
+     "kinds": {"cache": {"name": "Downloaded images", "what": "Machine images pulled from a registry.", "how": "tart prune removes the ones no machine uses."}}},
+    {"id": "test-browsers", "name": "Browsers for testing", "group": "developer", "symbol": "globe",
+     "about": "Copies of Chromium, Firefox and WebKit that Playwright, Puppeteer and Cypress downloaded.",
+     "places": [
+       {"path": "~/Library/Caches/ms-playwright", "kind": "tbrowsers"},
+       {"path": "~/Library/Caches/ms-playwright-go", "kind": "tbrowsers"},
+       {"path": "~/.cache/puppeteer", "kind": "tbrowsers"},
+       {"path": "~/Library/Caches/Cypress", "kind": "tbrowsers"},
+       {"path": "~/.cache/selenium", "kind": "tbrowsers"}
+     ],
+     "kinds": {"tbrowsers": {"name": "Downloaded browsers", "clear": "safe", "what": "One copy per version a project asked for.", "how": "npx playwright install downloads the ones a project needs."}}},
+    {"id": "ai-models", "name": "AI models", "group": "developer", "symbol": "cpu",
+     "about": "Models downloaded to run on this Mac.",
+     "places": [
+       {"path": "~/.cache/huggingface", "kind": "hf"},
+       {"path": "~/.ollama", "kind": "ollama"},
+       {"path": "~/.lmstudio", "kind": "lmstudio"},
+       {"path": "~/.cache/lm-studio", "kind": "lmstudio"},
+       {"path": "~/.cache/torch", "kind": "hf"},
+       {"path": "~/.cache/whisper", "kind": "hf"},
+       {"path": "~/.keras", "kind": "hf"},
+       {"path": "~/Library/Application Support/nomic.ai", "kind": "lmstudio"},
+       {"path": "~/Library/Application Support/Jan", "kind": "lmstudio"},
+       {"path": "~/.diffusionbee", "kind": "imagemodels"},
+       {"path": "~/Library/Containers/com.liuliu.draw-things", "kind": "imagemodels", "rules": "container", "fullAccess": true}
+     ],
+     "kinds": {
+       "hf": {"name": "Hugging Face and PyTorch", "clear": "safe", "what": "Models and datasets that scripts downloaded.", "how": "They download again when a script asks. huggingface-cli delete-cache picks which to drop."},
+       "ollama": {"name": "Ollama", "clear": "care", "what": "Models you pulled.", "how": "ollama list, then ollama rm NAME."},
+       "lmstudio": {"name": "LM Studio, GPT4All and Jan", "clear": "care", "what": "Models you downloaded.", "how": "Delete them in the app."},
+       "imagemodels": {"name": "Image models", "clear": "care", "what": "Models that DiffusionBee and Draw Things downloaded to make pictures.", "how": "Delete them in the app."}
+     }},
+    {"id": "vscode", "name": "Visual Studio Code", "group": "developer", "bundles": ["com.microsoft.VSCode"], "names": ["Code", "Visual Studio Code"],
+     "about": "Extensions and what they keep per project.",
+     "places": [
+       {"path": "~/Library/Application Support/Code", "kind": "data", "rules": "electron+vscode"},
+       {"path": "~/.vscode", "kind": "extensions"}
+     ]},
+    {"id": "cursor", "name": "Cursor", "group": "developer", "bundles": ["com.todesktop.230313mzl4w4u92"], "names": ["Cursor"],
+     "about": "Extensions and what they keep per project.",
+     "places": [
+       {"path": "~/Library/Application Support/Cursor", "kind": "data", "rules": "electron+vscode"},
+       {"path": "~/.cursor", "kind": "extensions"},
+       {"path": "~/.local/share/cursor-agent", "kind": "agentversions"}
+     ]},
+    {"id": "jetbrains", "name": "JetBrains IDEs", "group": "developer", "symbol": "chevron.left.forwardslash.chevron.right",
+     "bundles": ["com.jetbrains.intellij", "com.jetbrains.intellij.ce", "com.jetbrains.pycharm", "com.jetbrains.pycharm.ce",
+                 "com.jetbrains.WebStorm", "com.jetbrains.PhpStorm", "com.jetbrains.goland", "com.jetbrains.CLion", "com.jetbrains.rider",
+                 "com.jetbrains.datagrip", "com.jetbrains.rubymine", "com.jetbrains.rustrover", "com.jetbrains.dataspell",
+                 "com.jetbrains.AppCode", "com.jetbrains.fleet", "com.jetbrains.toolbox"],
+     "names": ["JetBrains"],
+     "about": "IntelliJ, PyCharm, WebStorm and the others, with their indexes and caches.",
+     "places": [
+       {"path": "~/Library/Caches/JetBrains", "kind": "cache"},
+       {"path": "~/Library/Application Support/JetBrains", "kind": "data", "rules": [["Toolbox/apps", "ides"]]},
+       {"path": "~/Library/Logs/JetBrains", "kind": "logs"}
+     ],
+     "kinds": {
+       "app": {"name": "The apps", "what": "The IDEs themselves."},
+       "ides": {"name": "IDEs installed by Toolbox", "clear": "keep", "what": "Each IDE and version that JetBrains Toolbox installed.", "how": "Remove old versions in Toolbox."},
+       "cache": {"name": "Indexes and caches", "how": "In the IDE: File › Invalidate Caches. Folders of versions you no longer have can go."}
+     }},
+    {"id": "vscode-insiders", "name": "VS Code Insiders", "group": "developer", "bundles": ["com.microsoft.VSCodeInsiders"], "names": ["Code - Insiders"],
+     "about": "Extensions and what they keep per project.",
+     "places": [
+       {"path": "~/Library/Application Support/Code - Insiders", "kind": "data", "rules": "electron+vscode"},
+       {"path": "~/.vscode-insiders", "kind": "extensions"}
+     ]},
+    {"id": "vscodium", "name": "VSCodium", "group": "developer", "bundles": ["com.vscodium"], "names": ["VSCodium"],
+     "about": "Extensions and what they keep per project.",
+     "places": [
+       {"path": "~/Library/Application Support/VSCodium", "kind": "data", "rules": "electron+vscode"},
+       {"path": "~/.vscode-oss", "kind": "extensions"}
+     ]},
+    {"id": "windsurf", "name": "Windsurf", "group": "developer", "bundles": ["com.exafunction.windsurf"], "names": ["Windsurf"],
+     "about": "Extensions and what they keep per project.",
+     "places": [
+       {"path": "~/Library/Application Support/Windsurf", "kind": "data", "rules": "electron+vscode"},
+       {"path": "~/.windsurf", "kind": "extensions"},
+       {"path": "~/.codeium", "kind": "data"}
+     ]},
+    {"id": "zed", "name": "Zed", "group": "developer", "bundles": ["dev.zed.Zed"], "names": ["Zed"],
+     "about": "Extensions and the language servers Zed downloaded."},
+    {"id": "unity", "name": "Unity", "group": "developer", "symbol": "cube",
+     "bundles": ["com.unity3d.unityhub", "com.unity3d.UnityEditor5.x"], "names": ["Unity", "UnityHub", "Unity Hub", "com.unity3d.UnityEditor"],
+     "about": "Each editor version is several gigabytes, plus caches and downloaded assets.",
+     "places": [
+       {"path": "/Applications/Unity", "kind": "editors"},
+       {"path": "~/Library/Unity", "kind": "data", "rules": [["Asset Store-5.x", "assets"], ["cache", "cache"]]}
+     ],
+     "kinds": {
+       "editors": {"name": "Editors", "clear": "care", "what": "Each installed Unity version with its platform modules.", "how": "Unity Hub › Installs › remove a version."},
+       "assets": {"name": "Downloaded assets", "clear": "safe", "what": "Asset Store packages you downloaded.", "how": "They download again from My Assets."}
+     }},
+    {"id": "java", "name": "Java", "group": "developer", "symbol": "shippingbox",
+     "about": "Installed JDKs.",
+     "places": [
+       {"path": "/Library/Java/JavaVirtualMachines", "kind": "versions"},
+       {"path": "~/Library/Java/JavaVirtualMachines", "kind": "versions"},
+       {"path": "~/.sdkman", "kind": "versions"},
+       {"path": "~/.jenv", "kind": "versions"}
+     ],
+     "kinds": {"versions": {"name": "JDKs", "what": "Each installed Java version.", "how": "Delete a version's folder in /Library/Java/JavaVirtualMachines, or sdk uninstall java VERSION."}}},
+    {"id": "dotnet", "name": ".NET", "group": "developer", "symbol": "shippingbox", "names": ["NuGet"],
+     "about": "SDKs and downloaded NuGet packages.",
+     "places": [
+       {"path": "/usr/local/share/dotnet", "kind": "versions"},
+       {"path": "~/.dotnet", "kind": "data"},
+       {"path": "~/.nuget", "kind": "cache"},
+       {"path": "~/.local/share/NuGet", "kind": "cache"}
+     ],
+     "kinds": {
+       "versions": {"name": "SDKs and runtimes", "how": "dotnet --list-sdks shows them. Microsoft's dotnet-core-uninstall removes old ones."},
+       "cache": {"name": "NuGet packages", "how": "dotnet nuget locals all --clear"}
+     }},
+    {"id": "php", "name": "PHP Composer", "group": "developer", "symbol": "shippingbox",
+     "about": "Downloaded PHP packages.",
+     "places": [
+       {"path": "~/.composer", "kind": "data", "rules": [["cache", "cache"]]},
+       {"path": "~/Library/Caches/composer", "kind": "cache"}
+     ],
+     "kinds": {"cache": {"how": "composer clear-cache"}}},
+    {"id": "haskell", "name": "Haskell", "group": "developer", "symbol": "shippingbox",
+     "about": "Compilers and built packages from ghcup, Stack and Cabal.",
+     "places": [{"path": "~/.ghcup", "kind": "versions"}, {"path": "~/.stack", "kind": "data"}, {"path": "~/.cabal", "kind": "data"}]},
+    {"id": "elixir", "name": "Elixir and Erlang", "group": "developer", "symbol": "shippingbox",
+     "about": "Downloaded packages and build tools.",
+     "places": [{"path": "~/.hex", "kind": "cache"}, {"path": "~/.mix", "kind": "data"}, {"path": "~/.kerl", "kind": "versions"}]},
+    {"id": "version-managers", "name": "asdf and mise", "group": "developer", "symbol": "shippingbox",
+     "about": "Versions of Node, Python, Ruby and other tools installed with asdf or mise.",
+     "places": [
+       {"path": "~/.asdf", "kind": "versions"},
+       {"path": "~/.local/share/mise", "kind": "versions"},
+       {"path": "~/Library/Caches/mise", "kind": "cache"},
+       {"path": "~/.cache/mise", "kind": "cache"}
+     ]},
+    {"id": "bazel", "name": "Bazel", "group": "developer", "symbol": "shippingbox",
+     "about": "Build outputs and downloaded toolchains.",
+     "places": [
+       {"path": "/private/var/tmp/_bazel_*", "kind": "bazelout"},
+       {"path": "~/Library/Caches/bazel", "kind": "cache"},
+       {"path": "~/Library/Caches/bazelisk", "kind": "cache"}
+     ],
+     "kinds": {"bazelout": {"name": "Build outputs", "clear": "safe", "what": "Everything Bazel built or fetched, per workspace.", "how": "bazel clean --expunge in a workspace. The next build takes longer."}}},
+    {"id": "databases", "name": "Local databases", "group": "developer", "symbol": "cylinder",
+     "bundles": ["com.postgresapp.Postgres2", "com.tinyapp.DBngin"], "names": ["Postgres", "DBngin"],
+     "about": "What Postgres.app, DBngin and MySQL store on this Mac.",
+     "places": [
+       {"path": "~/Library/Application Support/Postgres", "kind": "dbdata"},
+       {"path": "~/Library/Application Support/com.tinyapp.DBngin", "kind": "dbdata"},
+       {"path": "/usr/local/mysql*", "kind": "dbdata"}
+     ],
+     "kinds": {"dbdata": {"name": "Databases", "clear": "keep", "what": "The data in your local databases, and the servers themselves."}}},
+    {"id": "tex", "name": "MacTeX", "group": "developer", "symbol": "textformat",
+     "about": "TeX Live. The full install is several gigabytes of fonts and packages.",
+     "places": [
+       {"path": "/usr/local/texlive", "kind": "texlive"},
+       {"path": "/Library/TeX", "kind": "texlive"},
+       {"path": "~/Library/texlive", "kind": "texlive"}
+     ],
+     "kinds": {"texlive": {"name": "TeX Live", "clear": "keep", "what": "The TeX programs, fonts and packages. Each year's version has its own folder in /usr/local/texlive, and old years can go."}}},
+    {"id": "claude", "name": "Claude", "group": "apps", "bundles": ["com.anthropic.claudefordesktop"], "names": ["Claude"],
+     "about": "The desktop app's data and Claude Code's history.",
+     "places": [
+       {"path": "~/Library/Application Support/Claude", "kind": "data", "rules": "electron"},
+       {"path": "~/.claude", "kind": "data"},
+       {"path": "~/.local/share/claude", "kind": "agentversions"}
+     ]},
+    {"id": "chatgpt", "name": "ChatGPT", "group": "apps", "bundles": ["com.openai.chat", "com.openai.codex"], "names": ["ChatGPT"],
+     "about": "The desktop app's data and Codex's history.",
+     "places": [{"path": "~/.codex", "kind": "data"}, {"path": "~/.cache/codex-runtimes", "kind": "cache"}]},
+    {"id": "copilot", "name": "GitHub Copilot CLI", "group": "developer", "symbol": "terminal",
+     "about": "The command-line Copilot: its installed versions and history.",
+     "places": [{"path": "~/.copilot", "kind": "data"}]},
+    {"id": "notion", "name": "Notion", "group": "apps", "bundles": ["notion.id"], "names": ["Notion"],
+     "about": "A local copy of pages you opened, plus cache."},
+    {"id": "obsidian", "name": "Obsidian", "group": "apps", "bundles": ["md.obsidian"], "names": ["obsidian"],
+     "about": "The app's own data. Your vaults are folders you chose, with your other files."},
+    {"id": "evernote", "name": "Evernote", "group": "apps", "bundles": ["com.evernote.Evernote"], "names": ["Evernote"],
+     "about": "A local copy of your notes and their attachments."},
+    {"id": "figma", "name": "Figma", "group": "apps", "bundles": ["com.figma.Desktop", "com.figma.agent"], "names": ["Figma", "Figma Agent"],
+     "about": "Copies of the files you opened, kept so they load fast. The files themselves are in your Figma account."},
+    {"id": "sketch", "name": "Sketch", "group": "apps", "bundles": ["com.bohemiancoding.sketch3"], "names": ["Sketch"],
+     "about": "Plug-ins, libraries and previews. Your documents are wherever you saved them."},
+    {"id": "lightroom", "name": "Lightroom", "group": "apps",
+     "bundles": ["com.adobe.LightroomClassicCC7", "com.adobe.lightroomCC", "com.adobe.mas.lightroomCC"],
+     "about": "The catalog and the previews Lightroom made of your photos.",
+     "places": [
+       {"path": "~/Pictures/Lightroom", "kind": "lrcatalog", "rules": [["*Previews.lrdata", "lrpreviews"], ["Backups", "lrbackups"]]},
+       {"path": "~/Pictures/Lightroom Library.lrlibrary", "kind": "store"}
+     ],
+     "kinds": {
+       "lrcatalog": {"name": "Catalog", "clear": "keep", "what": "Your edits, ratings and where each photo is."},
+       "lrpreviews": {"name": "Previews", "clear": "care", "what": "Previews Lightroom made of your photos, and Smart Previews for editing without the originals.", "how": "Lightroom makes standard previews again when it needs them. Smart Previews come back only if you build them."},
+       "lrbackups": {"name": "Catalog backups", "clear": "care", "what": "Copies of the catalog saved when Lightroom quits.", "how": "Keep the newest few. Older ones can go."},
+       "store": {"name": "Local copy of your photos", "how": "Lightroom › Settings › Local Storage sets how much it keeps here."}
+     }},
+    {"id": "steam", "name": "Steam", "group": "apps", "bundles": ["com.valvesoftware.steam"], "names": ["Steam"],
+     "about": "Installed games.",
+     "places": [{"path": "~/Library/Application Support/Steam", "kind": "data", "rules": [["steamapps", "games"]]}],
+     "kinds": {"games": {"how": "Uninstall a game in Steam."}}},
+    {"id": "epic", "name": "Epic Games", "group": "apps", "bundles": ["com.epicgames.EpicGamesLauncher"], "names": ["Epic", "Epic Games"],
+     "about": "Games and Unreal Engine versions installed with the Epic Games Launcher.",
+     "places": [
+       {"path": "/Users/Shared/Epic Games", "kind": "games", "rules": [["UE_*", "engines"], ["Launcher", "data"]]},
+       {"path": "/Users/Shared/UnrealEngine", "kind": "data"},
+       {"path": "~/Library/Application Support/Epic", "kind": "data", "rules": [["UnrealEngine/Common/DerivedDataCache", "cache"]]}
+     ],
+     "kinds": {"engines": {"name": "Unreal Engine", "clear": "care", "what": "Each installed engine version, tens of gigabytes apiece.", "how": "Epic Games Launcher › Unreal Engine › Library › remove a version."}}},
+    {"id": "battlenet", "name": "Battle.net", "group": "apps", "bundles": ["net.battle.app"], "names": ["Battle.net", "Blizzard"],
+     "about": "The launcher's data. Each Blizzard game has its own folder in Applications, and its own row here.",
+     "places": [{"path": "/Users/Shared/Battle.net", "kind": "data"}, {"path": "/Users/Shared/Blizzard", "kind": "data"}]},
+    {"id": "riot", "name": "Riot Games", "group": "apps", "bundles": ["com.riotgames.RiotGames.RiotClient"], "names": ["Riot Games", "Riot Client"],
+     "about": "League of Legends, Valorant's launcher and their data.",
+     "places": [{"path": "/Users/Shared/Riot Games", "kind": "games"}]},
+    {"id": "minecraft", "name": "Minecraft", "group": "apps", "bundles": ["com.mojang.minecraftlauncher"], "names": ["minecraft"],
+     "about": "The game's files and your worlds.",
+     "places": [{"path": "~/Library/Application Support/minecraft", "kind": "data",
+                 "rules": [["saves", "worlds"], ["assets", "gamefiles"], ["libraries", "gamefiles"], ["versions", "gamefiles"], ["logs", "logs"]]}],
+     "kinds": {
+       "worlds": {"name": "Your worlds", "clear": "keep", "what": "Saved worlds. They exist only here unless you back them up."},
+       "gamefiles": {"name": "Game files", "clear": "care", "what": "The game's versions, libraries and sounds.", "how": "The launcher downloads them again."}
+     }},
+    {"id": "roblox", "name": "Roblox", "group": "apps", "bundles": ["com.roblox.RobloxPlayer", "com.roblox.RobloxStudio"], "names": ["Roblox"],
+     "about": "The player, Studio and their cache.",
+     "places": [{"path": "~/Library/Roblox", "kind": "data"}]},
+    {"id": "gog", "name": "GOG Galaxy", "group": "apps", "bundles": ["com.gog.galaxy"], "names": ["GOG.com", "GOG Galaxy"],
+     "about": "The launcher's data. Games it installed are apps of their own."},
+    {"id": "setapp", "name": "Setapp", "group": "apps", "bundles": ["com.setapp.DesktopClient"], "names": ["Setapp"],
+     "about": "Setapp's own data. The apps it installed have their own rows."},
+    {"id": "backblaze", "name": "Backblaze", "group": "apps", "bundles": ["com.backblaze.Backblaze", "com.backblaze.bzbmenu"], "names": ["Backblaze"],
+     "about": "The record of what is backed up. It grows with the number of files on the Mac.",
+     "places": [{"path": "/Library/Backblaze.bzpkg", "kind": "data"}],
+     "kinds": {"data": {"name": "Backup records", "what": "Backblaze's lists of your files and what it has uploaded."}}},
+    {"id": "adobe", "name": "Adobe", "group": "apps", "symbol": "paintbrush",
+     "bundles": ["com.adobe.acc.AdobeCreativeCloud"], "names": ["Adobe", "Adobe Creative Cloud"],
+     "about": "What Adobe apps share: media caches, presets and Creative Cloud. Photoshop, Premiere and the others have their own rows.",
+     "places": [
+       {"path": "~/Library/Application Support/Adobe", "kind": "data",
+        "rules": [["Common/Media Cache Files", "cache"], ["Common/Media Cache", "cache"], ["Common/Peak Files", "cache"]]},
+       {"path": "/Library/Application Support/Adobe", "kind": "data"},
+       {"path": "~/Library/Caches/Adobe", "kind": "cache"}
+     ]},
+
+    {"id": "wallpapers", "name": "Wallpapers and screen savers", "group": "system", "symbol": "photo.on.rectangle",
+     "about": "The moving aerial wallpapers are videos, about a gigabyte each.",
+     "places": [
+       {"path": "~/Library/Application Support/com.apple.wallpaper", "kind": "aerials"},
+       {"path": "/Library/Application Support/com.apple.idleassetsd", "kind": "aerials"}
+     ],
+     "kinds": {"aerials": {"name": "Aerial videos", "clear": "care", "what": "Downloaded aerials.", "how": "System Settings › Wallpaper. Pick a still one and macOS removes aerials it no longer needs."}}},
+    {"id": "temporary", "name": "Temporary files", "group": "system", "symbol": "clock",
+     "about": "Scratch space apps use while they work.",
+     "places": [{"path": "$TMPDIR/..", "kind": "temp"}],
+     "kinds": {"temp": {"name": "Temporary and cache files", "clear": "care", "what": "macOS clears most of it by itself.", "how": "Restarting the Mac clears most of it."}}},
+    {"id": "macos-services", "name": "macOS services", "group": "system", "symbol": "gearshape",
+     "names": ["GeoServices", "CrashReporter", "DiagnosticReports"],
+     "about": "What built-in parts of macOS keep in your Library: Siri, Spotlight, iCloud, Photos analysis and others.",
+     "places": []},
+    {"id": "system-assets", "name": "macOS add-ons", "group": "system", "symbol": "square.and.arrow.down",
+     "about": "Voices, dictionaries, fonts and Apple Intelligence models macOS downloaded.",
+     "places": [{"path": "/System/Library/AssetsV2", "kind": "assets"}],
+     "kinds": {"assets": {"name": "Downloaded add-ons", "clear": "keep", "what": "macOS manages these itself."}}},
+
+    {"id": "desktop", "name": "Desktop", "group": "files", "folder": true, "about": "", "places": [{"path": "~/Desktop", "kind": "files", "rules": "projects"}]},
+    {"id": "documents", "name": "Documents", "group": "files", "folder": true, "about": "", "places": [{"path": "~/Documents", "kind": "files", "rules": "projects"}]},
+    {"id": "downloads", "name": "Downloads", "group": "files", "folder": true, "about": "", "places": [{"path": "~/Downloads", "kind": "files", "rules": "downloads+projects"}],
+     "kinds": {"files": {"name": "Files", "clear": "care", "what": "Things you downloaded. Installers and archives here are often no longer needed."}}},
+    {"id": "movies", "name": "Movies", "group": "files", "folder": true, "about": "", "places": [{"path": "~/Movies", "kind": "files"}]},
+    {"id": "music-folder", "name": "Music folder", "group": "files", "folder": true, "about": "", "places": [{"path": "~/Music", "kind": "files"}]},
+    {"id": "pictures", "name": "Pictures", "group": "files", "folder": true, "about": "", "places": [{"path": "~/Pictures", "kind": "files"}]},
+
+    {"id": "cli-caches", "name": "Command-line caches", "group": "developer", "symbol": "terminal", "bucket": true, "clear": "safe",
+     "about": "The ~/.cache folder, where terminal tools keep downloads.",
+     "what": "A tool's downloads. It fetches them again when it needs them."},
+    {"id": "developer-other", "name": "Other developer data", "group": "developer", "symbol": "hammer", "bucket": true, "clear": "keep",
+     "about": "Other folders in ~/Library/Developer.", "what": ""},
+    {"id": "hidden-other", "name": "Hidden folders in your home", "group": "developer", "symbol": "folder.badge.gearshape", "bucket": true, "clear": "keep",
+     "about": "Folders whose names start with a dot. Terminal tools keep settings and data there.", "what": ""},
+    {"id": "library-other", "name": "Other Library data", "group": "other", "symbol": "building.columns", "bucket": true, "clear": "keep",
+     "about": "The rest of your Library folder.", "what": ""},
+    {"id": "system-library", "name": "Shared Library", "group": "system", "symbol": "building.columns", "bucket": true, "clear": "keep",
+     "about": "The Library folder all accounts on this Mac share: fonts, drivers, frameworks.", "what": ""},
+    {"id": "shared", "name": "Shared folder", "group": "files", "symbol": "person.2", "bucket": true, "clear": "keep",
+     "about": "/Users/Shared, visible to every account on this Mac.", "what": ""},
+    {"id": "usr-local", "name": "/usr/local", "group": "developer", "symbol": "terminal", "bucket": true, "clear": "keep",
+     "about": "Tools installed for the terminal.", "what": ""}
+  ]
+}

@@ -1,0 +1,171 @@
+<!doctype html>
+<!-- The home page's pictures, one staged scene per tool. Every piece of the app in
+     them is a real picture from site/img (drawn by Eddeh itself); only the backdrops,
+     the phone's frame, the fn key, the sample page and its selection are drawn here.
+     python3 scripts/make-site-scenes.py renders each .scene into site/img/kit/. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px; background: #777; display: grid; grid-template-columns: repeat(2, 720px); gap: 20px; font-family: Inter, sans-serif; }
+  .scene { position: relative; width: 720px; height: 480px; overflow: hidden; }
+  .scene > * { position: absolute; }
+
+  /* Backdrops: the icon's sky blue, the hero's warm wall, and a deep blue. */
+  .sky  { background: radial-gradient(90% 80% at 12% 0%, rgba(255,255,255,.42), transparent 62%), linear-gradient(160deg, #62b9ff 0%, #33a6ff 46%, #1a86ea 100%); }
+  .sand { background: radial-gradient(90% 80% at 85% 0%, rgba(255,255,255,.5), transparent 60%), linear-gradient(160deg, #e9e0d0 0%, #dbcfba 55%, #cbbda3 100%); }
+  .night { background: radial-gradient(90% 80% at 12% 0%, rgba(120,190,255,.38), transparent 62%), linear-gradient(160deg, #1b4f9b 0%, #11346f 52%, #0a1f49 100%); }
+
+  /* A panel as Eddeh drew it. s = canvas px per picture px; 0.5 is life size. */
+  .panel { filter: drop-shadow(0 26px 44px rgba(0,0,0,.34)) drop-shadow(0 4px 10px rgba(0,0,0,.2)); }
+  .night .panel { filter: drop-shadow(0 26px 50px rgba(0,0,0,.5)) drop-shadow(0 4px 10px rgba(0,0,0,.3)); }
+  /* The older pictures have square corners: cut them round here. --r is 32 x s. */
+  .old { overflow: hidden; border-radius: var(--r, 18px); box-shadow: 0 26px 50px rgba(0,0,0,.34), 0 4px 10px rgba(0,0,0,.2); }
+  .old img { display: block; width: 100%; }
+  .old.back { filter: brightness(.62) saturate(.9); }
+  .back { filter: brightness(.62) saturate(.9) drop-shadow(0 20px 36px rgba(0,0,0,.3)); }
+  .crop.back { filter: brightness(.7); box-shadow: 0 20px 40px rgba(60,45,20,.3); }
+
+  /* A piece of a picture, enlarged. */
+  .crop { overflow: hidden; border-radius: var(--r, 18px); box-shadow: 0 30px 60px rgba(0,0,0,.42), 0 8px 18px rgba(0,0,0,.28), 0 0 0 1px rgba(255,255,255,.14); }
+  .crop img { position: absolute; display: block; max-width: none; }
+  .sand .crop { box-shadow: 0 30px 60px rgba(60,45,20,.36), 0 8px 18px rgba(60,45,20,.22), 0 0 0 1px rgba(255,255,255,.14); }
+
+  .phone { border-radius: 34px; padding: 7px; background: #0c0c0e; box-shadow: 0 30px 60px rgba(60,45,20,.38), 0 8px 18px rgba(60,45,20,.22), inset 0 0 0 1.5px #3a3a3e; }
+  .phone > div { overflow: hidden; border-radius: 27px; padding-top: 30px; background: #f3f1ee; }
+  .phone img { display: block; width: 100%; }
+  .phone::before { content: ""; position: absolute; z-index: 1; top: 15px; left: 50%; width: 62px; height: 18px; margin-left: -31px; border-radius: 10px; background: #0c0c0e; }
+
+  .sheet { overflow: hidden; border-radius: 10px; background: #fff; box-shadow: 0 26px 50px rgba(0,0,0,.28), 0 6px 14px rgba(0,0,0,.16); }
+  .sheet img { display: block; width: 100%; }
+
+  .key { display: grid; place-items: end start; width: 112px; height: 112px; padding: 14px 16px; border-radius: 22px; color: #f4f4f6; font-size: 25px; font-weight: 500;
+         background: linear-gradient(180deg, #3a3d44, #24262b); box-shadow: 0 2px 0 1px #0a0b0d, 0 22px 40px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -3px 0 rgba(0,0,0,.35); }
+  .key svg { position: absolute; top: 15px; right: 15px; width: 26px; height: 26px; stroke: #f4f4f6; stroke-width: 1.5; fill: none; }
+
+  .md { padding: 16px 18px; border-radius: 14px; background: #1c1d20; color: #e9e9ec; font: 11.5px/1.62 "DejaVu Sans Mono", monospace; white-space: pre; box-shadow: 0 30px 60px rgba(0,30,70,.45), 0 8px 18px rgba(0,30,70,.3), 0 0 0 1px rgba(255,255,255,.1); }
+  .md b { color: #6cc0ff; font-weight: 400; }
+  .md i { color: #8d8f96; font-style: normal; }
+  .sel { border: 1.5px solid #fff; background: rgba(51,166,255,.2); box-shadow: 0 0 0 1px rgba(0,60,130,.5); }
+</style>
+</head>
+<body>
+
+<div class="scene sky" data-slug="screenshot-app">
+  <img class="panel" src="../../site/img/capture-history.png" style="left:30px; top:176px; width:440px">
+  <div class="crop" data-src="tiles-screenshot.png" data-box="25,89,489,369" data-s="0.76" style="left:336px; top:44px; --r:17px"></div>
+</div>
+
+<div class="scene night" data-slug="full-page-screenshot">
+  <div class="sheet" style="left:34px; top:46px; width:372px"><img src="assets/page-desktop.jpg"></div>
+  <div class="sheet" style="left:352px; top:104px; width:236px"><img src="assets/page-tablet.jpg"></div>
+  <div class="sheet" style="left:556px; top:160px; width:128px; border-radius:14px"><img src="assets/page-phone.jpg"></div>
+</div>
+
+<div class="scene sky" data-slug="copy-text-from-screen">
+  <img src="../../site/img/notch-text.png" style="left:158px; top:0; width:373px">
+  <div class="sheet" style="left:34px; top:96px; width:470px"><img src="assets/doc.png"></div>
+  <div class="sel" style="left:42px; top:144px; width:440px; height:216px"></div>
+  <div class="md" style="left:404px; top:214px; width:292px"><i>This release brings text capture…</i>
+
+<b>## What's new</b>
+
+- Copy text from screen with…
+- Markdown on the clipboard…
+  - Rich text for Notes and Mail
+  - Tables become Markdown tables
+- Everything runs on your Mac
+
+<b>## Steps</b>
+
+1. Press the hotkey
+2. Drag over the text you want
+3. Paste it anywhere</div>
+</div>
+
+<div class="scene sand" data-slug="video-downloader">
+  <div class="old back" style="left:30px; top:40px; width:364px; --r:16px"><img src="../../docs/screenshots/download-audio-done.png"></div>
+  <div class="old" style="left:232px; top:112px; width:456px; --r:20px"><img src="../../site/img/download-progress.png"></div>
+</div>
+
+<div class="scene night" data-slug="clipboard-manager">
+  <img class="panel" src="../../site/img/clipboard.png" style="left:70px; top:0; width:580px">
+</div>
+
+<div class="scene sand" data-slug="send-files">
+  <img class="panel" src="../../site/img/send.png" style="left:26px; top:0; width:500px">
+  <div class="phone" style="left:478px; top:70px; width:218px"><div><img src="../../site/img/send-page.png"></div></div>
+</div>
+
+<div class="scene sky" data-slug="voice-typing">
+  <img class="panel back" src="../../site/img/tiles-enable.png" style="left:24px; top:0; width:470px">
+  <div class="crop" data-src="tiles-enable.png" data-box="511,283,975,563" data-s="0.74" style="left:340px; top:206px; --r:17px"></div>
+  <div class="key" style="left:84px; top:330px">fn<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></svg></div>
+</div>
+
+<div class="scene sand" data-slug="translate-selected-text">
+  <img class="panel" src="../../site/img/text-actions.png" style="left:30px; top:0; width:620px">
+  <div class="crop" data-src="tiles-resources.png" data-box="511,283,975,455" data-s="0.74" style="left:346px; top:312px; --r:17px"></div>
+</div>
+
+<div class="scene night" data-slug="color-picker">
+  <img class="panel" src="../../site/img/colors.png" style="left:60px; top:0; width:600px">
+</div>
+
+<div class="scene sky" data-slug="screen-ruler">
+  <img class="panel back" src="../../site/img/tiles-tools.png" style="left:24px; top:0; width:470px">
+  <div class="crop" data-src="tiles-tools.png" data-box="511,89,975,369" data-s="0.74" style="left:340px; top:206px; --r:17px"></div>
+</div>
+
+<div class="scene sand" data-slug="password-generator">
+  <img class="panel" src="../../site/img/password.png" style="left:26px; top:0; width:500px">
+  <div class="old" style="left:352px; top:176px; width:350px; --r:15px; box-shadow: 0 30px 60px rgba(60,45,20,.4), 0 8px 18px rgba(60,45,20,.25)"><img src="../../site/img/password-words.png"></div>
+</div>
+
+<div class="scene" data-slug="hide-menu-bar-icons" style="background: linear-gradient(180deg, #b9e4ff 0%, #9fd6fc 30%, #6fbdf3 100%)">
+  <img src="../../site/img/eddeh-bar.png" style="left:0; top:0; width:720px; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent)">
+  <div class="crop" data-src="eddeh-bar.png" data-box="113,55,749,121" data-s="0.96" style="left:55px; top:206px; --r:19px; box-shadow: 0 30px 60px rgba(0,50,110,.42), 0 8px 18px rgba(0,50,110,.28)"></div>
+</div>
+
+<div class="scene night" data-slug="external-monitor-brightness">
+  <img class="panel back" src="../../site/img/tiles-levels.png" style="left:24px; top:0; width:470px">
+  <div class="crop" data-src="tiles-levels.png" data-box="511,477,975,761" data-s="0.74" style="left:340px; top:206px; --r:17px"></div>
+</div>
+
+<div class="scene sand" data-slug="mute-microphone-mac">
+  <div class="crop back" data-src="levels-tile.png" data-box="9,9,473,293" data-s="0.62" style="left:60px; top:54px; --r:15px"></div>
+  <div class="crop" data-src="levels-tile.png" data-box="20,112,462,176" data-s="0.98" style="left:150px; top:196px; --r:31px"></div>
+  <div class="crop" data-src="levels-tile.png" data-box="20,224,462,288" data-s="0.98" style="left:226px; top:300px; --r:31px"></div>
+</div>
+
+<div class="scene sky" data-slug="keep-mac-awake">
+  <img class="panel" src="../../site/img/keep-awake.png" style="left:24px; top:0; width:672px">
+</div>
+
+<div class="scene night" data-slug="cpu-memory-monitor">
+  <img class="panel" src="../../site/img/activity.png" style="left:67px; top:0; width:586px">
+</div>
+
+<div class="scene sand" data-slug="mac-ssd-battery-health">
+  <img class="panel" src="../../site/img/battery.png" style="left:40px; top:0; width:640px">
+</div>
+
+<div class="scene sky" data-slug="internet-speed-test">
+  <img class="panel back" src="../../site/img/tiles-resources.png" style="left:226px; top:0; width:470px">
+  <div class="crop" data-src="tiles-resources.png" data-box="25,477,489,757" data-s="0.74" style="left:36px; top:206px; --r:17px"></div>
+</div>
+
+<script>
+  // A .crop shows the box x0,y0,x1,y1 of a picture at s canvas px per picture px.
+  for (const el of document.querySelectorAll('.crop')) {
+    const [x0, y0, x1, y1] = el.dataset.box.split(',').map(Number), s = +el.dataset.s;
+    el.style.width = (x1 - x0) * s + 'px'; el.style.height = (y1 - y0) * s + 'px';
+    const im = new Image();
+    im.onload = () => { im.style.width = im.naturalWidth * s + 'px'; im.style.left = -x0 * s + 'px'; im.style.top = -y0 * s + 'px'; };
+    im.src = '../../site/img/' + el.dataset.src;
+    el.appendChild(im);
+  }
+</script>
+</body>
+</html>

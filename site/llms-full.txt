@@ -1,0 +1,2028 @@
+# Eddeh
+
+> Eddeh is a Mac menu bar app from gaps inc with many small everyday tools behind one icon: screenshots, text from screen, clipboard history, files sent to any phone or computer on the network, voice typing, video and transcript downloads, a process list with quit and force quit, keep awake, display brightness, volume and microphone mute, menu bar cleanup and more. Its panel opens out of the MacBook's notch or under its menu bar arrow. Nearly every tool has a ⌃⌥ hotkey. It works on the Mac, with no account.
+
+
+---
+
+# A screenshot app for Mac that remembers
+
+Source: https://eddeh.app/screenshot-app/
+
+Hotkey: ⌃⌥A · ⌃⌥W · ⌃⌥F
+
+Eddeh captures an area (⌃⌥A), a window (⌃⌥W) or the screen under your pointer (⌃⌥F). Every capture is copied to the clipboard and saved in a history you can open from the menu bar, so last week's screenshot is still one click away.
+
+It uses the same selection as macOS's ⌘⇧4, so there is nothing new to learn. What it adds is the clipboard by default, the history, and capture buttons in the menu bar.
+
+## How to take a screenshot with Eddeh
+
+| Hotkey | Captures |
+| --- | --- |
+| ⌃⌥A | An area. Drag a rectangle with the crosshair. |
+| ⌃⌥W | A window. Click the window you want. |
+| ⌃⌥F | The whole screen your pointer is on. |
+| ⌃⌥H | Opens the capture history. |
+
+You can also click Area, Window or Screen in the Screenshot tile of Eddeh's panel. Press Esc to cancel a capture.
+
+![Eddeh's panel with six tiles: Screenshot, Tools, Hidden icons, Enable, Resources, and Brightness and sound](https://eddeh.app/img/panel.png)
+
+Area, Window and Screen in the Screenshot tile. Rest the pointer on the tile for Web page and Text.
+
+## Copied and kept
+
+Each capture is copied to the clipboard as an image, so you can paste it into a chat or a document right away, and saved as a PNG named with the date and time. Files stay out of your Desktop: they live in Eddeh's own Captures folder, which you can open from the panel.
+
+Opened under the menu bar icon, the panel also shows your three latest captures. Hover one to copy it again, show it in the Finder or delete it. Right-click for the same, plus Open.
+
+## The capture history
+
+Press ⌃⌥H to see every capture from the last 30 days, newest first. Older captures are deleted automatically, so the folder never grows without end.
+
+![Eddeh's capture history with three recent captures](https://eddeh.app/img/capture-history.png)
+
+Every capture from the last 30 days.
+
+## Full screen with two displays
+
+macOS's ⌘⇧3 saves one file per display. Eddeh's ⌃⌥F captures only the display your pointer is on, which is usually the one you mean when you have a laptop and a monitor.
+
+## More than a screenshot
+
+- [Whole web page](https://eddeh.app/full-page-screenshot/) (⌃⌥U): a long page as one image.
+- [Text from the screen](https://eddeh.app/copy-text-from-screen/) (⌃⌥T): drag over anything and copy its words.
+- [Color picker](https://eddeh.app/color-picker/) and [screen ruler](https://eddeh.app/screen-ruler/): a pixel's color, or the distance between two points.
+
+If you want to learn the built-in shortcuts first, read [how to screenshot on a Mac](https://eddeh.app/how-to-screenshot-on-mac/).
+
+## Permission
+
+The first capture asks for Screen Recording, which macOS requires for any app that captures other windows. Allow Eddeh in System Settings, Privacy & Security, then reopen it once.
+
+## Common questions
+
+### Where are Eddeh's screenshots saved?
+
+In Eddeh's Captures folder, open it from the panel. They are also copied to the clipboard.
+
+### How long does the history keep screenshots?
+
+30 days. Older ones are deleted automatically.
+
+### Does it replace ⌘⇧4?
+
+No, both keep working. Eddeh's hotkeys use the same selection and add the clipboard and history.
+
+### What is the shortcut for a screenshot on a Mac?
+
+⌘⇧3 for the whole screen, ⌘⇧4 for an area and ⌘⇧5 for the toolbar. In Eddeh, ⌃⌥A, ⌃⌥W and ⌃⌥F. See [every shortcut](https://eddeh.app/how-to-screenshot-on-mac/).
+
+
+---
+
+# Full page screenshots of any website
+
+Source: https://eddeh.app/full-page-screenshot/
+
+Hotkey: ⌃⌥U
+
+Press ⌃⌥U in Eddeh, type or paste a web address, pick Desktop, Tablet or Phone, and click Capture Whole Page. You get the whole page, top to bottom, as one image in your capture history and on your clipboard.
+
+Unlike stitching screenshots by hand, Eddeh loads images that only appear as you scroll, shows sticky headers once instead of on every screen, and hides scrollbars.
+
+## How to capture a whole page
+
+1. Press ⌃⌥U, or rest the pointer on the panel's Screenshot tile and click Web page. A web address on your clipboard is filled in.
+2. Choose a width: Desktop (1440), Tablet (1024) or Phone (390).
+3. Click Capture Whole Page. You can close the panel; Eddeh tells you when it's done.
+
+## What Eddeh does that stitching doesn't
+
+- Scrolls the page once first, so images and sections that load as you scroll are there.
+- Waits for images and fonts before taking the picture.
+- Shows sticky headers and sidebars once, in their place, instead of repeating them down the page.
+- Hides scrollbars and plays muted videos so you see a frame, not a play button.
+- Captures pages in their own colors, even when your Mac is in dark mode.
+
+## Desktop, tablet and phone
+
+The phone width uses an iPhone's browser identity, so sites send their phone layout, just as a phone would see it. It's a quick way to check a design at three sizes or to send a client the whole page.
+
+## Where the image goes
+
+The finished page is saved to your [capture history](https://eddeh.app/screenshot-app/) with the site's name, and copied to the clipboard. Very tall pages are cut at 20,000 points, which is long enough for nearly every page; the status says when a page was cut.
+
+## How it works
+
+Eddeh loads the page in a hidden Safari engine off the screen, in a private session with no cookies from your browser. That means pages you're signed in to in your browser are captured signed out.
+
+## Other ways
+
+Firefox has a built-in full page screenshot (right-click, Take Screenshot, Save full page). In Chrome it is hidden in the developer tools. Safari has none. Eddeh works for any address, from any app, with a hotkey.
+
+## Common questions
+
+### How do I take a full page screenshot on a Mac?
+
+In Eddeh, press ⌃⌥U, paste the address and click Capture Whole Page. In Firefox, right-click and choose Take Screenshot.
+
+### Can it capture a page I'm logged in to?
+
+No. Eddeh loads pages in a private session, so they are captured as a visitor sees them.
+
+### How long can a page be?
+
+Up to 20,000 points tall. Longer pages are cut, and the status says so.
+
+### Can I see how a site looks on a phone?
+
+Yes. Choose Phone and the site sends its phone layout at 390 points wide.
+
+
+---
+
+# Copy text from anywhere on your screen
+
+Source: https://eddeh.app/copy-text-from-screen/
+
+Hotkey: ⌃⌥T
+
+Press ⌃⌥T, drag over the text you want, and it's on your clipboard. It works on pictures, paused videos, slides in a call, scanned PDFs, error dialogs and apps that won't let you select text.
+
+The text is read on your Mac with Apple's own recognition. Nothing is uploaded, and Eddeh keeps the structure: headings, lists, tables and columns come out as they look.
+
+## How to copy text from the screen
+
+1. Press ⌃⌥T, or rest the pointer on the panel's Screenshot tile and click Text.
+2. Drag a rectangle over the text. Press Esc to cancel.
+3. Paste. A note tells you how many lines were copied.
+
+## Structure, not just words
+
+Plain text recognition gives you a stream of lines. Eddeh looks at where each line sits and rebuilds the layout:
+
+- Headings: larger text becomes a heading.
+- Lists: bullets, dashes and numbers become a list, with indents kept.
+- Tables: lines in the same columns become a table.
+- Columns: two columns are read left then right, not across.
+- Paragraphs: wrapped lines are joined, and hyphens at line ends removed.
+
+The clipboard gets three versions at once: Markdown as plain text, plus HTML and rich text. Paste into Notes, Pages or Google Docs and you get real headings and lists; paste into a plain text field and you get Markdown.
+
+Fonts, bold, italics and links can't be seen in pixels, so they aren't kept.
+
+## Good uses
+
+- A slide someone is sharing in a call.
+- A paused video frame with a list, a command or a quote.
+- A scanned PDF or a picture of a document.
+- An error message in a dialog you can't select.
+- A table on a website that copies badly.
+
+## Compared with Live Text
+
+macOS's Live Text lets you select text in pictures opened in Preview, Photos or Safari. It needs the picture open in one of those apps. Eddeh works on anything on the screen, in one step, and keeps the layout.
+
+## Privacy and languages
+
+Recognition runs on your Mac with Apple's Vision framework, which detects the language automatically. Nothing is sent anywhere. The first use asks for Screen Recording permission.
+
+## Common questions
+
+### How do I copy text from an image on a Mac?
+
+Press ⌃⌥T in Eddeh and drag over it. Or open the image in Preview and select the text with Live Text.
+
+### Can it copy text from a video?
+
+Yes. Pause the video, press ⌃⌥T and drag over the frame.
+
+### What is the best OCR for Mac?
+
+For pictures you open, Live Text works well. For anything on screen, Eddeh reads it with ⌃⌥T and keeps headings, lists and tables.
+
+### Is my text uploaded?
+
+No. It is recognized on your Mac.
+
+
+---
+
+# Clipboard history for your Mac
+
+Source: https://eddeh.app/clipboard-manager/
+
+Hotkey: ⌃⌥V
+
+Press ⌃⌥V and Eddeh shows everything you copied: text, links, images and files. Type to search, press Return, and it's pasted where you were.
+
+It keeps up to 200 items for 30 days, lets you pin the ones you use often, and skips passwords. Everything stays on your Mac.
+
+## How to use it
+
+1. Copy as usual. Eddeh keeps each item in the background.
+2. Press ⌃⌥V where you want to paste.
+3. Type a few letters to search, or use the arrow keys.
+4. Press Return to paste, or hold Option and press Return to paste as plain text.
+
+![Eddeh's clipboard history with a pinned line of text, then a link, a color, code, a PDF and an image](https://eddeh.app/img/clipboard.png)
+
+Pinned items first, then everything you copied, newest first.
+
+## What it keeps
+
+| Kind | How it's kept |
+| --- | --- |
+| Text | With its formatting (rich text and HTML), so pasting keeps bold and links |
+| Links | As text, with a link icon |
+| Images | As PNG, shown as a thumbnail |
+| Files | As the file's location, with its icon and name |
+
+Each item shows the app it came from and how long ago. Copying the same thing again moves it to the top rather than adding it twice.
+
+## Pin what you paste often
+
+Right-click an item and choose Pin. Pinned items sit at the top and are never removed, however old: an address, a sign-off, a command you type every day. Clear Unpinned Items empties the rest.
+
+## Limits
+
+Up to 200 unpinned items, none older than 30 days, and images up to 300 MB together. The oldest go first.
+
+## Passwords are skipped
+
+- Items marked concealed or temporary, as 1Password and other password managers mark them, are never kept.
+- Nothing is recorded while a password manager is the app in front: 1Password, Bitwarden, Keychain Access, Passwords, LastPass, Dashlane and Enpass.
+- Eddeh's own [password generator](https://eddeh.app/password-generator/) marks its copies so they stay out too.
+
+## Privacy
+
+The history lives in Eddeh's folder on your Mac. It isn't synced or uploaded. Pasting into another app needs Accessibility permission; without it, Eddeh copies the item and you press ⌘V yourself.
+
+New to clipboard managers? Read [how to see your clipboard history on a Mac](https://eddeh.app/clipboard-history-mac/).
+
+## Common questions
+
+### How do I get copy and paste history on a Mac?
+
+Use a clipboard manager. In Eddeh, press ⌃⌥V. See [the guide](https://eddeh.app/clipboard-history-mac/).
+
+### How do I paste without formatting on a Mac?
+
+In Eddeh's history, hold Option when you paste. In many apps, ⌥⇧⌘V also pastes plain text.
+
+### Does it keep passwords?
+
+No. Items from password managers are skipped.
+
+### Is my clipboard history uploaded?
+
+No. It stays on your Mac.
+
+
+---
+
+# Send files from your Mac to any phone or computer
+
+Source: https://eddeh.app/send-files/
+
+Hotkey: ⌃⌥S
+
+Press ⌃⌥S, add the files, and click Show QR Code. The other person points their phone's camera at the code and a page opens in their browser with your files, ready to look at and download. They need no app and no account.
+
+It works with Android phones, iPhones, Windows PCs and anything else with a browser, as long as it is on the same network as your Mac. The files go straight from your Mac to that device; nothing is uploaded to a server.
+
+## How to send files
+
+1. Press ⌃⌥S, or rest the pointer on the Tools tile of Eddeh's panel and click Send.
+2. Add files: drop them on the panel or click Choose Files. Files you copied in the Finder can be added with one click. A folder adds everything inside it.
+3. Click Show QR Code.
+4. On the phone, open the camera and point it at the code. On a computer, type the address shown beside the code into a browser.
+
+![Eddeh's Send panel with five files, a QR code and the link's address](https://eddeh.app/img/send.png)
+
+The files, the code to scan, and the same link as an address.
+
+On a MacBook with a notch you can also drag files from the Finder onto the notch: the panel opens on Send, and dropping them there adds them.
+
+## What the other person sees
+
+A page that shows the files before anything is downloaded. Up to four files come as large cards; more come as a grid.
+
+- Photos show as photos. On an iPhone, hold a photo to save it to Photos.
+- Videos and sound play in the browser, when it is a format the browser knows.
+- Documents show their first page, and text files their first lines.
+- Every file has a Download button. A tap on a file opens it large, and a swipe goes to the next one.
+
+![A phone's browser showing a photo, a video and a text file sent from a Mac, each with a Download button](https://eddeh.app/img/send-page.png)
+
+The page a phone opens after scanning the code.
+
+The small pictures are made on your Mac, so a phone also sees kinds of file its own browser can't open, such as HEIC photos on Android or Pages and Keynote documents.
+
+## Compared with AirDrop and the rest
+
+| Way | Works with | The catch |
+| --- | --- | --- |
+| AirDrop | Apple devices and some newer Android phones | Nothing for Windows, Linux or older phones |
+| A cable | Most phones | Needs the cable, and often extra software on the Mac |
+| Email or a chat app | Everything | Size limits, and the file goes through a server |
+| A cloud link | Everything | Upload first, then download, and an account |
+| Eddeh's Send | Anything with a browser on your network | Both devices must be on the same network |
+
+## Private by design
+
+- The files travel over your own Wi-Fi or Ethernet, from your Mac to the other device. They never leave your network.
+- The link has a random address that only someone who scans the code or is given the link knows.
+- The link stops when you click Stop Sharing, when you clear the list, or 30 minutes after it was last used.
+- Sending is on only while you use it. Close the panel with no link on and nothing is listening, unless you chose Always ready to receive.
+
+The link is plain http inside your network, like a printer's or a router's own page. On a network you share with strangers, such as a cafe's, stop sharing when you are done.
+
+## Between nearby devices
+
+Eddeh uses the open LocalSend protocol (localsend.org), so it finds other devices on your network by itself. Open Send in Eddeh or LocalSend on the other device and it appears under Nearby Devices. Click it to offer your files; they go once the other person accepts.
+
+It works the other way too. When a nearby device sends to your Mac, a card in Eddeh shows who is sending and what, with Decline and Accept. Accepted files land in your Downloads folder. Turn on Always ready to receive if you want your Mac to be listed even when the Send panel is closed.
+
+Tip: Sending between nearby devices is new and is still being tested with the LocalSend apps themselves. The QR link is the part to rely on today. Sending to a device that asks for a PIN isn't built yet.
+
+## If the page doesn't open
+
+- Check that the phone is on the same Wi-Fi as the Mac, not on mobile data or a guest network.
+- If macOS asks whether Eddeh may accept incoming connections, allow it. The phone can't reach your Mac otherwise.
+- Some office and hotel networks keep devices apart. A phone's own hotspot, with the Mac joined to it, works anywhere.
+- If your Mac changes network, the code changes with it. Scan the new one.
+
+## Common questions
+
+### How do I send files from a Mac to an Android phone?
+
+Put both on the same Wi-Fi. In Eddeh press ⌃⌥S, add the files and click Show QR Code, then scan the code with the phone's camera. The files open in the phone's browser.
+
+### Does the other device need an app?
+
+No. The QR link opens in any browser. To send files back to the Mac, the other device needs Eddeh or LocalSend, since Eddeh uses the open LocalSend protocol.
+
+### Do my files go through the internet?
+
+No. They go from your Mac to the other device over your own network.
+
+### Is there an AirDrop for Windows or Android?
+
+AirDrop reaches Apple devices and some newer Android phones. For everything else, a link on your own network does the same job: Eddeh's Send gives you one as a QR code.
+
+### How large can a file be?
+
+There is no set limit. The file is sent straight from your Mac, at the speed of your own network.
+
+
+---
+
+# Speech to text for your Mac, in every app
+
+Source: https://eddeh.app/voice-typing/
+
+Hotkey: fn · ⌃⌥O
+
+Hold fn, say it, let go. Eddeh types the words where your cursor is: in Mail, Slack, a browser, a document or a code editor.
+
+The speech is recognized on your Mac with Apple's on-device recognizer, so there's no account and no server in between. Punctuation is added and filler words are dropped.
+
+## How to type with your voice
+
+1. Click into a text field in any app.
+2. Hold fn and speak. A small strip at the bottom of the screen shows your words as you go.
+3. Let go. The text is pasted at the cursor a moment later, and your clipboard is put back as it was.
+
+| Key | What it does |
+| --- | --- |
+| Hold fn | Listen while held, type when released |
+| Hold ⌃⌥O | The same, for keyboards where fn is awkward |
+| Tap ⌃⌥O | Hands-free: listen until you tap again (up to 10 minutes) |
+| Esc | Throw away what you said |
+
+Pressing another key while holding fn (an fn shortcut) never turns the microphone on.
+
+## Where the text goes
+
+In a normal text field, Eddeh pastes at the cursor and adds a space if the word before needs one. In some browser and Electron apps it can't tell where the cursor is, so it pastes and leaves the text on the clipboard too. With no text field at all, it copies the text and tells you.
+
+Every result also goes into [clipboard history](https://eddeh.app/clipboard-manager/), so a dictation that landed in the wrong place is never lost.
+
+## Getting good results
+
+- Speak in whole phrases at your normal pace.
+- Pause a moment before letting go; the last words are the last to be recognized.
+- A quiet room or a headset helps. Other voices confuse every recognizer.
+- Read it once before you send. Names and jargon are the usual mistakes.
+
+## Compared with macOS Dictation
+
+macOS Dictation starts with fn pressed twice and stops on its own when you pause. Eddeh is hold to talk: it listens exactly while you hold the key, which suits short messages, chat replies and notes. It also removes fillers such as um and uh. Both use Apple's speech recognition.
+
+## Languages
+
+Eddeh uses your Mac's language, and only languages your Mac can recognize on the device. Others aren't offered rather than being sent to a server.
+
+## Privacy and permissions
+
+Eddeh has no server for speech. It needs Microphone and Speech Recognition to hear you, and Accessibility to paste. It explains each before macOS asks, and macOS shows its own standard notice about speech recognition the first time.
+
+Comparing apps? See the [Wispr Flow alternative](https://eddeh.app/wispr-flow-alternative/) page.
+
+## Common questions
+
+### How do I do speech to text on a Mac?
+
+Turn on Dictation in System Settings, Keyboard and press fn twice. Or in Eddeh, hold fn, speak and let go.
+
+### Does it send my voice to the internet?
+
+Eddeh asks macOS to recognize speech on your Mac and has no servers for it.
+
+### Does it work in every app?
+
+In any app where you can paste text.
+
+### Can I turn it off?
+
+Yes. Click Voice typing in the Enable tile of Eddeh's panel; fn then does nothing.
+
+
+---
+
+# Translate or copy any text you select
+
+Source: https://eddeh.app/translate-selected-text/
+
+Hotkey: ⌃⌥X
+
+Select text in any app (drag, double click or triple click) and a small bar appears above it with Copy and Translate. Click Translate and the translation appears right there.
+
+Translation uses Apple's on-device Translation, so the text stays on your Mac. If the bar ever gets in the way, turn it off for one app or press ⌃⌥X to call it only when you want it.
+
+## How it works
+
+1. Select text in any app.
+2. A bar appears above the selection with Copy and Translate.
+3. Click Translate to see it in your language, or Copy to copy it.
+
+The bar disappears when you click elsewhere, type, scroll or move the pointer away. With a translation open, it stays until you click outside, press Esc or switch apps.
+
+## Choose the language
+
+On macOS 15 and later, choose Translate To in the Text Actions panel; by default it is your Mac's first language. The source language is detected automatically. Languages you haven't downloaded yet offer a button to Apple's Translation Languages settings.
+
+On macOS 14.4 to 14.x, Translate opens Apple's own translation popover, which chooses its own language.
+
+## When it stays out of the way
+
+- Never on password fields or while secure input is on.
+- Never in password managers.
+- Not while you hold ⌘ or ⌃, and not on title bar drags or window resizes.
+- Not in apps you add to Don't Show In. Right-click the bar to add the current app.
+
+Press ⌃⌥X to show the bar on demand, in any app, even with automatic showing turned off.
+
+## Compared with PopClip
+
+PopClip offers dozens of actions and extensions. Eddeh's text actions do two things, copy and translate, without another app or icon. If you want text read from pictures instead, see [text from the screen](https://eddeh.app/copy-text-from-screen/).
+
+## Permission
+
+Reading the selection needs Accessibility. In apps that don't share their selection (some browsers and Electron apps), Eddeh copies the selection briefly and puts your clipboard back, without touching [clipboard history](https://eddeh.app/clipboard-manager/).
+
+## Common questions
+
+### How do I translate selected text on a Mac?
+
+In Eddeh, select it and click Translate in the bar. Without Eddeh, right-click and choose Translate in apps that offer it.
+
+### Is the text sent to a translation service?
+
+No. Apple's Translation runs on your Mac.
+
+### Is there a PopClip alternative?
+
+Eddeh shows a small Copy and Translate bar on any selection, with fewer actions than PopClip.
+
+### Can I turn it off for one app?
+
+Yes. Right-click the bar and choose Don't Show in that app.
+
+
+---
+
+# A color picker for your whole screen
+
+Source: https://eddeh.app/color-picker/
+
+Hotkey: ⌃⌥C
+
+Press ⌃⌥C, click any pixel on the screen, and its color is copied as HEX (or RGB, HSL or Display P3, your choice). A note shows the swatch so you know you got the right one.
+
+Eddeh keeps your last nine colors and your favorites, converts colors you type, and tells you the nearest color name.
+
+## How to pick a color
+
+1. Press ⌃⌥C. macOS's magnifying loupe appears.
+2. Move it over the color and click. Press Esc to cancel.
+3. Paste the color wherever you need it.
+
+The loupe is the same one macOS's own color panel uses, so it needs no Screen Recording permission.
+
+## Formats
+
+| Format | Example |
+| --- | --- |
+| HEX | #3366FF |
+| RGB | rgb(51, 102, 255) |
+| HSL | hsl(225, 100%, 60%) |
+| Display P3 | color(display-p3 0.27 0.4 0.97) |
+
+Choose the format picks are copied in from the Colors panel. HEX, RGB and HSL describe standard sRGB colors; Display P3 keeps the wider colors of Mac screens, and Eddeh tells you when a color is outside sRGB.
+
+## Recent colors and favorites
+
+The Colors panel shows your last nine picks and up to 36 favorites. Right-click a swatch to copy it in any format, add it to favorites or remove it.
+
+## Convert a color
+
+Type or paste a color into the panel's field: #36F, 3366ff, rgb(), hsl(), a Display P3 color, a CSS name like tomato, or plain numbers like 51, 102, 255. Eddeh shows it in every format; press Return to copy it.
+
+## Names
+
+Each color shows the nearest CSS color name, such as Royal Blue or Tomato, which helps when you talk about colors with people who don't read hex.
+
+## Other ways on a Mac
+
+macOS includes Digital Color Meter in Applications, Utilities. It shows values while you hover but doesn't copy them in web formats or keep a history.
+
+## Common questions
+
+### Is there an eyedropper on a Mac?
+
+Yes. Press ⌃⌥C in Eddeh and click any pixel. macOS also has Digital Color Meter.
+
+### How do I find the hex code of a color on my screen?
+
+Press ⌃⌥C, click the color, and the hex code is copied.
+
+### Does it work on a second display?
+
+Yes, on any screen.
+
+### What is Display P3?
+
+The wider color range of Mac screens. Some colors in it can't be written exactly as HEX.
+
+
+---
+
+# An on-screen ruler for your Mac
+
+Source: https://eddeh.app/screen-ruler/
+
+Hotkey: ⌃⌥R
+
+Press ⌃⌥R, click where to start and click where to end. A line shows the distance in points and pixels, and the length is copied.
+
+A magnifier helps you land on the exact pixel, and holding Shift keeps the line straight.
+
+## How to measure
+
+1. Press ⌃⌥R, or click Ruler in the Tools tile of Eddeh's panel.
+2. Click the start point. A magnifier shows the pixels around the pointer.
+3. Click the end point. The length is shown and copied.
+4. Click again to start a new line, or press Esc to close the ruler.
+
+Hold Shift to keep the line horizontal or vertical. A right-click or switching apps also closes it.
+
+## What it shows
+
+A white line with ticks at both ends and a label beside it. A straight line shows its length, such as 240 pt. A slanted line also shows width and height, such as 200 × 133. On a Retina screen, pixels are shown too, because one point is two pixels.
+
+The copied value is the length in points as a bare number, ready to paste into a design tool or CSS.
+
+| Unit | Meaning |
+| --- | --- |
+| pt (points) | What apps and CSS use. Same size on any screen. |
+| px (pixels) | Actual screen dots. Twice the points on a Retina display. |
+
+## Accurate to the pixel
+
+Points snap to pixel centers, so every length is a whole number of pixels. A line stays on the screen it started on, because two screens can have different pixel densities.
+
+## Good uses
+
+- Checking spacing in a design against the spec.
+- Measuring a button or an icon on a website.
+- Sizing a window for a screenshot or a recording.
+- Checking alignment in a slide.
+
+Pair it with the [color picker](https://eddeh.app/color-picker/) to grab a color and its size in the same minute.
+
+## Permission
+
+The magnifier needs Screen Recording. Without it, the ruler still measures; only the magnifier is left out.
+
+## Common questions
+
+### Is there an on-screen ruler for Mac?
+
+Yes. Press ⌃⌥R in Eddeh, click two points, and the distance is shown and copied.
+
+### How do I measure pixels on my Mac screen?
+
+Use the ruler: it shows points and, on Retina screens, pixels.
+
+### Why do points and pixels differ?
+
+Retina screens use two pixels per point in each direction.
+
+### Can I measure a diagonal?
+
+Yes. It shows the length plus width and height.
+
+
+---
+
+# A password and passphrase generator for Mac
+
+Source: https://eddeh.app/password-generator/
+
+Hotkey: ⌃⌥G
+
+Press ⌃⌥G and a new strong password is on your clipboard, with a note that says so. Paste it into the sign-up form, and a minute later Eddeh clears the clipboard.
+
+Open the panel for more control: characters or words, length, which symbols, and a strength meter in bits.
+
+## Two kinds
+
+|  | Characters | Words (passphrase) |
+| --- | --- | --- |
+| Looks like | k7#Qm2!xRp9@Wn4zLs8^ | viable-femur-probiotic-degrease-popular-scorn |
+| Length | 8 to 64 characters | 3 to 10 words |
+| Default | 20 characters, all sets | 6 words with dashes |
+| Best for | Password managers | Things you type or remember |
+
+![Eddeh's password generator making a six word passphrase rated Strong, 77 bits](https://eddeh.app/img/password-words.png)
+
+A six word passphrase, rated by its strength in bits.
+
+## Characters
+
+Choose uppercase, lowercase, numbers and symbols. Every set you turn on appears at least once. Turn on Avoid look-alikes to leave out I, l, 1, |, O, 0 and o, for passwords you read aloud or type from a printout.
+
+## Words
+
+Passphrases use a list of 7,746 common English words from the EFF's long list. Choose a separator (dash, dot, underscore or space), capitalize words, and add a number. Six words are about 77 bits, which is strong.
+
+## How strength is measured
+
+Strength is shown in bits: how many guesses an attacker would need, as a power of two. Under 45 bits is Weak, under 60 Fair, under 80 Strong, and 80 or more Very strong. Each extra bit doubles the work.
+
+## Randomness
+
+Eddeh uses macOS's secure random number generator for every character and word, with no bias toward any of them.
+
+## The clipboard
+
+- The password is marked as concealed, so Eddeh's [clipboard history](https://eddeh.app/clipboard-manager/) and other managers don't keep it.
+- After 60 seconds the clipboard is emptied, unless you copied something else since.
+- It is also cleared when Eddeh quits.
+
+## Where to keep it
+
+A generator makes passwords; it doesn't store them. Save each one in a password manager, such as Apple's Passwords app or 1Password.
+
+## Common questions
+
+### How do I make a passphrase?
+
+In Eddeh's generator choose Words, pick 3 to 10 words and a separator. Six words is about 77 bits.
+
+### How long should a password be?
+
+For a random password, 16 or more characters. Eddeh's default is 20.
+
+### Does Eddeh save my passwords?
+
+No. It makes them and clears the clipboard after a minute.
+
+### Is it random enough?
+
+It uses macOS's secure random number generator.
+
+
+---
+
+# Hide menu bar icons and keep them in reach
+
+Source: https://eddeh.app/hide-menu-bar-icons/
+
+Hotkey: ⌃⌥D
+
+Eddeh hides the menu bar icons you choose and shows them as live copies when you press ⌃⌥D. Click a copy and the real icon's menu opens, then it hides again.
+
+On a MacBook with a notch, this also stops icons from disappearing behind the camera.
+
+## Set it up
+
+1. Open Eddeh's panel, point at the Hidden icons tile and click Edit.
+2. For each icon choose Bar (stays visible), Eddeh (hidden, with a live copy) or Hide (hidden, no copy).
+3. Click Eddeh's arrow in the menu bar. Only the icons you kept are left; click it again to bring them back.
+
+Prefer dragging? Choose Arrange: a thin line appears in the menu bar for a minute, and you ⌘-drag icons to its left to hide them.
+
+## The arrow
+
+Eddeh's menu bar icon is the switch. It is one small rounded key with an arrow in it:
+
+| The arrow | Means | A click |
+| --- | --- | --- |
+| Solid, pointing left | The icons are hidden | Brings them back |
+| Outlined, pointing right | The icons are showing | Hides them again |
+
+A right-click on the arrow opens Eddeh's panel, and Option-click opens the strip of live copies. Nothing else is added to your menu bar.
+
+## Live copies
+
+Press ⌃⌥D, or hold Option and click Eddeh's arrow, and a strip opens under the menu bar with the hidden icons as they look right now.
+
+![A strip under the Mac menu bar showing live copies of six hidden icons](https://eddeh.app/img/eddeh-bar.png)
+
+Hidden icons as live copies. The eye shows them all for ten seconds.
+
+A timer keeps counting and a VPN shows whether it's connected. Opening the strip never shows the real icons; they stay hidden.
+
+The same copies appear in Eddeh's panel, each with its app's name under it. The first three always show; rest the pointer on the tile to see the rest, and Edit to change where each one goes.
+
+![Eddeh's panel with a Hidden icons tile showing three hidden menu bar icons and their names](https://eddeh.app/img/panel.png)
+
+Hidden icons in the panel, with their names. Tidy icons, in the Enable tile, is the same switch as the arrow.
+
+## Click a copy
+
+Eddeh brings out only that icon, clicks it so its own menu opens beside Eddeh's arrow, and moves it back when the menu closes. None of the other hidden icons appear.
+
+## Alerts
+
+When a hidden icon changes (a sync finishes, a VPN drops), a small dot appears on Eddeh's arrow and a ring on that copy. Icons that change all the time, like clocks and graphs, are left out automatically, and you can turn alerts off for any icon by right-clicking its copy.
+
+## How it works
+
+Like Hidden Bar and Ice, Eddeh adds an invisible divider and pushes icons on its far side off the screen. It uses no private menu bar functions. If the divider ever ends up on the wrong side, nothing is hidden.
+
+## Permissions
+
+Screen Recording is needed to draw the copies, and Accessibility to click and move icons. Without them you can still hide icons. On macOS 26, live copies haven't been tested yet.
+
+Comparing tools? See [Bartender alternatives](https://eddeh.app/bartender-alternative/).
+
+## Common questions
+
+### How do I hide icons in the menu bar on a Mac?
+
+Hold ⌘ and drag an icon off the bar to remove it. To hide it but keep it one click away, use a menu bar manager like Eddeh.
+
+### What is a good menu bar manager for Mac?
+
+Bartender, Ice, Thaw and Hidden Bar are the best known. See the [comparison](https://eddeh.app/bartender-alternative/).
+
+### Why do my menu bar icons disappear?
+
+On a MacBook with a notch, icons that don't fit hide behind it. Hiding the ones you rarely use makes room.
+
+### Do hidden apps keep running?
+
+Yes. Only their icons are hidden.
+
+
+---
+
+# Change an external monitor's brightness from your Mac
+
+Source: https://eddeh.app/external-monitor-brightness/
+
+Hotkey: ⌃⌥B
+
+Your Mac's brightness keys ignore most external monitors, which leaves you pressing buttons under the screen. Eddeh gives every display a brightness slider in its panel, beside the volume, and can make the brightness keys work on whichever screen your pointer is on.
+
+It talks to the monitor directly over DDC, the standard most monitors support, so the monitor's own backlight changes.
+
+## How to use it
+
+1. Press ⌃⌥B, or right-click Eddeh's arrow in the menu bar.
+2. Drag the slider beside the screen glyph in the Brightness and sound tile. With two screens, rest the pointer on the tile for the second one. Each slider's tooltip names its screen.
+3. Optional: right-click the tile and turn on the brightness keys for external displays.
+
+![Eddeh's panel with the Brightness and sound tile open: a slider for each of two screens, the volume and the microphone](https://eddeh.app/img/tiles-levels.png)
+
+A slider for each screen in the Brightness and sound tile, here with the volume and the microphone.
+
+## Brightness keys that follow the pointer
+
+With the option on, the brightness keys (F1 and F2) change the screen your pointer is on, in 16 steps, with a small note showing the level. On the built-in screen they work as usual.
+
+## Which monitors work
+
+Most monitors from Dell, LG, Samsung, BenQ, ASUS and others support DDC/CI. It works over USB-C, Thunderbolt and DisplayPort. Some setups block it:
+
+- The HDMI port on M1 Pro MacBook Pros and the M1 Mac mini doesn't pass DDC through. Use USB-C instead.
+- Some monitors have DDC/CI turned off in their own menu. Turn it on there.
+- Some docks and adapters don't pass DDC through.
+
+A screen Eddeh can't control says so on its row, and its slider is off.
+
+## Real brightness, not a dimmed picture
+
+Some apps dim an external screen by darkening the picture, which washes out colors. Eddeh changes the monitor's own backlight, the same as its buttons, so colors and contrast stay right and the monitor uses less power when dimmer.
+
+## Other tools
+
+MonitorControl and Lunar are well-known apps for this, with more options such as volume and contrast. Eddeh does brightness, in one tile among its other tools, next to [volume and microphone](https://eddeh.app/mute-microphone-mac/).
+
+## Common questions
+
+### How do I change the brightness of an external monitor on a Mac?
+
+Use the monitor's buttons, or an app that speaks DDC such as Eddeh, which adds a slider and keyboard control.
+
+### Why don't my brightness keys work on my external monitor?
+
+macOS only controls Apple displays and a few others. An app like Eddeh sends the change to the monitor over DDC.
+
+### Is there a MonitorControl alternative?
+
+Eddeh controls the brightness of external monitors over DDC with a slider and the brightness keys.
+
+### Does it work over HDMI?
+
+On most Macs, yes. On the M1 Pro MacBook Pro and M1 Mac mini, the HDMI port doesn't pass DDC; use USB-C.
+
+
+---
+
+# Mute your Mac's microphone, everywhere at once
+
+Source: https://eddeh.app/mute-microphone-mac/
+
+A Mac has a mute key for the speakers and none for the microphone. To silence the microphone for every app, open System Settings, Sound, Input and drag Input volume all the way to the left.
+
+That is a lot of clicks in the second before you cough. This page covers the quicker ways: the mute shortcut in each call app, and the mute buttons in Eddeh's panel, which sit beside the volume and work for every app at once.
+
+## The built-in ways
+
+| Where | How | Mutes |
+| --- | --- | --- |
+| System Settings, Sound, Input | Drag Input volume to the far left | The microphone, for every app |
+| The call app | Its own mute button or shortcut | You, in that call only |
+| The keyboard's mute key (F10) | Press it | The speakers, not the microphone |
+
+While an app is using the microphone, macOS shows an orange dot in the menu bar. Open Control Center to see which app it is.
+
+## Mute shortcuts in call apps
+
+| App | Mute and unmute |
+| --- | --- |
+| Zoom | ⌘⇧A |
+| Google Meet | ⌘D |
+| Microsoft Teams | ⌘⇧M |
+| FaceTime | The microphone button in the call's controls |
+
+These mute you inside that app. The app has to be in front for its shortcut to work, and other apps still hear the microphone. Shortcuts change now and then, so check the app's own help if one doesn't answer.
+
+## Mute buttons in Eddeh
+
+Eddeh's panel has a Brightness and sound tile. The volume slider is always there; rest the pointer on the tile and the microphone's slider appears under it.
+
+![The Brightness and sound tile with four sliders: two screens, the volume with a speaker button and the microphone with a microphone button](https://eddeh.app/img/levels-tile.png)
+
+Volume is the second slider and the microphone the fourth. The glyph before each is its mute button.
+
+- Click the speaker to mute the sound, or the microphone to mute the microphone. Click again to unmute.
+- Muted, the glyph is struck through and the slider fades. The knob stays where it was, so unmuting brings back the same level.
+- Dragging a muted slider up unmutes it, the way the volume keys do.
+- Each slider's tooltip names the device it controls, such as MacBook Pro Speakers or an external microphone.
+
+## What muting here means
+
+Eddeh uses the device's own mute, the same switch the keyboard's mute key flips for the speakers. A muted microphone sends silence to every app: the call, the recorder and the browser tab alike. It isn't a setting inside one app that another app can ignore.
+
+The sliders follow whichever devices your Mac is using. Plug in a headset and they control the headset. If you change the volume with the keyboard or in Control Center, Eddeh's sliders follow within a second.
+
+Tip: A muted microphone is silent for Eddeh too: [typing with your voice](https://eddeh.app/voice-typing/) hears nothing until you unmute.
+
+## Devices without a level
+
+Some HDMI screens and audio interfaces don't let the Mac set their volume. Their slider is switched off in Eddeh, as it is in macOS. A device that has a level but no mute of its own is muted by taking the level to zero, and unmuting puts it back.
+
+## Permission
+
+None. Eddeh reads and sets the levels; it doesn't listen to the microphone to do so.
+
+## Common questions
+
+### How do I mute my microphone on a Mac?
+
+For every app: System Settings, Sound, Input, and drag Input volume to the left, or click the microphone button in Eddeh's panel. In a call, use the app's own mute.
+
+### Is there a keyboard shortcut to mute the microphone on a Mac?
+
+Not one built into macOS. Call apps have their own: ⌘⇧A in Zoom, ⌘D in Google Meet and ⌘⇧M in Teams.
+
+### How do I know if my microphone is on?
+
+An orange dot in the menu bar means an app is using it. Control Center names the app.
+
+### Does muting in Eddeh mute me in Zoom?
+
+Yes. The microphone itself is muted, so every app gets silence. Zoom's own button will still show you as unmuted.
+
+
+---
+
+# Keep your Mac awake
+
+Source: https://eddeh.app/keep-mac-awake/
+
+Hotkey: ⌃⌥E
+
+Press ⌃⌥E and your Mac won't go to sleep until you press it again: the screen stays on and doesn't lock. A yellow dot shows on Eddeh's arrow in the menu bar, so you can see it's on.
+
+Open the panel for more: a set time, while a particular app is running, every weekday during set hours, and whether the screen stays on too.
+
+## Ways to keep it awake
+
+| Option | Ends |
+| --- | --- |
+| Indefinitely | When you turn it off |
+| 15 min, 1 hour, 2 hours | After that time |
+| Custom | After the time you set, in 5 minute steps |
+| While an app is open | When that app quits |
+| Schedule | At the end of the window, on the days you pick |
+
+![Eddeh's Keep awake panel with durations, an app option and schedules](https://eddeh.app/img/keep-awake.png)
+
+Durations, an app to follow, and schedules.
+
+## The screen stays on too
+
+Like Caffeine, Eddeh keeps the screen on as well: it doesn't dim, go dark, lock or start a screen saver, which suits presentations, reading and video calls. For a long download, backup or build, turn off Keep the display on in the panel: the Mac stays awake and the screen can rest.
+
+## Schedules
+
+A schedule turns keep awake on during set hours on chosen days, such as 9:00 to 17:30 on weekdays. A window that ends before it starts runs past midnight. Turning it off by hand keeps it off until that window ends; pause a schedule to skip it entirely.
+
+## What it doesn't do
+
+- Closing a MacBook's lid still puts it to sleep.
+- It doesn't change your Energy settings; it holds a temporary request that macOS drops when Eddeh quits.
+- It doesn't end when Eddeh restarts: a session you started picks up where it was, with the time it had left.
+
+## When people use it
+
+- A long download, upload or backup.
+- A presentation or a recipe on screen.
+- A build, a render or a script that runs for an hour.
+- Remote access to the Mac from another computer.
+
+## The built-in way
+
+macOS can be kept awake from Terminal with caffeinate, which runs until you stop it. Energy settings in System Settings change it permanently. Eddeh is the quick, temporary version from the menu bar.
+
+## Common questions
+
+### How do I stop my Mac from sleeping?
+
+Press ⌃⌥E in Eddeh. Or change the display and sleep settings under Lock Screen and Energy (or Battery) in System Settings.
+
+### What is an alternative to Amphetamine or Caffeine?
+
+Eddeh keeps your Mac awake for a set time, while an app is open, or on a schedule, from the same menu bar icon as its other tools.
+
+### Will it keep the Mac awake with the lid closed?
+
+No. Closing the lid still puts a MacBook to sleep.
+
+### Does it keep the screen on?
+
+Yes. To let the screen sleep while the Mac stays awake, turn off Keep the display on in the panel.
+
+
+---
+
+# CPU and memory, and what is using them
+
+Source: https://eddeh.app/cpu-memory-monitor/
+
+Hotkey: ⌃⌥M
+
+Press ⌃⌥M for a live CPU graph, memory with pressure and swap, and every app and process you run, heaviest first. Quit or force quit any of them from its row.
+
+It's the part of Activity Monitor you use most, one click from the menu bar. For a quicker look, the panel's Resources tile shows the numbers without opening anything.
+
+## A quick look in the panel
+
+The Resources tile on Eddeh's panel shows CPU, memory and disk as plain numbers. Rest the pointer on it for battery charge and your last internet speed. A click on a number opens the full view behind it:
+
+| Number | Shows | A click opens |
+| --- | --- | --- |
+| CPU | How busy the processor is, in percent | Activity |
+| Memory | Memory used, of what is installed | Activity |
+| Disk | Space used on your Mac's drive | [Storage](https://eddeh.app/mac-ssd-battery-health/) |
+| Battery | The charge, on a Mac that has one | [Battery](https://eddeh.app/mac-ssd-battery-health/) |
+| Internet | Your last download speed | Runs an [internet speed test](https://eddeh.app/internet-speed-test/) |
+
+![Eddeh's panel with the Resources tile open: CPU 23%, Memory 85%, Disk 98%, Battery 81% and Internet 677 Mbps](https://eddeh.app/img/tiles-resources.png)
+
+CPU, memory and disk in the Resources tile, with battery and internet under them.
+
+## What it shows
+
+![Eddeh's Activity panel with CPU, memory, storage, battery and a list of apps sorted by memory](https://eddeh.app/img/activity.png)
+
+CPU and memory, then storage and battery, then processes, here sorted by memory.
+
+|  | Shows |
+| --- | --- |
+| CPU | Total use with a 2 minute graph, split into user and system |
+| Memory | Used of total, cached, swap, and pressure: normal, elevated or critical |
+| Processes | Each app with its CPU and memory, background processes below |
+
+100% is one full processor core, the same as Activity Monitor, so a busy app on a Mac with eight cores can show more than 100%.
+
+## Sorting and grouping
+
+Sort by CPU or by memory. List Apps First puts apps with a Dock icon at the top and background processes below. An app's helper processes are added to it, so a browser shows as one row, not twenty.
+
+## Quit and Force Quit
+
+Hover a row and click its quit button, or right-click it for Quit, Force Quit and Show in Finder. Nothing stops until you confirm.
+
+![Eddeh asking to confirm Quit or Force Quit on a process](https://eddeh.app/img/activity-quit.png)
+
+Every quit asks first.
+
+Quit asks the app politely, so it can offer to save. Force Quit ends it at once, along with every process it started. If a Quit hasn't worked after four seconds, Eddeh tells you and offers Force Quit.
+
+Eddeh can't quit itself or core parts of macOS from the list.
+
+## Unverified apps
+
+Each app's signature is checked once. Apps that are unsigned, ad hoc signed, or not from Apple, a notarized developer or the App Store get a gray shield, and so does anything running from Downloads or a temporary folder. Click "N unverified" to see only those.
+
+It says unverified, not dangerous. Tools installed with Homebrew are often unsigned and show up here too.
+
+## Storage and battery
+
+Two rows under Memory open [storage and battery health](https://eddeh.app/mac-ssd-battery-health/): free space, SSD wear, the largest folders, and battery capacity and cycles.
+
+Coming from Windows? See [Task Manager for Mac](https://eddeh.app/task-manager-for-mac/).
+
+## Common questions
+
+### How do I check CPU usage on a Mac?
+
+Press ⌃⌥M in Eddeh, or open Activity Monitor from Spotlight.
+
+### What is memory pressure?
+
+How hard macOS is working to fit everything in memory. Green or normal is fine; red means it is short.
+
+### Is there a Task Manager on a Mac?
+
+Not by that name. Force Quit (⌘⌥Esc) and Activity Monitor do the job. See [how to use them](https://eddeh.app/task-manager-for-mac/).
+
+### Why is a process marked unverified?
+
+Its code isn't signed by Apple, a notarized developer or the App Store. That's common for developer tools and not a sign of malware by itself.
+
+
+---
+
+# SSD and battery health for your Mac
+
+Source: https://eddeh.app/mac-ssd-battery-health/
+
+Hotkey: ⌃⌥M
+
+Eddeh shows how worn your Mac's SSD is, what takes up the space, and your battery's maximum capacity, cycle count and charger. Click Disk or Battery in the Resources tile of Eddeh's panel, or open Activity (⌃⌥M) and click Storage or Battery.
+
+These numbers come straight from the drive and the battery, the same ones System Settings and disk tools read, in one place.
+
+## Battery health
+
+![Eddeh's Battery panel with maximum capacity, cycles, charge and charger](https://eddeh.app/img/battery.png)
+
+Maximum capacity, condition and cycles, then charge, temperature and charger.
+
+| Value | What it means |
+| --- | --- |
+| Maximum capacity | How much a full charge holds compared with new. Same number as System Settings. |
+| Cycles | Full charges used, out of what the battery is rated for (often 1,000). |
+| Condition | Normal, or Service Recommended. |
+| Holds | The capacity in mAh against its design capacity. |
+| Charger | The adapter's watts while plugged in. |
+
+Eddeh notes the capacity once a day and draws a trend once there are a few days, so you can see how quickly it falls.
+
+### When to replace a battery
+
+Apple designs Mac laptop batteries to keep up to 80% of their original capacity at their rated cycle count. As capacity falls you'll notice shorter days, and macOS shows Service Recommended when the battery needs attention.
+
+## SSD health
+
+Eddeh reads the drive's own health log, the same one tools such as smartctl read, without asking for an administrator password.
+
+- Life used: how much of the drive's rated writing endurance is spent.
+- Data written: everything ever written to it.
+- Powered on: hours the drive has run.
+- Temperature, power cycles, unsafe shutdowns and media errors.
+
+The drive reads Good, Worn (80% or more of its life used) or Check drive (a warning from the drive itself, media errors, or spare space running low).
+
+## What takes up space
+
+Storage shows free space the way System Settings counts it, then measures the largest items in your home folder: Desktop, Documents, Downloads, Movies, Music and others, plus hidden folders like caches. Click a folder to look inside it, and go deeper from there. Hover for Show in Finder.
+
+Eddeh never deletes anything. It shows you where the space went; you decide what to remove.
+
+## Built-in ways
+
+System Settings, General, Storage shows categories and recommendations, and Battery shows battery health. Neither shows SSD wear. Eddeh puts all three together.
+
+## Common questions
+
+### How do I check battery health on a MacBook?
+
+Open System Settings, Battery and look at Battery Health. Eddeh shows the same maximum capacity and also the cycle count and charger.
+
+### How do I check SSD health on a Mac?
+
+macOS doesn't show it. Eddeh reads the drive's health log: life used, data written and hours on.
+
+### How do I see what is taking up space on my Mac?
+
+Eddeh's Storage view lists the largest items in your home folder, and you can look inside each.
+
+### Does Eddeh delete files?
+
+No. It only shows sizes.
+
+
+---
+
+# Internet speed test in your menu bar
+
+Source: https://eddeh.app/internet-speed-test/
+
+Hotkey: ⌃⌥K
+
+Press ⌃⌥K, or click Internet in Eddeh's panel, and about 20 seconds later you have your download and upload speed and your ping. No website and no ads.
+
+Eddeh uses networkQuality, the test Apple builds into macOS, against Apple's servers.
+
+## How to run it
+
+1. Press ⌃⌥K from any app. A short confirmation says the test has started.
+2. Wait about 20 seconds while it measures download, then upload.
+3. The confirmation comes back with your download and upload speed.
+
+You can also start it from the panel: rest the pointer on the Resources tile and click Internet. The number dims while the test runs, and a click then stops it. Afterwards it shows your download speed, and its tooltip has the upload speed, the ping, when the test ran and over which connection.
+
+## Reading the numbers
+
+| Number | What it means |
+| --- | --- |
+| Download | How fast data reaches you. Streaming and downloads. |
+| Upload | How fast data leaves. Video calls, backups, sending files. |
+| Ping | The delay when the connection is quiet, in milliseconds. |
+
+Download decides how quickly pages and videos load. Upload matters as soon as you are on a call or send large files. Ping matters for calls and games: a low number means little delay between you and the other end.
+
+## Why results differ from speedtest.net
+
+Each test uses different servers and methods. Speedtest picks a server near you; networkQuality uses Apple's content network and many parallel connections. Wi-Fi, other devices on the network, and the time of day change results more than the test does. Compare tests from the same tool.
+
+## Tips for a fair test
+
+- Pause big downloads and backups first.
+- Test on Wi-Fi near the router and again farther away to see the difference.
+- Use a cable if you want to measure the line itself.
+
+The last result is kept, so the panel shows it until you test again.
+
+## Common questions
+
+### How do I test my internet speed on a Mac?
+
+Press ⌃⌥K in Eddeh. Or run networkQuality in Terminal.
+
+### What is networkQuality?
+
+Apple's speed and responsiveness test, built into macOS 12 and later.
+
+### Why is my speed lower than my plan?
+
+Wi-Fi, other devices and busy hours all reduce it. Test with a cable to check the line.
+
+### What is a good ping?
+
+Under 30 ms is very good, and under 60 ms is fine for calls.
+
+
+---
+
+# Download a video, its audio or its transcript
+
+Source: https://eddeh.app/video-downloader/
+
+Hotkey: ⌃⌥Y
+
+Press ⌃⌥Y, paste a link, and choose Video, Audio or Transcript. Eddeh shows the title, channel and length first, then saves the file to your Downloads folder.
+
+Video comes as MP4 that QuickTime plays, audio as MP3 or M4A, and the transcript as clean paragraphs of text.
+
+## How to download
+
+1. Press ⌃⌥Y, or rest the pointer on the panel's Tools tile and click Download. A link on your clipboard is filled in.
+2. Check the thumbnail and title.
+3. Choose Video (and a quality), Audio (MP3 or M4A) or Transcript.
+4. Click the button. Progress shows the size and speed; you can close the panel meanwhile.
+
+![Eddeh downloading a video at 720p with size and speed](https://eddeh.app/img/download-progress.png)
+
+A video downloading, with size and speed.
+
+## Formats and quality
+
+| Choice | You get |
+| --- | --- |
+| Video, Best | The highest quality available, as MP4 |
+| Video, 4K to 360p | Only the heights the video has |
+| Audio, M4A | The original audio track, no quality lost |
+| Audio, MP3 | Converted, plays everywhere |
+| Transcript | A text file with paragraphs, also copied |
+
+At equal quality, Eddeh prefers H.264 video so QuickTime and iPhones play it. Above 1080p, YouTube only offers newer formats (VP9 or AV1), which play in VLC and IINA.
+
+![Eddeh after saving a video's audio as MP3](https://eddeh.app/img/download-audio.png)
+
+Audio saved as MP3, with Show in Finder.
+
+## Transcripts
+
+Transcript saves the captions as readable paragraphs, using captions written by people when they exist and automatic ones otherwise. If a video has none, Eddeh can transcribe the audio on your Mac. See [how to get a YouTube transcript](https://eddeh.app/youtube-transcript/).
+
+## Which sites
+
+YouTube and the many other sites the open source tool yt-dlp supports. If a link isn't a video Eddeh can read, it says so.
+
+## The tools behind it
+
+Eddeh uses yt-dlp to fetch, ffmpeg to join video and audio and convert, and Deno, which yt-dlp needs for YouTube. If you have them from Homebrew, Eddeh uses yours. If not, Get Download Tools fetches them into Eddeh's own folder (yt-dlp and Deno are checked against their published checksums). Eddeh keeps its own yt-dlp up to date, once a day at most.
+
+Tip: Download only videos you have the right to keep, such as your own, ones with a license that allows it, or where the site permits it.
+
+## Common questions
+
+### How do I download a YouTube video on a Mac?
+
+Press ⌃⌥Y in Eddeh, paste the link, choose Video and a quality, and click download. It saves an MP4 in Downloads.
+
+### How do I turn a YouTube video into an MP3 on a Mac?
+
+Choose Audio in the same panel and pick MP3 or M4A.
+
+### How do I get a YouTube transcript?
+
+Choose Transcript in the same panel. See [how it works](https://eddeh.app/youtube-transcript/).
+
+### Why won't my 4K video play in QuickTime?
+
+YouTube only offers 4K in VP9 or AV1. Play it in VLC or IINA, or choose 1080p.
+
+
+---
+
+# How to take a screenshot on a Mac
+
+Source: https://eddeh.app/how-to-screenshot-on-mac/
+
+Press ⌘⇧3 for the whole screen, ⌘⇧4 to drag over an area, or ⌘⇧5 for a toolbar with every option. Add Control to any of them and the picture goes to the clipboard instead of a file.
+
+That covers most days. Below is each shortcut in detail, where your screenshots are saved and how to change it, the keys that adjust a selection while you drag, and what to do when a screenshot doesn't work.
+
+## The four shortcuts
+
+| Shortcut | What it captures |
+| --- | --- |
+| ⌘⇧3 | The whole screen. With two displays, you get one file per display. |
+| ⌘⇧4 | An area. Drag a rectangle with the crosshair and let go. |
+| ⌘⇧4, then Space | One window. The crosshair turns into a camera; click a window. |
+| ⌘⇧5 | A toolbar with screen, window, area and screen recording, plus options. |
+| Add ⌃ (Control) | Copies the picture to the clipboard instead of saving a file. |
+
+Press Esc at any point to cancel. If you use a Touch Bar MacBook, ⌘⇧6 captures the Touch Bar.
+
+### A screenshot of the whole screen
+
+⌘⇧3 takes the picture at once, with no crosshair. It's the fastest way to keep what you see, and the right one when you will crop later. With an external monitor, both screens are saved as separate files.
+
+### A screenshot of part of the screen
+
+⌘⇧4 is the one most people use every day. Your pointer becomes a crosshair with numbers beside it showing the position. Drag over what you want and let go: the file is saved when you release the button.
+
+### A screenshot of one window
+
+Press ⌘⇧4 and then Space. The pointer becomes a camera and the window under it turns blue. Click to capture just that window, with a soft shadow around it and a transparent background. Hold Option while you click to leave the shadow out, which is better for documents and slides.
+
+### The screenshot toolbar
+
+⌘⇧5 opens a small toolbar at the bottom of the screen. It has the same three capture modes plus two recording modes, Record Entire Screen and Record Selected Portion. Its Options menu is where the useful settings live: where to save, a 5 or 10 second timer, whether to show the floating thumbnail, and whether to include the pointer.
+
+## Adjust a selection while you drag
+
+- Hold Space to move the whole selection without changing its size.
+- Hold Shift to lock one side, so you change only the width or only the height.
+- Hold Option to grow or shrink the selection from its center.
+- Press Esc to cancel without saving anything.
+
+These keys save a lot of retakes when you need an exact crop, such as a button for a bug report or one paragraph from a page.
+
+## Where screenshots are saved
+
+By default, macOS saves screenshots to the Desktop as PNG files named "Screenshot" with the date and time. A thumbnail appears in the bottom corner for a few seconds. Click it to crop, draw, add text or sign before the file is saved, or drag it straight into an email or a folder.
+
+To save somewhere else, open ⌘⇧5, click Options and choose a folder under Save to. Many people make a Screenshots folder in Documents so the Desktop doesn't fill up. The Options menu also offers Clipboard, Mail, Messages and Preview.
+
+### Change the format from PNG to JPG
+
+There is no checkbox for it. Open Terminal and run: defaults write com.apple.screencapture type jpg. Use png to go back. JPG files are much smaller for photos; PNG stays sharper for text.
+
+## When the built-in screenshots aren't enough
+
+macOS has no history of your screenshots, so last week's capture is wherever you left it. It can't capture a whole web page that scrolls, and it can't copy the text inside a screenshot. Those are the three reasons people add a screenshot tool.
+
+Eddeh adds all three behind one menu bar icon. [Its screenshot tool](https://eddeh.app/screenshot-app/) has ⌃⌥A for an area, ⌃⌥W for a window and ⌃⌥F for the screen under your pointer, copies every capture to the clipboard and keeps a 30 day history.
+
+![Eddeh's panel with six tiles: Screenshot, Tools, Hidden icons, Enable, Resources, and Brightness and sound](https://eddeh.app/img/panel.png)
+
+Area, Window and Screen at the top left of Eddeh's panel.
+
+For long pages, [whole web page capture](https://eddeh.app/full-page-screenshot/) saves a page as one tall image with sticky headers shown once. To copy words instead of a picture of them, [text from the screen](https://eddeh.app/copy-text-from-screen/) reads any area you drag over and puts the text on the clipboard.
+
+## If a screenshot doesn't work
+
+- Nothing happens: open System Settings, Keyboard, Keyboard Shortcuts, Screenshots, and check that the shortcuts are turned on and not taken by another app.
+- You get a black rectangle: some apps, such as video players and streaming sites, block screenshots of their content.
+- A third-party app can't see other windows: it needs Screen Recording permission in System Settings, Privacy & Security. Reopen the app after allowing it.
+- The thumbnail is in the way: turn off Show Floating Thumbnail in the ⌘⇧5 Options menu, and files are saved at once.
+
+## Common questions
+
+### What is the shortcut for a screenshot on a Mac?
+
+⌘⇧3 captures the whole screen, ⌘⇧4 an area, ⌘⇧4 then Space a window, and ⌘⇧5 opens the screenshot toolbar.
+
+### How do I copy a screenshot instead of saving it?
+
+Hold Control with the shortcut: ⌃⌘⇧4 copies an area to the clipboard, ready to paste with ⌘V.
+
+### Where do screenshots go on a Mac?
+
+To the Desktop by default. Change it in ⌘⇧5, Options, Save to.
+
+### How do I take a screenshot of a whole web page on a Mac?
+
+macOS can't do it on its own. Firefox has a built-in full page screenshot, and Eddeh's [web page capture](https://eddeh.app/full-page-screenshot/) works for any address.
+
+### How do I screenshot on a Mac without the keyboard?
+
+Open Screenshot from Launchpad or Spotlight. It opens the same toolbar as ⌘⇧5.
+
+
+---
+
+# The Snipping Tool for Mac, and what replaces it
+
+Source: https://eddeh.app/snipping-tool-for-mac/
+
+There is no app called Snipping Tool on a Mac. The same thing is built in: press ⌃⌘⇧4 (Control, Command, Shift, 4), drag a rectangle, and the snip is on your clipboard, just like Win+Shift+S.
+
+If you have just moved from Windows, this page maps each Snipping Tool habit to its Mac shortcut, shows where macOS falls short, and how to fill the gaps.
+
+## Windows to Mac, shortcut by shortcut
+
+| On Windows | On a Mac |
+| --- | --- |
+| Win+Shift+S, drag a rectangle | ⌃⌘⇧4, drag a rectangle (copies to the clipboard) |
+| Print Screen | ⌘⇧3 (saves the whole screen) |
+| Alt+Print Screen (active window) | ⌘⇧4, then Space, then click the window |
+| Snipping Tool with a delay | ⌘⇧5, Options, 5 or 10 second timer |
+| Snipping Tool video mode | ⌘⇧5, Record Selected Portion |
+| Paste the snip | ⌘V |
+
+The one habit to unlearn: without Control, ⌘⇧4 saves a file to the Desktop instead of copying. If you mostly paste snips into chats and documents, add Control every time, or change the default as shown below.
+
+## Mark up a snip
+
+After a capture, a thumbnail appears in the bottom corner of the screen for a few seconds. Click it and the Markup window opens: draw, add arrows, shapes and text, highlight, crop, rotate or sign. Click Done to save, or drag the thumbnail into an email or a chat.
+
+If you copied the snip to the clipboard, open Preview and choose File, New from Clipboard (⌘N) to get the same markup tools.
+
+## Make every snip go to the clipboard
+
+Press ⌘⇧5, click Options and choose Clipboard under Save to. From then on, ⌘⇧4 copies instead of saving a file, which is exactly how Win+Shift+S behaves.
+
+## What the Mac doesn't have
+
+- A list of recent snips. Once a snip is on the clipboard and you copy something else, it is gone.
+- Copy the text in a snip. Preview and Photos can select text in pictures you open there, but not straight from a selection on screen.
+- A whole scrolling page in one snip.
+
+Eddeh fills those gaps from the menu bar. Every capture lands in a [capture history](https://eddeh.app/screenshot-app/) you can open with ⌃⌥H, so last week's snip is still there. [Text from the screen](https://eddeh.app/copy-text-from-screen/) (⌃⌥T) reads the words in any area you drag over and copies them as text. And [web page capture](https://eddeh.app/full-page-screenshot/) (⌃⌥U) saves a whole page.
+
+![Eddeh's capture history with three recent captures](https://eddeh.app/img/capture-history.png)
+
+Capture history keeps 30 days of snips, one click away.
+
+Eddeh's capture shortcuts are ⌃⌥A for an area, ⌃⌥W for a window and ⌃⌥F for the screen your pointer is on. They use the same selection as ⌘⇧4, so nothing new to learn, and every capture is also copied to the clipboard.
+
+## Other things Windows users look for
+
+If you are hunting for more Windows tools on a Mac, see [Task Manager for Mac](https://eddeh.app/task-manager-for-mac/) for force quitting and finding what is slow, and [clipboard history on a Mac](https://eddeh.app/clipboard-history-mac/) for the Mac version of Win+V.
+
+## Common questions
+
+### Is there a Snipping Tool on a Mac?
+
+Not by that name. ⌃⌘⇧4 copies a selected area, and ⌘⇧5 opens a toolbar with every option, including a timer and screen recording.
+
+### What is Win+Shift+S on a Mac?
+
+⌃⌘⇧4. Drag a rectangle and the picture is on the clipboard.
+
+### How do I snip with a delay on a Mac?
+
+Press ⌘⇧5, open Options and choose a 5 or 10 second timer.
+
+### Where do my snips go on a Mac?
+
+Without Control, to the Desktop. With Control, to the clipboard. Change the default in ⌘⇧5, Options.
+
+
+---
+
+# Task Manager for Mac: Force Quit and Activity Monitor
+
+Source: https://eddeh.app/task-manager-for-mac/
+
+Press ⌘⌥Esc (Command, Option, Escape). That is the Mac's Ctrl+Alt+Delete: a window opens with your apps, and you can force quit the one that froze.
+
+For the rest of what Task Manager does, such as seeing which app uses the CPU or memory, open Activity Monitor. This guide covers both, how to read them, and when to restart instead.
+
+## Force Quit: when an app freezes
+
+1. Press ⌘⌥Esc.
+2. Select the app that is not responding. Frozen apps are marked "(Not Responding)".
+3. Click Force Quit and confirm.
+
+Other ways to get there: click the Apple menu and choose Force Quit, or hold Option and right-click the app's Dock icon. Force quitting throws away unsaved changes in that app, so give a busy app a minute before you do it.
+
+## Activity Monitor: what is using my Mac
+
+Open Spotlight with ⌘Space, type Activity Monitor and press Return. It lives in Applications, Utilities. Each tab answers one question:
+
+| Tab | What it tells you |
+| --- | --- |
+| CPU | Which apps and processes use the processor right now. Sort by % CPU. |
+| Memory | How much memory each uses, and Memory Pressure for the whole Mac. |
+| Energy | Which apps drain a laptop's battery. |
+| Disk | What is reading and writing to the drive. |
+| Network | What is sending and receiving data. |
+
+To stop a process, select it and click the X button in the toolbar, then Quit or Force Quit.
+
+### Reading memory pressure
+
+Macs use free memory as a cache, so a high "Memory Used" number on its own means little. Look at the Memory Pressure graph at the bottom of the Memory tab. Green is fine. Yellow means the Mac is compressing memory to keep up. Red means it is short and slowing down: quit something heavy or restart.
+
+### Finding the culprit
+
+Sort the CPU tab by % CPU. A process that stays near the top for minutes while you are doing nothing is the usual suspect. Browsers split into many processes, so one busy tab shows up as a helper process under the browser's name.
+
+## The same, from the menu bar
+
+Activity Monitor is a full window you have to open. Eddeh keeps a smaller version one click away: [Activity](https://eddeh.app/cpu-memory-monitor/) (⌃⌥M) shows a live CPU graph, memory with pressure and swap, and every app and process you own, heaviest first.
+
+![Eddeh's Activity panel with CPU, memory, storage, battery and a list of apps sorted by memory](https://eddeh.app/img/activity.png)
+
+CPU, memory and every app you run, sorted by CPU or memory.
+
+Hover a row to quit it. Nothing stops until you confirm, and Force Quit also ends the helper processes an app started. If a plain Quit doesn't work within a few seconds, Eddeh tells you and offers Force Quit.
+
+![Eddeh asking to confirm Quit or Force Quit on a process](https://eddeh.app/img/activity-quit.png)
+
+Every quit asks first: Cancel, Quit or Force Quit.
+
+Eddeh also marks apps and processes that are not signed or notarized with a small shield. That doesn't mean they are harmful (tools from Homebrew are often unsigned), but it helps you notice something unexpected.
+
+## When to restart instead
+
+If many apps are slow, memory pressure stays yellow or red, and quitting the heaviest app doesn't help, restart. It clears memory and background processes that grew over weeks. To check whether your drive or battery is the problem, see [storage and battery health](https://eddeh.app/mac-ssd-battery-health/).
+
+## Common questions
+
+### What is Ctrl+Alt+Delete on a Mac?
+
+⌘⌥Esc. It opens the Force Quit window.
+
+### Is there a Task Manager on a Mac?
+
+Not by that name. Force Quit ends frozen apps and Activity Monitor shows CPU, memory, energy, disk and network use.
+
+### How do I see what is slowing down my Mac?
+
+Open Activity Monitor, sort the CPU tab by % CPU, and check Memory Pressure on the Memory tab.
+
+### How do I force quit an app that won't close?
+
+Press ⌘⌥Esc, select it and click Force Quit. If even that fails, hold the power button to shut down.
+
+
+---
+
+# How to get a YouTube transcript
+
+Source: https://eddeh.app/youtube-transcript/
+
+On YouTube, open the video's description and click Show transcript. A panel opens with the full text and timestamps, which you can select and copy.
+
+That works for one video and gives you timestamps on every line. Below: how to remove them, what to do when there is no transcript button, and how to get a clean text file in one step.
+
+## Get the transcript on YouTube
+
+1. Open the video on youtube.com in a browser.
+2. Click the description under the title to expand it.
+3. Scroll to the bottom of the description and click Show transcript.
+4. In the transcript panel, click the three dots and choose Toggle timestamps to hide them.
+5. Drag to select the text, or click in the panel and press ⌘A, then copy with ⌘C.
+
+In the YouTube app on a phone the same button is in the description, but copying long text there is awkward. A computer is easier.
+
+## Why there may be no transcript
+
+- The uploader turned captions off.
+- The video is too new, and YouTube hasn't made automatic captions yet.
+- The language isn't one YouTube makes automatic captions for, or the audio is mostly music.
+- It's a live stream that is still running.
+
+## Clean text instead of a timestamped list
+
+A copied transcript is a column of short lines, one every few seconds. To read it or quote it, you have to join lines and remove repeats. Eddeh's [downloader](https://eddeh.app/video-downloader/) does that for you and gives you paragraphs.
+
+![Eddeh's download panel getting the transcript of a YouTube video](https://eddeh.app/img/download-transcript.png)
+
+Paste the link, choose Transcript, and the text is saved and copied.
+
+1. Press ⌃⌥Y in Eddeh (a YouTube link on your clipboard is filled in).
+2. Choose Transcript.
+3. The text is saved in Downloads as a file named after the video, with the title and link at the top, and copied to your clipboard.
+
+Eddeh uses captions written by people when the video has them, in the spoken language or English. Otherwise it uses YouTube's automatic captions. It joins the lines into paragraphs, starts a new paragraph after a pause, and removes the repeated lines automatic captions have.
+
+### Videos with no captions at all
+
+If a video has none, Eddeh downloads the audio to a temporary folder and transcribes it on your Mac with Apple's speech recognition. This needs the Speech Recognition permission and takes a while for a long video. Clear speech in one language works best; music and people talking over each other hurt accuracy.
+
+## What people use transcripts for
+
+- Finding one sentence in a long lecture or podcast.
+- Quoting a speaker accurately.
+- Studying a talk in another language at your own pace.
+- Reading faster than the video plays.
+- Keeping notes that last even if the video is taken down.
+
+Use transcripts the way the video's owner would allow. Quoting a few lines with credit is fine; republishing someone's whole talk is not.
+
+## Related
+
+To keep the audio instead, the same panel saves MP3 or M4A; see the [YouTube downloader for Mac](https://eddeh.app/video-downloader/). To copy words from a paused frame, a slide or a PDF, use [text from the screen](https://eddeh.app/copy-text-from-screen/).
+
+## Common questions
+
+### How do I get the transcript of a YouTube video?
+
+Expand the description and click Show transcript. Or paste the link into Eddeh's downloader and choose Transcript for a clean text file.
+
+### How do I copy a YouTube transcript without timestamps?
+
+In the transcript panel, click the three dots and choose Toggle timestamps, then select and copy.
+
+### Why is there no Show transcript button?
+
+The video has no captions: they were turned off, the video is too new, or YouTube couldn't make automatic ones.
+
+### Can I get a transcript of a video without captions?
+
+Eddeh can transcribe the audio on your Mac when a video has no captions at all.
+
+
+---
+
+# How to see your clipboard history on a Mac
+
+Source: https://eddeh.app/clipboard-history-mac/
+
+A Mac's clipboard holds one thing at a time. To see it, click the Finder, then Edit, Show Clipboard. Anything you copied before that is gone.
+
+To get a real history, like Win+V on Windows, you need a clipboard manager. This page explains what macOS keeps, what to look for in a manager, and how to use one well.
+
+## What the Mac keeps on its own
+
+- One item: the last thing you copied. Copy something new and the old one is replaced.
+- Show Clipboard in the Finder's Edit menu shows that one item.
+- Universal Clipboard shares it with your iPhone and iPad when they are near and signed in to the same Apple Account.
+- Recent versions of macOS add a short clipboard history to Spotlight, kept for a limited time.
+
+If you only need the last thing you copied, that is enough. If you have ever copied a link, then copied something else and lost the link, read on.
+
+## What a clipboard manager adds
+
+A clipboard manager watches what you copy and keeps it. You open it with a hotkey, find an older item and paste it. Good ones keep text with its formatting, images and files, and let you search.
+
+| Check | Why it matters |
+| --- | --- |
+| What it keeps | Text only, or also images and files. |
+| How long | A day, a month, or forever. |
+| Passwords | It should skip what password managers copy. |
+| Where it's stored | On your Mac, or synced through a server. |
+| Pinning | Keep snippets you paste often at the top. |
+
+## Clipboard history in Eddeh
+
+Press ⌃⌥V and a panel lists what you copied: text with its formatting, links, images and files, each with the app it came from and how long ago.
+
+![Eddeh's clipboard history with a pinned line of text, then a link, a color, code, a PDF and an image](https://eddeh.app/img/clipboard.png)
+
+Pinned items at the top, then everything you copied, newest first.
+
+- Type to search, use the arrow keys to move, and press Return to paste into the app you were in.
+- Hold Option while you paste to paste as plain text, without fonts or colors.
+- Right-click an item to pin it, copy it again or delete it.
+
+Eddeh keeps up to 200 items for 30 days, and images up to 300 MB in total. Pinned items stay until you unpin them. Copying the same thing again moves it to the top instead of making a duplicate. Everything stays on your Mac; nothing is synced or uploaded.
+
+### Passwords stay out
+
+Items that password managers mark as concealed or temporary are skipped, and nothing is recorded while 1Password, Bitwarden, Keychain Access or another password manager is in front. Eddeh's own [password generator](https://eddeh.app/password-generator/) marks its copies the same way, and clears them from the clipboard after a minute.
+
+## Habits that make it worth having
+
+- Copy several things in a row, then paste them one by one from the panel.
+- Pin what you type often: an address, a sign-off, a command.
+- Search for the link you copied yesterday instead of finding the page again.
+- Paste as plain text when moving words from a web page into a document.
+
+Text you speak with [voice typing](https://eddeh.app/voice-typing/) also lands in the history, so nothing you dictated is lost. More details are on the [clipboard history tool page](https://eddeh.app/clipboard-manager/).
+
+## Common questions
+
+### Does a Mac have clipboard history?
+
+It keeps one item, and recent macOS versions keep a short history in Spotlight. A clipboard manager keeps much more.
+
+### How do I see what is on my clipboard on a Mac?
+
+In the Finder, choose Edit, Show Clipboard.
+
+### What is Win+V on a Mac?
+
+There is no built-in equivalent with long history. In Eddeh it is ⌃⌥V.
+
+### Does a clipboard manager see my passwords?
+
+A good one skips items password managers mark as concealed. Eddeh skips them and records nothing while a password manager is in front.
+
+
+---
+
+# A Wispr Flow alternative for Mac
+
+Source: https://eddeh.app/wispr-flow-alternative/
+
+Wispr Flow made holding a key and talking feel like a normal way to type. If you want that habit with your speech recognized on your own Mac and no account, there are two options already on or close to your Mac: Apple's Dictation, and voice typing in Eddeh.
+
+Here is how they compare, what you give up, and which suits what kind of writing.
+
+## Why people look for an alternative
+
+- Privacy: they want audio processed on the computer, not sent to a service.
+- Cost: they type with their voice a little, not all day.
+- Simplicity: they want their words typed, not rewritten by AI.
+- Fewer apps: they'd rather have voice typing inside a tool they already use.
+
+Wispr Flow's features, pricing and where it processes audio can change, so check its own site for the current details.
+
+## The three options side by side
+
+|  | macOS Dictation | Eddeh voice typing | AI dictation apps |
+| --- | --- | --- | --- |
+| Start | Press fn twice or 🌐 | Hold fn, or tap ⌃⌥O | Hold a key |
+| Where speech is recognized | On the Mac for supported languages | On the Mac | Usually a server |
+| Account | Your Apple Account | None | Usually yes |
+| Rewrites your words | No | No | Often, to clean them up |
+| Punctuation | Yes | Yes, and fillers removed | Yes |
+
+## How voice typing in Eddeh works
+
+1. Click into any text field in any app.
+2. Hold fn and speak. A small strip at the bottom of the screen shows your words as you go.
+3. Let go. The text is pasted at the cursor a moment later, and your clipboard is put back as it was.
+
+For longer text, tap ⌃⌥O to start and tap it again to stop. Press Esc to throw away what you said. Fillers like um and uh are dropped, and a second dictation in the same field gets a space in front of it. Every result also goes into [clipboard history](https://eddeh.app/clipboard-manager/).
+
+Eddeh asks macOS for an on-device speech recognizer, so your voice isn't sent to a server run by Eddeh, and there is nothing to sign in to. It uses your Mac's language and the speech models your Mac has installed.
+
+## What you give up
+
+Eddeh types what you said. It doesn't turn rambling into polished prose, change the tone, or learn your own words with a personal dictionary. If you dictate long emails in a rush and want them tidied, an AI dictation app does more. If you want accurate words where your cursor is, without an account, Eddeh is built for that.
+
+Eddeh is a menu bar toolbox for macOS 13 and later and isn't released yet. Voice typing needs Microphone, Speech Recognition and Accessibility permissions; Eddeh explains each before macOS asks.
+
+## Getting the most out of any voice typing
+
+- Speak in whole phrases, at your normal pace.
+- Pause a moment before letting go: the last words are the last to be recognized.
+- Use a quiet room or a headset. Background voices confuse every recognizer.
+- Read it once before you send. Names and jargon are the usual mistakes.
+
+More about the tool itself is on [type with your voice](https://eddeh.app/voice-typing/).
+
+## Common questions
+
+### Is there a free alternative to Wispr Flow on Mac?
+
+macOS has Dictation built in: turn it on in System Settings, Keyboard, then press fn twice. Eddeh's voice typing is another option, and Eddeh is free.
+
+### Does Eddeh send my voice to a server?
+
+No. Eddeh asks macOS to recognize speech on your Mac and has no servers for it.
+
+### Does it work in every app?
+
+In any app where you can paste: chats, email, documents, browsers and code editors.
+
+### Can it fix my grammar like AI dictation?
+
+No. It adds punctuation and drops filler words, and otherwise types what you said.
+
+
+---
+
+# Bartender alternatives for hiding menu bar icons
+
+Source: https://eddeh.app/bartender-alternative/
+
+The usual Bartender alternatives are Ice and Thaw (open source), Hidden Bar (simple and small), and newer macOS versions' own Menu Bar settings. All of them hide icons you rarely use and bring them back with a click.
+
+Eddeh is another option. It hides icons the same way and also shows them as live copies, so you can see a timer or VPN without bringing it back. Here is how they compare.
+
+## Why menu bars overflow
+
+Every utility adds an icon. On a MacBook with a notch there is less room, and icons that don't fit simply disappear behind the camera, with no warning. A menu bar manager lets you choose which icons stay and hides the rest.
+
+## The alternatives
+
+|  | What it is | Good for |
+| --- | --- | --- |
+| Bartender | The best-known manager, paid | Many settings, triggers and layouts |
+| Ice | Open source | Hiding icons, a second bar, search |
+| Thaw | Open source, continues from Ice | Ice users on newer macOS |
+| Hidden Bar | A small divider | Just hiding, nothing more |
+| macOS Menu Bar settings | Built into recent macOS | Turning some icons off for good |
+| Eddeh | A free toolbox that includes a menu bar manager | Hiding icons, live copies, and other tools in the same icon |
+
+Features and prices change, so check each one's page before you choose.
+
+## How Eddeh hides icons
+
+Eddeh adds an invisible divider beside its own icon. Icons on the far side are pushed off the screen, so only Eddeh's own icon, an arrow, is left. Click the arrow to bring the icons back and again to hide them. It uses no private menu bar functions.
+
+1. Open the Menu Bar panel and choose, for each icon: Bar (stays visible), Eddeh (hidden, with a live copy) or Hide (hidden, no copy).
+2. Click Eddeh's arrow in the menu bar. It hides the icons, and a second click brings them back.
+3. Press ⌃⌥D to see the hidden icons as live copies in a strip under the menu bar.
+
+![A strip under the Mac menu bar showing live copies of six hidden icons](https://eddeh.app/img/eddeh-bar.png)
+
+Hidden icons as live copies, under the menu bar.
+
+## Live copies
+
+A live copy is a picture of the hidden icon as it looks right now, refreshed every second while you look. A timer keeps counting and a VPN shows whether it is connected. A small dot on Eddeh's arrow tells you when a hidden icon changed, so you notice a finished download or a dropped connection without opening anything.
+
+Click a copy and Eddeh brings out only that icon, clicks it so its own menu opens, and puts it back afterwards. The rest stay hidden.
+
+![Eddeh's panel with a Hidden icons tile showing three hidden menu bar icons and their names](https://eddeh.app/img/panel.png)
+
+The same copies in Eddeh's panel, with their names.
+
+## macOS 26
+
+Hiding icons works the same way on newer macOS. Drawing live copies relies on a screen capture call Apple removed in macOS 26, so on that version live copies need a different method that hasn't been tested yet. Recent macOS also lets you turn individual items off in System Settings, Menu Bar, which covers part of what managers are used for.
+
+## Which should you choose?
+
+If you only want to hide icons, a dedicated manager does exactly that, some with many more settings. If you also want clipboard history, screenshots, a color picker and the rest without adding more icons, Eddeh keeps them in the same place. See [hidden menu bar icons](https://eddeh.app/hide-menu-bar-icons/) for details and [everything in the kit](https://eddeh.app/mac-utilities-in-one-app/).
+
+## Common questions
+
+### What is the best free alternative to Bartender?
+
+Ice, Thaw and Hidden Bar are the most often recommended, and Eddeh is free too, with its other tools in the same icon.
+
+### How do I hide menu bar icons without an app?
+
+Hold ⌘ and drag an icon off the menu bar to remove it, and turn items off in System Settings. To hide icons but keep them one click away, you need an app.
+
+### Why do some menu bar icons disappear on my MacBook?
+
+They don't fit beside the notch, so macOS hides them. A menu bar manager lets you choose which ones stay visible.
+
+### Which permissions does Eddeh need for this?
+
+Screen Recording to draw live copies, and Accessibility to click and move icons. Without them you can still hide icons.
+
+
+---
+
+# How to check your camera on a Mac before a call
+
+Source: https://eddeh.app/mac-camera-mirror/
+
+The quickest built-in mirror is Photo Booth: open it and your camera picture appears, flipped like a mirror. QuickTime Player works too, with File, New Movie Recording.
+
+This page covers those, menu bar mirrors that are one click away, macOS's own video effects, and a short checklist to look better on camera.
+
+## Built-in ways to see yourself
+
+| App | How | Note |
+| --- | --- | --- |
+| Photo Booth | Open it from Launchpad or Spotlight | Mirrored, full window |
+| QuickTime Player | File, New Movie Recording | Pick the camera from the arrow next to the record button |
+| FaceTime | Open it; your preview shows before you call | Also shows your microphone |
+
+All three work, but each is a window you open and then close, and the camera's green light stays on until you do.
+
+## Menu bar mirrors
+
+A menu bar mirror shows a small preview when you click its icon and turns the camera off when you click away. It's handy in the minute before a call: check your hair, your light and what is behind you, then close it.
+
+## A checklist for the last ten seconds
+
+- Light in front of you, not behind. A window behind you turns you into a silhouette.
+- Camera at eye level. Put the laptop on a few books rather than looking down into it.
+- Eyes about a third of the way from the top of the picture.
+- Look at what's behind you: open doors, laundry, anything private.
+- Look at the camera, not the screen, when you speak.
+
+## macOS video effects
+
+On Macs with Apple silicon, macOS has effects you can turn on while any app uses the camera. Click the camera icon in the menu bar (it appears while the camera is on) and choose Portrait to blur the background, Studio Light to brighten your face and dim the background, or Center Stage to keep you framed if your camera supports it. They are set per app.
+
+This guide is from Eddeh, a kit of small Mac tools behind one menu bar icon. See [everything in Eddeh](https://eddeh.app/mac-utilities-in-one-app/).
+
+## Common questions
+
+### How do I see myself on my Mac camera?
+
+Open Photo Booth. Or in QuickTime Player choose File, New Movie Recording.
+
+### Why is my Mac camera picture flipped?
+
+Previews are mirrored so they feel natural. The other people in a call see you the right way round.
+
+### How do I blur my background on a Mac?
+
+While the camera is on, click the camera icon in the menu bar and turn on Portrait. Call apps such as Zoom and Meet also have their own blur.
+
+### How do I look better on a webcam?
+
+Face a window or a lamp, raise the camera to eye level, and keep your eyes about a third from the top of the frame.
+
+
+---
+
+# The everyday Mac utilities, in one menu bar app
+
+Source: https://eddeh.app/mac-utilities-in-one-app/
+
+Most Macs end up with a pile of small utilities: a screenshot tool, a clipboard manager, a color picker, something to keep the Mac awake, a menu bar manager. Each is good at one thing, and each adds an icon.
+
+Eddeh puts those tools behind one menu bar icon, each with its own hotkey. The name is Arabic: عدّة (eddeh), a kit of tools. Here is what it replaces, and what it doesn't try to be.
+
+## The usual pile
+
+| You need | Usually installed as | In Eddeh |
+| --- | --- | --- |
+| Screenshots with history | A screenshot app | [Screenshots](https://eddeh.app/screenshot-app/), ⌃⌥A ⌃⌥W ⌃⌥F |
+| A whole web page as one image | A browser extension | [Web page](https://eddeh.app/full-page-screenshot/), ⌃⌥U |
+| Text out of a picture | An OCR app | [Text from the screen](https://eddeh.app/copy-text-from-screen/), ⌃⌥T |
+| Copy and paste history | A clipboard manager | [Clipboard](https://eddeh.app/clipboard-manager/), ⌃⌥V |
+| Files to a phone or a PC | A file sharing app | [Send files](https://eddeh.app/send-files/), ⌃⌥S |
+| Speech to text | A dictation app | [Voice typing](https://eddeh.app/voice-typing/), hold fn |
+| Copy or translate selected text | A selection toolbar | [Text actions](https://eddeh.app/translate-selected-text/), ⌃⌥X |
+| A color from the screen | A color picker | [Color picker](https://eddeh.app/color-picker/), ⌃⌥C |
+| Measure on screen | A ruler app | [Screen ruler](https://eddeh.app/screen-ruler/), ⌃⌥R |
+| A strong password | A generator website | [Password generator](https://eddeh.app/password-generator/), ⌃⌥G |
+| Fewer menu bar icons | A menu bar manager | [Hidden icons](https://eddeh.app/hide-menu-bar-icons/), ⌃⌥D |
+| External monitor brightness | A brightness app | [Display brightness](https://eddeh.app/external-monitor-brightness/), ⌃⌥B |
+| Mute the microphone anywhere | A mute app | [Volume and microphone](https://eddeh.app/mute-microphone-mac/) |
+| Stop the Mac sleeping | A caffeine app | [Keep awake](https://eddeh.app/keep-mac-awake/), ⌃⌥E |
+| CPU, memory, force quit | A system monitor | [Activity](https://eddeh.app/cpu-memory-monitor/), ⌃⌥M |
+| Drive and battery health | A disk or battery app | [Storage and battery](https://eddeh.app/mac-ssd-battery-health/) |
+| Internet speed | A speed test website | [Internet speed](https://eddeh.app/internet-speed-test/), ⌃⌥K |
+| Save a video, audio or transcript | A downloader | [Download](https://eddeh.app/video-downloader/), ⌃⌥Y |
+
+## One panel, six tiles
+
+Eddeh's panel is six tiles in two columns, in the grays of Control Center. Each tile shows its three most used controls. Rest the pointer on a tile and it opens to show the rest; move away and it closes.
+
+![Eddeh's panel with six tiles: Screenshot, Tools, Hidden icons, Enable, Resources, and Brightness and sound](https://eddeh.app/img/panel.png)
+
+Eddeh's panel. The small +2 or +3 says how many more controls a tile holds.
+
+| Tile | What is in it |
+| --- | --- |
+| Screenshot | Area, Window, Screen, Web page, Text |
+| Tools | Clipboard, Colors, Ruler, Password, Download, Send |
+| Hidden icons | Live copies of the menu bar icons you hid, with their names |
+| Enable | Switches: Tidy icons, Keep awake, Text actions, Voice typing |
+| Resources | CPU, memory, disk, battery and internet speed as plain numbers |
+| Brightness and sound | A slider for each screen, the volume and the microphone, with mute |
+
+Most of the time you won't open it at all: nearly every tool has a ⌃⌥ hotkey.
+
+## It opens out of the notch
+
+On a MacBook with a notch, a small black circle with Eddeh's mark rests beside the camera. Click it, or the notch itself, and the panel grows out of the notch. A click on the notch, or anywhere else, closes it.
+
+![A MacBook's notch with a small black circle joined to its left side, holding Eddeh's mark](https://eddeh.app/img/notch-rest.png)
+
+The circle beside the notch. It brightens under the pointer.
+
+The same circle tells you when something worked. Copy some text, take a screenshot or finish a speed test, and Eddeh's mark turns into that action's icon for a moment, with a word or two beside the camera.
+
+![The circle beside the notch showing a check mark, with the word Copied at the notch's right](https://eddeh.app/img/notch-copied.png)
+
+After a copy: a check in the circle, and Copied beside the camera.
+
+On a screen without a notch, the same confirmation drops as a small black tab from the top edge and slides back up.
+
+![A small black tab at the top of a screen with a check mark and the word Copied](https://eddeh.app/img/tab-copied.png)
+
+The confirmation on a screen without a notch.
+
+## An arrow in the menu bar
+
+Eddeh's menu bar icon is a small arrow. A click [hides the other icons](https://eddeh.app/hide-menu-bar-icons/) you chose and a second click brings them back, so the icon you added to tidy the menu bar is also the switch. A right-click opens the panel. On a screen without a notch the panel opens under the arrow.
+
+## Why one app
+
+- One icon instead of ten in the menu bar.
+- One set of permissions to grant, each explained before macOS asks.
+- One look and one set of hotkeys that don't clash.
+- One place for confirmations, at the notch, with nothing popping up over your work.
+- Nothing in the Dock, no account, and data that stays on your Mac.
+
+## What it isn't
+
+It isn't the most powerful version of each tool. An app that has done nothing but screenshots for ten years will have more settings than Eddeh's screenshot tool. The bet is that most people use each of these a few times a day and want them close, quick and quiet.
+
+Eddeh is for macOS 13 and later and isn't released yet. Pages on this site say what is built and what is still being tested.
+
+## Looking for a specific replacement?
+
+See the [Bartender alternatives](https://eddeh.app/bartender-alternative/), the [Wispr Flow alternative](https://eddeh.app/wispr-flow-alternative/), the [Snipping Tool for Mac](https://eddeh.app/snipping-tool-for-mac/) and [Task Manager for Mac](https://eddeh.app/task-manager-for-mac/) guides.
+
+## Common questions
+
+### What utilities should every Mac have?
+
+Most people benefit from a clipboard history, a better screenshot tool, a way to keep the Mac awake, and a menu bar manager. Eddeh includes all four.
+
+### Is there an all-in-one utility app for Mac?
+
+Yes, a few: Setapp is a subscription to many separate apps, Raycast is a launcher with extensions, and Eddeh is a single menu bar app with its own tools.
+
+### Does Eddeh need an account?
+
+No. It runs from the menu bar and keeps its data on your Mac.
+
+### Which Macs does it run on?
+
+macOS 13 Ventura or later.

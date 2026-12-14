@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passphrase and password generator for Mac | Eddeh</title>
+<meta name="description" content="Make a strong password or passphrase on your Mac with one hotkey. Shows its strength in bits, clears the clipboard after a minute, and stays out of history.">
+<link rel="canonical" href="https://eddeh.app/password-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eddeh">
+<meta property="og:title" content="Passphrase and password generator for Mac | Eddeh">
+<meta property="og:description" content="Make a strong password or passphrase on your Mac with one hotkey. Shows its strength in bits, clears the clipboard after a minute, and stays out of history.">
+<meta property="og:url" content="https://eddeh.app/password-generator/">
+<meta property="og:image" content="https://eddeh.app/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "A password and passphrase generator for Mac", "description": "Make a strong password or passphrase on your Mac with one hotkey. Shows its strength in bits, clears the clipboard after a minute, and stays out of history.", "dateModified": "2026-12-14", "mainEntityOfPage": "https://eddeh.app/password-generator/", "image": "https://eddeh.app/img/password-words.png", "author": {"@type": "Organization", "name": "gaps inc", "url": "https://gapsinc.xyz"}, "publisher": {"@type": "Organization", "name": "gaps inc", "url": "https://gapsinc.xyz"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I make a passphrase?", "acceptedAnswer": {"@type": "Answer", "text": "In Eddeh's generator choose Words, pick 3 to 10 words and a separator. Six words is about 77 bits."}}, {"@type": "Question", "name": "How long should a password be?", "acceptedAnswer": {"@type": "Answer", "text": "For a random password, 16 or more characters. Eddeh's default is 20."}}, {"@type": "Question", "name": "Does Eddeh save my passwords?", "acceptedAnswer": {"@type": "Answer", "text": "No. It makes them and clears the clipboard after a minute."}}, {"@type": "Question", "name": "Is it random enough?", "acceptedAnswer": {"@type": "Answer", "text": "It uses macOS's secure random number generator."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "Password generator", "item": "https://eddeh.app/password-generator/"}]}</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="Eddeh home">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" width="7" height="7" rx="1.8" fill="#33a6ff"/><rect y="9" width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" y="9" width="7" height="7" rx="1.8" fill="currentColor"/></svg>
+    Eddeh
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a class="by" href="https://gapsinc.xyz">by Gaps Inc</a>
+    <a class="pill dark" href="../#kit">Download</a>
+  </nav>
+</header>
+
+<main class="tool article">
+  <header>
+    <ol class="crumbs"><li><a href="../">Eddeh</a></li><li>Password generator</li></ol>
+    <h1>A password and passphrase generator for Mac</h1>
+    <p class="lede">Press ⌃⌥G and a new strong password is on your clipboard, with a note that says so. Paste it into the sign-up form, and a minute later Eddeh clears the clipboard.</p>
+    <p class="lede">Open the panel for more control: characters or words, length, which symbols, and a strength meter in bits.</p>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="side-box">
+        <p class="side-label">In Eddeh</p><p class="side-name">Password generator</p><p class="keys"><kbd>⌃⌥G</kbd></p><p class="side-card">A strong password or passphrase on your clipboard with one hotkey, cleared after a minute.</p>
+        <p><a class="soon" href="../#kit">Download for Mac</a></p>
+        <p class="req">Free, always · macOS 13 or later</p>
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <p class="side-label">On this page</p>
+        <ol>
+        <li><a href="#two-kinds">Two kinds</a></li>
+        <li><a href="#characters">Characters</a></li>
+        <li><a href="#words">Words</a></li>
+        <li><a href="#how-strength-is-measured">How strength is measured</a></li>
+        <li><a href="#randomness">Randomness</a></li>
+        <li><a href="#the-clipboard">The clipboard</a></li>
+        <li><a href="#where-to-keep-it">Where to keep it</a></li>
+        <li><a href="#questions">Common questions</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <article class="body">
+    <h2 id="two-kinds">Two kinds</h2>
+    <div class="table"><table><thead><tr><th></th><th>Characters</th><th>Words (passphrase)</th></tr></thead><tbody><tr><td>Looks like</td><td>k7#Qm2!xRp9@Wn4zLs8^</td><td>viable-femur-probiotic-degrease-popular-scorn</td></tr><tr><td>Length</td><td>8 to 64 characters</td><td>3 to 10 words</td></tr><tr><td>Default</td><td>20 characters, all sets</td><td>6 words with dashes</td></tr><tr><td>Best for</td><td>Password managers</td><td>Things you type or remember</td></tr></tbody></table></div>
+    <figure class="shot-app"><img src="../img/password-words.png" alt="Eddeh&#x27;s password generator making a six word passphrase rated Strong, 77 bits" width="364" height="385" loading="lazy"><figcaption>A six word passphrase, rated by its strength in bits.</figcaption></figure>
+    <h2 id="characters">Characters</h2>
+    <p>Choose uppercase, lowercase, numbers and symbols. Every set you turn on appears at least once. Turn on Avoid look-alikes to leave out I, l, 1, |, O, 0 and o, for passwords you read aloud or type from a printout.</p>
+    <h2 id="words">Words</h2>
+    <p>Passphrases use a list of 7,746 common English words from the EFF&#x27;s long list. Choose a separator (dash, dot, underscore or space), capitalize words, and add a number. Six words are about 77 bits, which is strong.</p>
+    <h2 id="how-strength-is-measured">How strength is measured</h2>
+    <p>Strength is shown in bits: how many guesses an attacker would need, as a power of two. Under 45 bits is Weak, under 60 Fair, under 80 Strong, and 80 or more Very strong. Each extra bit doubles the work.</p>
+    <h2 id="randomness">Randomness</h2>
+    <p>Eddeh uses macOS&#x27;s secure random number generator for every character and word, with no bias toward any of them.</p>
+    <h2 id="the-clipboard">The clipboard</h2>
+    <ul><li>The password is marked as concealed, so Eddeh&#x27;s <a href="../clipboard-manager/">clipboard history</a> and other managers don&#x27;t keep it.</li><li>After 60 seconds the clipboard is emptied, unless you copied something else since.</li><li>It is also cleared when Eddeh quits.</li></ul>
+    <h2 id="where-to-keep-it">Where to keep it</h2>
+    <p>A generator makes passwords; it doesn&#x27;t store them. Save each one in a password manager, such as Apple&#x27;s Passwords app or 1Password.</p>
+
+    <h2 id="questions">Common questions</h2>
+    <div class="faq">
+      <div><h3>How do I make a passphrase?</h3><p>In Eddeh&#x27;s generator choose Words, pick 3 to 10 words and a separator. Six words is about 77 bits.</p></div>
+      <div><h3>How long should a password be?</h3><p>For a random password, 16 or more characters. Eddeh&#x27;s default is 20.</p></div>
+      <div><h3>Does Eddeh save my passwords?</h3><p>No. It makes them and clears the clipboard after a minute.</p></div>
+      <div><h3>Is it random enough?</h3><p>It uses macOS&#x27;s secure random number generator.</p></div>
+    </div>
+    </article>
+  </div>
+
+  <section class="keep">
+    <h2>Keep reading</h2>
+    <ul class="cards">
+      <li><a href="../clipboard-manager/"><b>Clipboard history</b><span>Everything you copied, searchable. Pin what you use often. Passwords are skipped.</span></a></li>
+      <li><a href="../clipboard-history-mac/"><b>Clipboard history on a Mac</b><span>A Mac&#x27;s clipboard keeps one item. How to see what is on it, what newer macOS keeps, and how a clipboard manager gives you searchable copy and paste history.</span></a></li>
+      <li><a href="../copy-text-from-screen/"><b>Text from the screen</b><span>Drag over anything on screen and copy its text, with headings, lists and tables kept.</span></a></li>
+      <li><a href="../mac-utilities-in-one-app/"><b>Mac utilities in one app</b><span>The small Mac utilities people install one by one, and how one menu bar app keeps screenshots, clipboard history, a color picker and more together.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="../">eddeh.app</a>
+  <span>© 2026 gaps inc</span>
+</footer>
+
+</body>
+</html>

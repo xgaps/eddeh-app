@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPU and memory monitor for the Mac menu bar | Eddeh</title>
+<meta name="description" content="Watch CPU and memory from your Mac menu bar, see which apps use the most, and quit or force quit them from a list. Flags unsigned apps.">
+<link rel="canonical" href="https://eddeh.app/cpu-memory-monitor/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eddeh">
+<meta property="og:title" content="CPU and memory monitor for the Mac menu bar | Eddeh">
+<meta property="og:description" content="Watch CPU and memory from your Mac menu bar, see which apps use the most, and quit or force quit them from a list. Flags unsigned apps.">
+<meta property="og:url" content="https://eddeh.app/cpu-memory-monitor/">
+<meta property="og:image" content="https://eddeh.app/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CPU and memory, and what is using them", "description": "Watch CPU and memory from your Mac menu bar, see which apps use the most, and quit or force quit them from a list. Flags unsigned apps.", "dateModified": "2026-12-13", "mainEntityOfPage": "https://eddeh.app/cpu-memory-monitor/", "image": "https://eddeh.app/img/tiles-resources.png", "author": {"@type": "Organization", "name": "gaps inc", "url": "https://gapsinc.xyz"}, "publisher": {"@type": "Organization", "name": "gaps inc", "url": "https://gapsinc.xyz"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I check CPU usage on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Press ⌃⌥M in Eddeh, or open Activity Monitor from Spotlight."}}, {"@type": "Question", "name": "What is memory pressure?", "acceptedAnswer": {"@type": "Answer", "text": "How hard macOS is working to fit everything in memory. Green or normal is fine; red means it is short."}}, {"@type": "Question", "name": "Is there a Task Manager on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Not by that name. Force Quit (⌘⌥Esc) and Activity Monitor do the job. See how to use them."}}, {"@type": "Question", "name": "Why is a process marked unverified?", "acceptedAnswer": {"@type": "Answer", "text": "Its code isn't signed by Apple, a notarized developer or the App Store. That's common for developer tools and not a sign of malware by itself."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "Activity", "item": "https://eddeh.app/cpu-memory-monitor/"}]}</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="Eddeh home">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" width="7" height="7" rx="1.8" fill="#33a6ff"/><rect y="9" width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" y="9" width="7" height="7" rx="1.8" fill="currentColor"/></svg>
+    Eddeh
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a class="by" href="https://gapsinc.xyz">by Gaps Inc</a>
+    <a class="pill dark" href="../#kit">Download</a>
+  </nav>
+</header>
+
+<main class="tool article">
+  <header>
+    <ol class="crumbs"><li><a href="../">Eddeh</a></li><li>Activity</li></ol>
+    <h1>CPU and memory, and what is using them</h1>
+    <p class="lede">Press ⌃⌥M for a live CPU graph, memory with pressure and swap, and every app and process you run, heaviest first. Quit or force quit any of them from its row.</p>
+    <p class="lede">It&#x27;s the part of Activity Monitor you use most, one click from the menu bar. For a quicker look, the panel&#x27;s Resources tile shows the numbers without opening anything.</p>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="side-box">
+        <p class="side-label">In Eddeh</p><p class="side-name">Activity</p><p class="keys"><kbd>⌃⌥M</kbd></p><p class="side-card">CPU, memory, disk, battery and internet at a glance, and every app and process with Quit and Force Quit.</p>
+        <p><a class="soon" href="../#kit">Download for Mac</a></p>
+        <p class="req">Free, always · macOS 13 or later</p>
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <p class="side-label">On this page</p>
+        <ol>
+        <li><a href="#a-quick-look-in-the-panel">A quick look in the panel</a></li>
+        <li><a href="#what-it-shows">What it shows</a></li>
+        <li><a href="#sorting-and-grouping">Sorting and grouping</a></li>
+        <li><a href="#quit-and-force-quit">Quit and Force Quit</a></li>
+        <li><a href="#unverified-apps">Unverified apps</a></li>
+        <li><a href="#storage-and-battery">Storage and battery</a></li>
+        <li><a href="#questions">Common questions</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <article class="body">
+    <h2 id="a-quick-look-in-the-panel">A quick look in the panel</h2>
+    <p>The Resources tile on Eddeh&#x27;s panel shows CPU, memory and disk as plain numbers. Rest the pointer on it for battery charge and your last internet speed. A click on a number opens the full view behind it:</p>
+    <div class="table"><table><thead><tr><th>Number</th><th>Shows</th><th>A click opens</th></tr></thead><tbody><tr><td>CPU</td><td>How busy the processor is, in percent</td><td>Activity</td></tr><tr><td>Memory</td><td>Memory used, of what is installed</td><td>Activity</td></tr><tr><td>Disk</td><td>Space used on your Mac&#x27;s drive</td><td><a href="../mac-ssd-battery-health/">Storage</a></td></tr><tr><td>Battery</td><td>The charge, on a Mac that has one</td><td><a href="../mac-ssd-battery-health/">Battery</a></td></tr><tr><td>Internet</td><td>Your last download speed</td><td>Runs an <a href="../internet-speed-test/">internet speed test</a></td></tr></tbody></table></div>
+    <figure class="shot-app"><img src="../img/tiles-resources.png" alt="Eddeh&#x27;s panel with the Resources tile open: CPU 23%, Memory 85%, Disk 98%, Battery 81% and Internet 677 Mbps" width="500" height="391" loading="lazy"><figcaption>CPU, memory and disk in the Resources tile, with battery and internet under them.</figcaption></figure>
+    <h2 id="what-it-shows">What it shows</h2>
+    <figure class="shot-app"><img src="../img/activity.png" alt="Eddeh&#x27;s Activity panel with CPU, memory, storage, battery and a list of apps sorted by memory" width="500" height="634" loading="lazy"><figcaption>CPU and memory, then storage and battery, then processes, here sorted by memory.</figcaption></figure>
+    <div class="table"><table><thead><tr><th></th><th>Shows</th></tr></thead><tbody><tr><td>CPU</td><td>Total use with a 2 minute graph, split into user and system</td></tr><tr><td>Memory</td><td>Used of total, cached, swap, and pressure: normal, elevated or critical</td></tr><tr><td>Processes</td><td>Each app with its CPU and memory, background processes below</td></tr></tbody></table></div>
+    <p>100% is one full processor core, the same as Activity Monitor, so a busy app on a Mac with eight cores can show more than 100%.</p>
+    <h2 id="sorting-and-grouping">Sorting and grouping</h2>
+    <p>Sort by CPU or by memory. List Apps First puts apps with a Dock icon at the top and background processes below. An app&#x27;s helper processes are added to it, so a browser shows as one row, not twenty.</p>
+    <h2 id="quit-and-force-quit">Quit and Force Quit</h2>
+    <p>Hover a row and click its quit button, or right-click it for Quit, Force Quit and Show in Finder. Nothing stops until you confirm.</p>
+    <figure class="shot-app"><img src="../img/activity-quit.png" alt="Eddeh asking to confirm Quit or Force Quit on a process" width="344" height="400" loading="lazy"><figcaption>Every quit asks first.</figcaption></figure>
+    <p>Quit asks the app politely, so it can offer to save. Force Quit ends it at once, along with every process it started. If a Quit hasn&#x27;t worked after four seconds, Eddeh tells you and offers Force Quit.</p>
+    <p>Eddeh can&#x27;t quit itself or core parts of macOS from the list.</p>
+    <h2 id="unverified-apps">Unverified apps</h2>
+    <p>Each app&#x27;s signature is checked once. Apps that are unsigned, ad hoc signed, or not from Apple, a notarized developer or the App Store get a gray shield, and so does anything running from Downloads or a temporary folder. Click &quot;N unverified&quot; to see only those.</p>
+    <p>It says unverified, not dangerous. Tools installed with Homebrew are often unsigned and show up here too.</p>
+    <h2 id="storage-and-battery">Storage and battery</h2>
+    <p>Two rows under Memory open <a href="../mac-ssd-battery-health/">storage and battery health</a>: free space, SSD wear, the largest folders, and battery capacity and cycles.</p>
+    <p>Coming from Windows? See <a href="../task-manager-for-mac/">Task Manager for Mac</a>.</p>
+
+    <h2 id="questions">Common questions</h2>
+    <div class="faq">
+      <div><h3>How do I check CPU usage on a Mac?</h3><p>Press ⌃⌥M in Eddeh, or open Activity Monitor from Spotlight.</p></div>
+      <div><h3>What is memory pressure?</h3><p>How hard macOS is working to fit everything in memory. Green or normal is fine; red means it is short.</p></div>
+      <div><h3>Is there a Task Manager on a Mac?</h3><p>Not by that name. Force Quit (⌘⌥Esc) and Activity Monitor do the job. See <a href="../task-manager-for-mac/">how to use them</a>.</p></div>
+      <div><h3>Why is a process marked unverified?</h3><p>Its code isn&#x27;t signed by Apple, a notarized developer or the App Store. That&#x27;s common for developer tools and not a sign of malware by itself.</p></div>
+    </div>
+    </article>
+  </div>
+
+  <section class="keep">
+    <h2>Keep reading</h2>
+    <ul class="cards">
+      <li><a href="../task-manager-for-mac/"><b>Task Manager for Mac</b><span>The Mac&#x27;s Task Manager is two tools: Force Quit (⌘⌥Esc) for frozen apps and Activity Monitor for what uses your CPU and memory. How to use both.</span></a></li>
+      <li><a href="../mac-ssd-battery-health/"><b>Storage and battery health</b><span>SSD wear, free space, the largest folders, and battery capacity and cycles.</span></a></li>
+      <li><a href="../internet-speed-test/"><b>Internet speed</b><span>Download, upload and ping from the menu bar, measured with Apple&#x27;s own test.</span></a></li>
+      <li><a href="../keep-mac-awake/"><b>Keep awake</b><span>Keep your Mac from sleeping for a while, while an app runs, or on a schedule.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="../">eddeh.app</a>
+  <span>© 2026 gaps inc</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Eddeh share links: a Worker in front of an R2 bucket.
+# Deploy: cd server/share && npx wrangler deploy
+# Upload key: npx wrangler secret put UPLOAD_KEY
+name = "eddeh-share"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[[r2_buckets]]
+binding = "SHARES"
+bucket_name = "eddeh-shares"
+
+[vars]
+# Days a link works. The bucket's lifecycle rule deletes files after the same time.
+KEEP_DAYS = "7"
