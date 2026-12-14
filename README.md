@@ -1,14 +1,14 @@
 # Eddeh
 
-Eddeh is a free Mac menu bar app with many small everyday tools behind one
-icon: screenshots, clipboard history, text from the screen, a color picker,
-window snapping, voice typing, keep awake and more. On a MacBook with a
-notch, the panel opens out of the notch.
+Eddeh is a free, open source Mac app that lives in your MacBook's notch and
+menu bar: many small everyday tools behind one icon. Screenshots, clipboard
+history, text from the screen, a color picker, window snapping, voice typing,
+keep awake and more. On a Mac without a notch it opens from the menu bar.
+
+<p align="center"><img src="site/img/readme-hero.png" width="100%" alt="Eddeh's panel opening out of a MacBook's notch"></p>
 
 The name is Levantine Arabic **عدّة** (eddeh): a kit, the set of tools a
 craftsperson carries. Made by gaps inc. Website: [eddeh.app](https://eddeh.app).
-
-<p align="center"><img src="site/img/panel.png" width="500" alt="Eddeh's panel out of the notch"></p>
 
 ## What's inside
 
