@@ -67,7 +67,7 @@ final class CaptureService {
             let id = target.map { String($0) } ?? "none"
             DebugHooks.note("capture: screen \(name), display \(id), -D \(number)")
             args += ["-D", String(number)]
-        case .web: return .cancelled  // WebCaptureController takes web pages
+        case .web, .recording: return .cancelled  // WebCaptureController, ScreenRecorder
         }
         args.append(url.path)
 
@@ -173,6 +173,14 @@ enum Clipboard {
         let pasteboard = NSPasteboard.general
         pasteboard.clearContents()
         pasteboard.writeObjects([item])
+    }
+
+    /// Puts a file on the clipboard, as Finder's Copy does: a recording
+    /// pastes as the movie into Messages, Slack, Mail and Finder.
+    static func copyFile(at url: URL) {
+        let pasteboard = NSPasteboard.general
+        pasteboard.clearContents()
+        pasteboard.writeObjects([url as NSURL])
     }
 
     /// Puts recognized text on the clipboard: Markdown as plain text for

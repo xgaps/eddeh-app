@@ -78,6 +78,8 @@ final class SpeedTest: ObservableObject {
     private var meter = Meter()
     /// Counts runs, so a late "clear the done state" can't end a new run.
     private var generation = 0
+    /// Called once the running test ends (`run(then:)`).
+    private var afterRun: ((Result?) -> Void)?
 
     private init() {
         if let data = UserDefaults.standard.data(forKey: Self.storeKey) {
@@ -89,7 +91,9 @@ final class SpeedTest: ObservableObject {
 
     /// Starts a test unless one is running. With `announce`, the HUD shows
     /// the result (used by the hotkey, when the popover may be closed).
-    func run(announce: Bool = false) {
+    /// `then` gets the result (nil when it failed or was stopped); the
+    /// hourly sample uses it to say when the speed changed.
+    func run(announce: Bool = false, then: ((Result?) -> Void)? = nil) {
         guard !running else {
             if announce { HUD.shared.show("Testing internet speed…", symbol: "speedometer") }
             return
@@ -102,6 +106,7 @@ final class SpeedTest: ObservableObject {
         running = true
         failed = false
         canceled = false
+        afterRun = then
         generation += 1
         startSampling()
         if announce { HUD.shared.show("Testing internet speed…", symbol: "speedometer") }
@@ -147,6 +152,9 @@ final class SpeedTest: ObservableObject {
         sampler?.cancel()
         sampler = nil
         DebugHooks.note("speed: live \(meter.summary)")
+        let after = afterRun
+        afterRun = nil
+        defer { after?(result) }
         if result != nil {
             // Close the ring, then let it fade (RingGauge keeps its length
             // while it fades).

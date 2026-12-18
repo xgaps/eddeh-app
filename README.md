@@ -8,7 +8,7 @@ keep awake and more. On a Mac without a notch it opens from the menu bar.
 <p align="center"><img src="site/img/readme-hero.png" width="100%" alt="Eddeh's panel opening out of a MacBook's notch"></p>
 
 The name is Levantine Arabic **عدّة** (eddeh): a kit, the set of tools a
-craftsperson carries. Made by gaps inc. Website: [eddeh.app](https://eddeh.app).
+craftsperson carries.
 
 ## What's inside
 

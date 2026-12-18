@@ -41,6 +41,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    /// A recording running when Eddeh quits is finished first, so the
+    /// movie file is whole and kept in history.
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        guard ScreenRecorder.shared.isRecording else { return .terminateNow }
+        ScreenRecorder.shared.stop {
+            NSApp.reply(toApplicationShouldTerminate: true)
+        }
+        return .terminateLater
+    }
+
     func applicationWillTerminate(_ notification: Notification) {
         // A copied password doesn't outlive Eddeh on the clipboard.
         PasswordClipboard.clearIfStillOurs()
@@ -65,13 +75,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 // Held while you speak: the press starts, the release ends.
                 // Carbon calls these on the main thread; no Task hop, so
                 // the press and release can't swap places.
-                registered = hotkeys.register(keyCode: hotkey.keyCode, modifiers: Hotkey.modifiers, release: {
+                registered = hotkeys.register(keyCode: hotkey.keyCode, modifiers: hotkey.modifierFlags, release: {
                     MainActor.assumeIsolated { Dictation.shared.hotkeyUp() }
                 }, handler: {
                     MainActor.assumeIsolated { Dictation.shared.hotkeyDown() }
                 })
             } else {
-                registered = hotkeys.register(keyCode: hotkey.keyCode, modifiers: Hotkey.modifiers) { [weak model] in
+                registered = hotkeys.register(keyCode: hotkey.keyCode, modifiers: hotkey.modifierFlags) { [weak model] in
                     Task { @MainActor in model?.performHotkey(id) }
                 }
             }

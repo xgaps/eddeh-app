@@ -194,7 +194,8 @@ struct Resource: Identifiable {
         let ping = last.latency.map { ", ping \(SpeedTest.ms($0))" } ?? ""
         let age = RelativeDateTimeFormatter().localizedString(for: last.date, relativeTo: Date())
         let via = last.interface.map { " on \($0)" } ?? ""
-        return "↓ \(SpeedTest.mbps(last.download))  ↑ \(SpeedTest.mbps(last.upload))\(ping). Tested \(age)\(via). \(action)"
+        let hourly = SpeedSample.shared.helpLine.map { " \($0)" } ?? ""
+        return "↓ \(SpeedTest.mbps(last.download))  ↑ \(SpeedTest.mbps(last.upload))\(ping). Tested \(age)\(via).\(hourly) \(action)"
     }
 }
 

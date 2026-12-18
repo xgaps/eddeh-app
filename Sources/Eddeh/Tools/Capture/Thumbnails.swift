@@ -1,4 +1,5 @@
 import AppKit
+import AVFoundation
 import ImageIO
 
 /// Small, cached previews for the recents row and history grid. Decoding a
@@ -14,13 +15,29 @@ final class Thumbnails {
 
     func load(_ url: URL, maxPixel: Int = 480) async -> NSImage? {
         if let hit = cached(url) { return hit }
-        let cgImage = await Task.detached(priority: .utility) {
-            Self.makeThumbnail(url, maxPixel: maxPixel)
+        let cgImage = await Task.detached(priority: .utility) { () -> CGImage? in
+            if Self.isVideo(url) {
+                return await Self.makeVideoThumbnail(url, maxPixel: maxPixel)
+            }
+            return Self.makeThumbnail(url, maxPixel: maxPixel)
         }.value
         guard let cgImage else { return nil }
         let image = NSImage(cgImage: cgImage, size: NSSize(width: cgImage.width, height: cgImage.height))
         cache.setObject(image, forKey: url as NSURL)
         return image
+    }
+
+    nonisolated static func isVideo(_ url: URL) -> Bool {
+        ["mp4", "mov", "m4v"].contains(url.pathExtension.lowercased())
+    }
+
+    /// A recording's picture: a frame a little after its start (the very
+    /// first can be the moment the crosshair left).
+    nonisolated private static func makeVideoThumbnail(_ url: URL, maxPixel: Int) async -> CGImage? {
+        let generator = AVAssetImageGenerator(asset: AVURLAsset(url: url))
+        generator.appliesPreferredTrackTransform = true
+        generator.maximumSize = CGSize(width: maxPixel, height: maxPixel)
+        return try? await generator.image(at: CMTime(seconds: 0.2, preferredTimescale: 600)).image
     }
 
     nonisolated private static func makeThumbnail(_ url: URL, maxPixel: Int) -> CGImage? {

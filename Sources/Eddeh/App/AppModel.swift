@@ -129,6 +129,7 @@ final class AppModel: ObservableObject {
             if !holding && self.popoverIsVisible { self.openPopover() }
         }
         web.closePanel = { [weak self] in self?.closePopover() }
+        ScreenRecorder.shared.onFinish = { [weak self] finish in self?.recordingFinished(finish) }
         web.needs = { [weak self] permissions, reason in self?.needs(permissions, reason: reason) }
         // Start sampling now, so the Activity card has a history to draw.
         _ = SystemActivity.shared
@@ -136,6 +137,8 @@ final class AppModel: ObservableObject {
         BatteryHealth.shared.startLogging()
         // Schedules run from launch.
         _ = KeepAwake.shared
+        // A light check of the internet once an hour.
+        _ = SpeedSample.shared
         // Dictation keeps what it typed in Clipboard history.
         Dictation.shared.clips = clips
         // A permission prompt over the panel took its focus: give it back.
@@ -235,6 +238,7 @@ final class AppModel: ObservableObject {
             // performHotkey.
             startCapture(.screen, choosesScreen: true)
         case .captureText: startTextCapture()
+        case .recordArea: toggleRecording()
         case .markup: startLiveDraw()
         case .shareLink: startShareCapture()
         case .captureHistory:
@@ -408,6 +412,69 @@ final class AppModel: ObservableObject {
             case .failed(let message):
                 HUD.shared.show(message, symbol: "exclamationmark.triangle.fill", duration: 3)
             }
+        }
+    }
+
+    // MARK: Screen recording
+
+    /// The Record button and ⌃⌥⇧A: pick an area and record it, or stop
+    /// the recording that runs. `rect` (debug hooks) skips the picking.
+    func toggleRecording(rect: String? = nil) {
+        let recorder = ScreenRecorder.shared
+        if recorder.isRecording {
+            recorder.stop()
+            return
+        }
+        guard !recorder.isStopping else { return }
+        closePopover()
+        guard CGPreflightScreenCaptureAccess() else {
+            needs([.screenRecording], reason: "Eddeh needs your OK to record the screen.")
+            return
+        }
+        Task { @MainActor in
+            // Let the popover fade out so it isn't in the first frames.
+            try? await Task.sleep(nanoseconds: 180_000_000)
+            let area: CGRect
+            if let rect {
+                let numbers = rect.split(separator: ",").compactMap { Double($0) }
+                guard numbers.count == 4 else {
+                    DebugHooks.note("record: bad region \(rect)")
+                    return
+                }
+                area = CGRect(x: numbers[0], y: numbers[1], width: numbers[2], height: numbers[3])
+            } else {
+                guard let selected = await AreaSelector.select() else { return }
+                area = selected
+                // Let the selection windows leave the screen first.
+                try? await Task.sleep(nanoseconds: 120_000_000)
+            }
+            let url = history.makeFileURL(prefix: "Recording", ext: "mp4")
+            switch await recorder.start(area: area, to: url) {
+            case .started:
+                break
+            case .needsPermission:
+                needs([.screenRecording], reason: "Eddeh needs your OK to record the screen.")
+            case .failed(let message):
+                HUD.shared.show(message, symbol: "exclamationmark.triangle.fill", duration: 3)
+            }
+        }
+    }
+
+    /// A recording ended: keep it in history, copy its file, and say so.
+    /// A click on the confirmation plays it.
+    private func recordingFinished(_ finish: ScreenRecorder.Finish) {
+        switch finish {
+        case .saved(let url, let width, let height, let duration):
+            let shot = history.addRecording(fileURL: url, width: width, height: height, duration: duration)
+            selectedID = shot.id
+            route = .home
+            Clipboard.copyFile(at: url)
+            HUD.shared.show("Copied · click to play", imageURL: url, duration: 3,
+                            onClick: { [weak self] in self?.open(shot) })
+        case .empty:
+            HUD.shared.show("Nothing was recorded", symbol: "record.circle", duration: 2.5)
+        case .failed(let message):
+            HUD.shared.show(message, symbol: "exclamationmark.triangle.fill", duration: 3)
         }
     }
 
@@ -589,7 +656,11 @@ final class AppModel: ObservableObject {
     func select(_ shot: Shot) { selectedID = shot.id }
 
     func copy(_ shot: Shot) {
-        Clipboard.copyImage(at: history.url(for: shot))
+        if shot.isVideo {
+            Clipboard.copyFile(at: history.url(for: shot))
+        } else {
+            Clipboard.copyImage(at: history.url(for: shot))
+        }
         HUD.shared.show("Copied to clipboard", symbol: "doc.on.doc.fill")
     }
 
@@ -608,6 +679,7 @@ final class AppModel: ObservableObject {
     /// Opens a capture to draw on (Tools/Markup). The capture's own file is
     /// never changed: what is drawn becomes a new capture in history.
     func markUp(_ shot: Shot) {
+        guard !shot.isVideo else { return }  // a recording has nothing to draw on
         markUp(fileAt: history.url(for: shot), kind: shot.kind)
     }
 
@@ -635,7 +707,7 @@ final class AppModel: ObservableObject {
     /// The newest capture in the editor (the `markup last` debug hook; the
     /// Screenshot tile's Mark up button and ⌃⌥Q until 2026-12-13).
     func markUpLast() {
-        guard let shot = history.shots.first else {
+        guard let shot = history.shots.first(where: { !$0.isVideo }) else {
             HUD.shared.show("Nothing captured yet", symbol: "pencil.tip")
             return
         }

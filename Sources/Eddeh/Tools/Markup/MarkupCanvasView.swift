@@ -25,6 +25,9 @@ final class MarkupCanvasView: NSView, NSTextFieldDelegate {
     private var field: NSTextField?
     private var typing: MarkupShape?
     private var typingIsNew = false
+    /// When the field being typed in opened, so a double click on the live
+    /// screen can tell a field its own first click opened.
+    private var typingBegan = Date.distantPast
 
     init(session: MarkupSession) {
         self.session = session
@@ -233,6 +236,7 @@ final class MarkupCanvasView: NSView, NSTextFieldDelegate {
     private func beginTyping(_ shape: MarkupShape, isNew: Bool) {
         typing = shape
         typingIsNew = isNew
+        typingBegan = Date()
         if !isNew { session.hiddenID = shape.id }
         let field = NSTextField(string: shape.text)
         field.isBordered = false
@@ -275,6 +279,20 @@ final class MarkupCanvasView: NSView, NSTextFieldDelegate {
             session.replace(shape)
         }
         refresh()
+    }
+
+    /// On the live screen a double click goes to the app underneath
+    /// (LiveDraw). Whether this one is the text field's instead: a double
+    /// click inside a text being typed selects a word. A new, empty field
+    /// that this double click's own first click opened is dropped, and so
+    /// is typing ended by a double click elsewhere.
+    func doubleClickIsTyping(_ event: NSEvent) -> Bool {
+        guard let field else { return false }
+        let fresh = typingIsNew && field.stringValue.isEmpty
+            && Date().timeIntervalSince(typingBegan) < NSEvent.doubleClickInterval + 0.1
+        if !fresh, field.frame.contains(convert(event.locationInWindow, from: nil)) { return true }
+        endTyping()
+        return false
     }
 
     /// Esc while typing: the text is left as it was.
