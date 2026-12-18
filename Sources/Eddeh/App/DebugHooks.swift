@@ -492,8 +492,8 @@ enum DebugHooks {
         case "speed":
             // speed run|cancel (the result goes to the log as "speed:").
             // speed sample [now|force|on|off|state <json path>|judge
-            // <Mbps>,<minutes since the full test>]: the hourly sample.
-            // `now` takes one whatever the hour (still skipped on battery,
+            // <Mbps>,<minutes since the full test>]: the daily sample.
+            // `now` takes one whatever the time (still skipped on battery,
             // a hotspot, a call...), `force` skips nothing; either may then
             // run the full test by itself. `judge` only logs what a sample
             // of that rate would do against the samples there are.

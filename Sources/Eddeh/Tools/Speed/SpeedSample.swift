@@ -4,23 +4,26 @@ import Foundation
 import IOKit.ps
 import Network
 
-/// A light check of the internet once an hour (Ahmed, 2026-12-18, asked
-/// what an hourly speed test would cost and picked "a sample for 100k"):
-/// about 100 KB from Apple's networkQuality servers plus three tiny
-/// requests for the ping, about 2.4 MB a day, where a full test moves
-/// close to a gigabyte on a fast line.
+/// A light check of the internet once a day, at a random time of the day
+/// (Ahmed, 2026-12-18: first "a sample for 100k" every hour, built and
+/// installed; then "let's do 2mb but every day once", "like random time of
+/// the day"): 2 MB from Apple's networkQuality servers plus three tiny
+/// requests for the ping, where a full test moves close to a gigabyte on
+/// a fast line. A random time, so the days compare like with like over
+/// time instead of always the same busy hour.
 ///
-/// **What it can and can't tell.** 100 KB is over in a few round trips
-/// while TCP is still speeding up, so on a fast line its "speed" is
-/// mostly latency: on a 700 Mbps line it reads tens of Mbps, not 700. It
-/// is only compared with earlier samples, never shown as the speed.
+/// **What it can and can't tell.** 2 MB lasts long enough for TCP to get
+/// going, so it follows the line's speed far better than 100 KB did
+/// (which read about 25 Mbps on his line: latency), but on a fast line it
+/// still ends before full speed and reads under it. It is only compared
+/// with earlier samples, never shown as the speed.
 ///
 /// **Nothing is kept:** the bytes are counted as they arrive and
 /// dropped (an ephemeral session, no cache), so no file is written; only
 /// the numbers go into `speed-samples.json`.
 ///
-/// **When it differs from usual** (his ask, 08:11 UTC: "if the speed to
-/// download that 100k file is slower than usual or faster than usual do
+/// **When it differs from usual** (his ask, 08:11 UTC, about the 100 KB
+/// sample: "if the speed to download that 100k file is slower than usual or faster than usual do
 /// the actuall test ... if it was done couple hours ago and the speed has
 /// changed little bit ignore it, or if it was done like 20 minutes ago and
 /// speed changed dramatically do the thing and alert the user", then "it
@@ -93,23 +96,30 @@ final class SpeedSample: ObservableObject {
     /// Why the last check that was due didn't run; nil once one ran.
     @Published private(set) var skipped: String?
 
-    nonisolated static let size = 100_000
-    nonisolated static let every: TimeInterval = 3600
+    nonisolated static let size = 2_000_000
+    /// The daily sample falls at a random time between these (seconds
+    /// after local midnight, 9:00 to 21:00), when the Mac is likely awake
+    /// and in use. Asleep then, it runs at the first look after.
+    nonisolated static let dayFrom: TimeInterval = 9 * 3600
+    nonisolated static let dayTo: TimeInterval = 21 * 3600
     /// No full test starts by itself under this long after the last one,
     /// and at most `dailyLimit` a day do (each moves close to a gigabyte
     /// on a fast line).
     nonisolated static let cooldown: TimeInterval = 10 * 60
     nonisolated static let dailyLimit = 3
     /// Samples compared with: the last `baselineCount` on the same
-    /// interface (at least `baselineLeast`), taken after `baselineFrom`.
-    static let baselineCount = 12
+    /// interface (at least `baselineLeast`), taken after `baselineFrom`:
+    /// about two weeks of days.
+    static let baselineCount = 14
     nonisolated static let baselineLeast = 2
     /// The network counts as busy over this (bits per second, over 2 s).
     nonisolated static let busyIn = 5_000_000.0
     nonisolated static let busyOut = 1_000_000.0
     private static let keepFor: TimeInterval = 30 * 24 * 3600
-    private static let onKey = "SpeedSampleHourly"
+    private static let onKey = "SpeedSampleDaily"
     private static let lastKey = "SpeedSampleLast"
+    /// When the next daily sample is due.
+    private static let nextKey = "SpeedSampleNext"
     private static let baselineKey = "SpeedSampleBaselineFrom"
     private static let autoKey = "SpeedSampleAutoTests"
 
@@ -163,13 +173,38 @@ final class SpeedSample: ObservableObject {
 
     // MARK: When
 
-    /// Takes a sample if one is due and nothing stands in the way. `now`
-    /// (the debug hook) takes one whatever the hour, still with the skips
-    /// unless `force`.
+    /// A random time between `dayFrom` and `dayTo` on the day of `day`.
+    nonisolated static func randomTime(onDayOf day: Date) -> Date {
+        Calendar.current.startOfDay(for: day).addingTimeInterval(Double.random(in: dayFrom..<dayTo))
+    }
+
+    /// When the next daily sample is due. The first time: a random time
+    /// today if it is still ahead, else tomorrow.
+    var due: Date {
+        if let next = UserDefaults.standard.object(forKey: Self.nextKey) as? Date { return next }
+        var next = Self.randomTime(onDayOf: Date())
+        if next <= Date(), let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: Date()) {
+            next = Self.randomTime(onDayOf: tomorrow)
+        }
+        UserDefaults.standard.set(next, forKey: Self.nextKey)
+        return next
+    }
+
+    /// After the day's sample: a random time tomorrow.
+    private func scheduleNext() {
+        guard let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: Date()) else { return }
+        let next = Self.randomTime(onDayOf: tomorrow)
+        UserDefaults.standard.set(next, forKey: Self.nextKey)
+        DebugHooks.note("speed sample: next at \(next)")
+    }
+
+    /// Takes a sample if one is due and nothing stands in the way; a skipped
+    /// one is tried again at the next look (every 5 minutes). `now` (the
+    /// debug hook) takes one whatever the time, still with the skips unless
+    /// `force`, and leaves the day's sample where it is.
     func check(now: Bool = false, force: Bool = false) {
         guard !running, isOn || now else { return }
-        let last = UserDefaults.standard.object(forKey: Self.lastKey) as? Date ?? .distantPast
-        guard now || Date().timeIntervalSince(last) >= Self.every else { return }
+        guard now || Date() >= due else { return }
         if !force, let reason = skipReason() {
             if skipped != reason { DebugHooks.note("speed sample: skipped, \(reason)") }
             skipped = reason
@@ -184,6 +219,7 @@ final class SpeedSample: ObservableObject {
                 return
             }
             UserDefaults.standard.set(Date(), forKey: Self.lastKey)
+            if !now { scheduleNext() }
             skipped = nil
             let entry = await Self.measureOff(interface: path.interface)
             add(entry)
@@ -261,7 +297,9 @@ final class SpeedSample: ObservableObject {
     /// test only a dramatic move counts, hours later a clear one does, a
     /// little one never does. On a steady line with a spread of 0.15 that
     /// is about 2.9 times usual (or a third) 20 minutes after a test, 1.9
-    /// times two hours after, 1.4 times after six hours or with no test.
+    /// times two hours after, 1.35 times after six hours or with no test.
+    /// With one sample a day the last test is mostly days old, so it is
+    /// the last case unless he ran one himself that day.
     nonisolated static func judge(rate: Double, usual rates: [Double], sinceTest: TimeInterval?,
                                   autoToday: Int) -> Judgment {
         let logs = rates.filter { $0 > 0 }.map { log($0) }.sorted()
@@ -275,10 +313,12 @@ final class SpeedSample: ObservableObject {
         let center = median(logs)
         // A robust spread (median absolute deviation). With few samples it
         // can't be trusted to be small, so it starts at a guess and only
-        // the samples' own spread can raise it; it never goes under 0.12
-        // (about 13%), or a very steady line would test at every wobble.
+        // the samples' own spread can raise it; it never goes under 0.15
+        // (about 16%), or a very steady line would test at every wobble
+        // (samples at different times of the day differ more than samples
+        // an hour apart did).
         let mad = median(logs.map { abs($0 - center) }.sorted()) * 1.4826
-        let guess = logs.count >= 6 ? 0.12 : 0.25
+        let guess = logs.count >= 5 ? 0.15 : 0.25
         let noise = max(mad, guess)
         let move = abs(log(rate) - center)
         let score = move / noise
@@ -357,11 +397,11 @@ final class SpeedSample: ObservableObject {
     /// A line for the Internet gauge's tooltip.
     var helpLine: String? {
         guard isOn else { return nil }
-        if let skipped { return "Hourly check skipped: \(skipped)." }
+        if let skipped { return "Daily check skipped: \(skipped), trying again soon." }
         guard let last = entries.last else { return nil }
-        let time = DateFormatter.localizedString(from: last.date, dateStyle: .none, timeStyle: .short)
-        if last.failed { return "Hourly check at \(time) couldn't reach the internet." }
-        return "Hourly check at \(time): ping \(last.ping.map(SpeedTest.ms) ?? "unknown")."
+        let time = DateFormatter.localizedString(from: last.date, dateStyle: .short, timeStyle: .short)
+        if last.failed { return "Daily check \(time) couldn't reach the internet." }
+        return "Daily check \(time): ping \(last.ping.map(SpeedTest.ms) ?? "unknown")."
     }
 
     private func note(_ entry: Entry) {
@@ -408,6 +448,7 @@ final class SpeedSample: ObservableObject {
         let info: [String: Any] = [
             "on": isOn, "running": running, "skipped": skipped ?? "", "skipNow": skipReason() ?? "",
             "interface": path.interface ?? "", "autoTestsToday": autoTests.count,
+            "next": ISO8601DateFormatter().string(from: due),
             "baseline": baselineRates(interface: path.interface, before: Date()),
             "entries": list,
         ]
@@ -421,13 +462,14 @@ final class SpeedSample: ObservableObject {
     }
 
     /// The config (warms the connection and says where the files are),
-    /// three tiny requests for the ping, then 100 KB.
+    /// three tiny requests for the ping, then 2 MB.
     nonisolated static func measure(interface: String?) async -> Entry {
         let config = URLSessionConfiguration.ephemeral
         config.urlCache = nil
         config.requestCachePolicy = .reloadIgnoringLocalCacheData
-        config.timeoutIntervalForRequest = 10
-        config.timeoutIntervalForResource = 20
+        config.timeoutIntervalForRequest = 15
+        // 2 MB takes 16 s at 1 Mbps.
+        config.timeoutIntervalForResource = 45
         config.httpMaximumConnectionsPerHost = 1
         config.waitsForConnectivity = false
         // A second guard besides the skips.

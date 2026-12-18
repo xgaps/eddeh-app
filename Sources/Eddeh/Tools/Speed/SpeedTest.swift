@@ -92,7 +92,7 @@ final class SpeedTest: ObservableObject {
     /// Starts a test unless one is running. With `announce`, the HUD shows
     /// the result (used by the hotkey, when the popover may be closed).
     /// `then` gets the result (nil when it failed or was stopped); the
-    /// hourly sample uses it to say when the speed changed.
+    /// daily sample uses it to say when the speed changed.
     func run(announce: Bool = false, then: ((Result?) -> Void)? = nil) {
         guard !running else {
             if announce { HUD.shared.show("Testing internet speed…", symbol: "speedometer") }
