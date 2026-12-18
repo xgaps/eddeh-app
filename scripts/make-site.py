@@ -94,6 +94,7 @@ def head(title, desc, path, root):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}styles.css">
+<script id="counterscale-script" data-site-id="eddeh" src="https://analytics.gapsinc.xyz/tracker.js" defer></script>
 """
 
 

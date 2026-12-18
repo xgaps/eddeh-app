@@ -71,6 +71,32 @@ enum DebugHooks {
         return (words.joined(separator: " "), symbol, imageURL, swatch)
     }
 
+    private static func sampleCommand(_ text: String) {
+        let sample = SpeedSample.shared
+        let parts = text.split(separator: " ", maxSplits: 1).map(String.init)
+        let word = parts.first ?? ""
+        let rest = parts.count > 1 ? parts[1] : ""
+        switch word {
+        case "on", "off":
+            sample.isOn = word == "on"
+            note("speed sample: \(word)")
+        case "now", "force", "":
+            sample.check(now: true, force: word == "force")
+        case "state":
+            if let data = sample.stateJSON() {
+                try? data.write(to: URL(fileURLWithPath: rest.isEmpty ? "/tmp/eddeh-speed-sample.json" : rest))
+            }
+        case "judge":
+            let numbers = rest.split(separator: ",").compactMap { Double($0) }
+            guard let mbps = numbers.first else { return }
+            let since = numbers.count > 1 ? numbers[1] * 60 : nil
+            let rates = sample.baselineRates(interface: sample.entries.last?.interface, before: Date())
+            let judgment = SpeedSample.judge(rate: mbps * 1_000_000, usual: rates, sinceTest: since, autoToday: 0)
+            note("speed sample judge: \(judgment.summary)")
+        default: break
+        }
+    }
+
     private static func run(_ command: String, model: AppModel) async {
         let parts = command.split(separator: " ", maxSplits: 2).map(String.init)
         guard let verb = parts.first else { return }
@@ -465,7 +491,19 @@ enum DebugHooks {
             }
         case "speed":
             // speed run|cancel (the result goes to the log as "speed:").
-            if arg == "cancel" { SpeedTest.shared.cancel() } else { SpeedTest.shared.run(announce: arg == "hud") }
+            // speed sample [now|force|on|off|state <json path>|judge
+            // <Mbps>,<minutes since the full test>]: the hourly sample.
+            // `now` takes one whatever the hour (still skipped on battery,
+            // a hotspot, a call...), `force` skips nothing; either may then
+            // run the full test by itself. `judge` only logs what a sample
+            // of that rate would do against the samples there are.
+            if arg == "sample" {
+                sampleCommand(arg2)
+            } else if arg == "cancel" {
+                SpeedTest.shared.cancel()
+            } else {
+                SpeedTest.shared.run(announce: arg == "hud")
+            }
         case "notch":
             // notch hover on|off, notch click, notch clicks <ms apart> [count]
             // [png prefix] [x,y,w,h], notch tap <x,y>, notch flash <text>,
@@ -745,6 +783,33 @@ enum DebugHooks {
                 model.startCapture(.screen, display: display)
             } else {
                 model.startCapture(.screen)
+            }
+        case "record":
+            // record: as the Record button (the crosshair, or stop).
+            // record x,y,w,h: record that area (global top-left points), no
+            //   crosshair. record stop. record state [json path]
+            //   (/tmp/eddeh-record.json). It records his screen: only over a
+            //   spare window, never while he's at the Mac, and delete the
+            //   test's recordings from history after.
+            let recorder = ScreenRecorder.shared
+            switch arg {
+            case "stop":
+                recorder.stop()
+            case "state":
+                let path = arg2.isEmpty ? "/tmp/eddeh-record.json" : arg2
+                let encoder = JSONEncoder()
+                encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+                if let data = try? encoder.encode(recorder.state()) {
+                    try? data.write(to: URL(fileURLWithPath: path))
+                }
+            case "":
+                model.toggleRecording()
+            default:
+                if recorder.isRecording {
+                    note("record: already recording")
+                } else {
+                    model.toggleRecording(rect: arg)
+                }
             }
         case "capture":
             let tools: [String: ToolID] = ["area": .captureArea, "window": .captureWindow, "text": .captureText,

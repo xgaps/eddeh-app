@@ -22,6 +22,9 @@ struct ShotThumb: View {
             .overlay(alignment: .bottomTrailing) {
                 if showsAge && !hovering { AgoBadge(date: shot.createdAt).padding(3) }
             }
+            .overlay {
+                if shot.isVideo && !hovering { PlayBadge() }
+            }
             .overlay(
                 RoundedRectangle(cornerRadius: 6, style: .continuous)
                     .strokeBorder(Color.accentColor, lineWidth: 2)
@@ -33,7 +36,7 @@ struct ShotThumb: View {
                 if hovering {
                     HStack(spacing: 3) {
                         ThumbAction(symbol: "doc.on.doc", label: "Copy") { model.copy(shot) }
-                        if ToolCatalog.isEnabled(ToolCatalog.markup) {
+                        if ToolCatalog.isEnabled(ToolCatalog.markup) && !shot.isVideo {
                             ThumbAction(symbol: "pencil.tip", label: "Mark Up") { model.markUp(shot) }
                         }
                         if ToolCatalog.isEnabled(ToolCatalog.share) {
@@ -50,7 +53,7 @@ struct ShotThumb: View {
             .onDrag { NSItemProvider(contentsOf: url) ?? NSItemProvider() }
             .contextMenu {
                 Button("Copy") { model.copy(shot) }
-                if ToolCatalog.isEnabled(ToolCatalog.markup) {
+                if ToolCatalog.isEnabled(ToolCatalog.markup) && !shot.isVideo {
                     Button("Mark Up") { model.markUp(shot) }
                 }
                 if ToolCatalog.isEnabled(ToolCatalog.share) {
@@ -61,8 +64,21 @@ struct ShotThumb: View {
                 Divider()
                 Button("Delete") { model.delete(shot) }
             }
-            .tip("\(shot.kind.title) · \(shot.sizeText)")
+            .tip(shot.summary)
             .accessibilityLabel("\(shot.kind.title) capture, \(Ago.short(shot.createdAt))")
+    }
+}
+
+/// A recording's thumbnail: a small play mark in its middle.
+private struct PlayBadge: View {
+    var body: some View {
+        Image(systemName: "play.fill")
+            .font(.system(size: 8, weight: .bold))
+            .foregroundColor(.white)
+            .offset(x: 0.5)
+            .frame(width: 18, height: 18)
+            .background(Circle().fill(Color.black.opacity(0.55)))
+            .allowsHitTesting(false)
     }
 }
 

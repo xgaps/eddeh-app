@@ -11,6 +11,7 @@ enum ToolID: String, CaseIterable {
     case captureHistory
     case captureWeb
     case captureText
+    case recordArea
     case shareLink
     case menuBarTidy
     case externalBrightness
@@ -44,13 +45,18 @@ enum ToolGroup {
     }
 }
 
-/// Hotkeys are all ⌃⌥ plus a letter, as in the prototype.
+/// Hotkeys are all ⌃⌥ plus a letter, as in the prototype. Recording an
+/// area adds ⇧ to the area screenshot's A (⌃⌥⇧A), since every letter
+/// is another tool's.
 struct Hotkey {
     let keyCode: UInt32
     let key: String
+    var shift = false
 
     static let modifiers = UInt32(controlKey | optionKey)
-    var display: String { "⌃⌥" + key }
+    /// What RegisterEventHotKey takes for this one.
+    var modifierFlags: UInt32 { shift ? Self.modifiers | UInt32(shiftKey) : Self.modifiers }
+    var display: String { "⌃⌥" + (shift ? "⇧" : "") + key }
 }
 
 /// The modules on the popover home (design B, "Control Center"). A tool
@@ -108,6 +114,14 @@ enum ToolCatalog {
         id: .captureText, name: "Copy text from screen", short: "Text", group: .capture,
         symbol: "text.viewfinder", hotkey: Hotkey(keyCode: UInt32(kVK_ANSI_T), key: "T"),
         modules: [.captureButton])
+    /// Records an area of the screen as a video, no sound (ScreenRecorder).
+    /// Ahmed, 2026-12-17: "let's add record screen, we can start with area
+    /// only, no sound, similar to screenshot". The same crosshair as the
+    /// area screenshot; the button or ⌃⌥⇧A again stops it.
+    static let record = ToolDescriptor(
+        id: .recordArea, name: "Record an area", short: "Record", group: .capture,
+        symbol: "record.circle", hotkey: Hotkey(keyCode: UInt32(kVK_ANSI_A), key: "A", shift: true),
+        modules: [.captureButton, .recentCaptures])
     /// Draw on the live screen, as a presenter does: pen, arrows, boxes,
     /// circles, text and highlight over whatever is showing (LiveDraw). In
     /// the Tools tile since 2026-12-13 (Ahmed: "the markup tool in
@@ -219,7 +233,7 @@ enum ToolCatalog {
         symbol: "rectangle.split.2x1", hotkey: nil,
         modules: [.toolButton])
 
-    static let all: [ToolDescriptor] = [area, window, screen, web, text, share, history, tidy, awake, textActions, dictation, brightness, clipboard,
+    static let all: [ToolDescriptor] = [area, window, screen, web, text, record, share, history, tidy, awake, textActions, dictation, brightness, clipboard,
                                         color, ruler, password, worldClock, activity, speed, download, sendFiles, windows,
                                         markup]
 

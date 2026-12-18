@@ -1,4 +1,5 @@
 import AppKit
+import ApplicationServices
 import SwiftUI
 
 /// Drawing on the live screen, as a presenter does (2026-12-13, Ahmed:
@@ -9,8 +10,8 @@ import SwiftUI
 /// on them with the markup tools that need no picture (pen, arrow, box,
 /// circle, text, highlight), and the markup bar floats at the bottom of
 /// the screen with the pointer. Nothing is captured or saved: Esc, Done,
-/// ⌃⌥Q again, switching to another app or another Space ends it, and what
-/// was drawn goes with it. Marks can fade away by themselves after a few
+/// ⌃⌥Q again, another Space or a change of screens ends it, and what was
+/// drawn goes with it. Marks can fade away by themselves after a few
 /// seconds (the bar's Fade; his ask the same evening: "disapear after x
 /// seconds automatically ... in fade out animation").
 ///
@@ -19,6 +20,25 @@ import SwiftUI
 /// points from their top left, and a canvas per screen that shows its part
 /// of it (`MarkupCanvasView.origin`). So one bar, one undo and one Clear
 /// cover every screen, and a drag can run from one screen onto the next.
+///
+/// **Working while it is on** (2026-12-16, Ahmed: "when the screen draw is
+/// on i can't scroll, why not ?", then "count the double click as one
+/// click ... so we be able to work regularly"). The clear windows take
+/// every mouse event, scrolling too, so nothing under them could be
+/// scrolled or clicked. Now a scroll and a double click go to the app
+/// underneath: the windows let the mouse through for a moment
+/// (`ignoresMouseEvents`), the event that came to Eddeh is posted again so
+/// the app gets it, and the windows take the mouse back once the scroll
+/// stops (0.35 s, or the pointer moves) or the click's button comes up. A
+/// double click reaches the app as one click (a triple as a double), and
+/// the rest of it (a drag that selects words, the button coming up) goes
+/// there by itself. Single clicks and drags still draw. The marks stay
+/// where they are on the screen; they don't move with what scrolls. The
+/// drawing no longer ends when another app comes to the front: that app
+/// then has the keys (Esc and the tools' letters work again after a click
+/// on the drawing; ⌃⌥Q and Done always end it). Posting the event needs
+/// Accessibility; without it a scroll still passes from its second event
+/// on, and a double click draws nothing, as before.
 @MainActor
 final class LiveDraw {
     private(set) static var current: LiveDraw?
@@ -51,6 +71,19 @@ final class LiveDraw {
     private let bar: NSHostingView<MarkupBar>
     private var previousApp: NSRunningApplication?
     private var watchers: [NSObjectProtocol] = []
+
+    /// What the mouse is passing through to the app underneath, if
+    /// anything; see "Working while it is on" above.
+    private enum Passing: String { case none, scroll, click }
+    private var passing = Passing.none
+    private var passTimer: Timer?
+    private var localMonitor: Any?
+    private var globalMonitor: Any?
+    /// Marks the events Eddeh posts again ("EDDR"), so one that comes back
+    /// to the clear windows is dropped, never drawn with or sent twice.
+    private static let postedMark: Int64 = 0x4544_4452
+    /// How long a scroll passes after its last event.
+    static let scrollRest: TimeInterval = 0.35
 
     /// When each mark was drawn, for Fade.
     private var born: [UUID: Date] = [:]
@@ -160,11 +193,13 @@ final class LiveDraw {
         barPanel.invalidateShadow()
         changed()
 
+        watchMouse()
+
         let center = NotificationCenter.default
+        // Another app in front no longer ends it (2026-12-16): scrolls and
+        // double clicks reach the apps underneath, so they can be worked
+        // in while the marks stay.
         let ends: [(NotificationCenter, Notification.Name)] = [
-            // Another app in front: the clear windows would still take its
-            // clicks.
-            (center, NSApplication.didResignActiveNotification),
             (center, NSApplication.didChangeScreenParametersNotification),
             (NSWorkspace.shared.notificationCenter, NSWorkspace.activeSpaceDidChangeNotification),
         ]
@@ -184,6 +219,130 @@ final class LiveDraw {
     private func changed() {
         for layer in layers { layer.canvas.refresh() }
         trackFades()
+    }
+
+    // MARK: Scrolls and double clicks to the app underneath
+
+    private func isLayer(_ window: NSWindow?) -> Bool {
+        guard let window else { return false }
+        return layers.contains { $0.window === window }
+    }
+
+    private func watchMouse() {
+        // Events on their way to Eddeh's own windows.
+        localMonitor = NSEvent.addLocalMonitorForEvents(matching: [.scrollWheel, .leftMouseDown, .leftMouseUp]) {
+            [weak self] event in
+            MainActor.assumeIsolated { self?.takes(event) ?? false } ? nil : event
+        }
+        // Events going to other apps while the mouse passes: they say when
+        // to take it back.
+        globalMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.scrollWheel, .leftMouseUp, .mouseMoved]) {
+            [weak self] event in
+            let type = event.type
+            MainActor.assumeIsolated { self?.elsewhere(type) }
+        }
+    }
+
+    /// Whether an event on its way to a clear window is taken from it (and
+    /// sent on to the app underneath).
+    private func takes(_ event: NSEvent) -> Bool {
+        guard isLayer(event.window) else { return false }
+        // One of Eddeh's own posted events came back: drop it.
+        if event.cgEvent?.getIntegerValueField(.eventSourceUserData) == Self.postedMark { return true }
+        switch event.type {
+        case .scrollWheel:
+            // A scroll while a button is down (in the middle of a stroke)
+            // stays with the drawing.
+            guard NSEvent.pressedMouseButtons == 0 else { return false }
+            pass(.scroll)
+            post(event)
+            return true
+        case .leftMouseDown:
+            guard event.clickCount >= 2, AXIsProcessTrusted(),
+                  let layer = layers.first(where: { $0.window === event.window }),
+                  !layer.canvas.doubleClickIsTyping(event) else { return false }
+            pass(.click)
+            // The app sees the second click as the first: a double click
+            // is one click there, a triple a double.
+            post(event, clickState: Int64(event.clickCount - 1))
+            DebugHooks.note("draw: a click (\(event.clickCount - 1)) passed to the app underneath")
+            return true
+        case .leftMouseUp:
+            // The click's button came up before the windows let it pass.
+            guard passing == .click else { return false }
+            post(event)
+            endPassing()
+            return true
+        default:
+            return false
+        }
+    }
+
+    private func elsewhere(_ type: NSEvent.EventType) {
+        switch (passing, type) {
+        case (.scroll, .scrollWheel):
+            restartPassTimer()
+        case (.scroll, .mouseMoved), (.click, .leftMouseUp):
+            endPassing()
+        default:
+            break
+        }
+    }
+
+    /// The clear windows let the mouse through until `endPassing`.
+    private func pass(_ what: Passing) {
+        if passing == .none {
+            for layer in layers { layer.window.ignoresMouseEvents = true }
+        }
+        passing = what
+        restartPassTimer()
+    }
+
+    private func restartPassTimer() {
+        passTimer?.invalidate()
+        // A click passes until its button comes up; this is in case that
+        // is never seen.
+        let wait = passing == .click ? 2.0 : Self.scrollRest
+        let timer = Timer(timeInterval: wait, repeats: false) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                if self.passing == .click, NSEvent.pressedMouseButtons != 0 {
+                    self.restartPassTimer()  // still held: a drag in the app
+                } else {
+                    self.endPassing()
+                }
+            }
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        passTimer = timer
+    }
+
+    private func endPassing() {
+        passTimer?.invalidate()
+        passTimer = nil
+        guard passing != .none else { return }
+        passing = .none
+        for layer in layers {
+            layer.window.ignoresMouseEvents = false
+            layer.window.invalidateCursorRects(for: layer.canvas)
+        }
+    }
+
+    /// The event again, from the window server's side, now that the clear
+    /// windows let it through to whatever is under the pointer.
+    private func post(_ event: NSEvent, clickState: Int64? = nil) {
+        guard let copy = event.cgEvent?.copy() else { return }
+        copy.setIntegerValueField(.eventSourceUserData, value: Self.postedMark)
+        if let clickState { copy.setIntegerValueField(.mouseEventClickState, value: clickState) }
+        copy.post(tap: .cgSessionEventTap)
+    }
+
+    private func stopWatchingMouse() {
+        if let localMonitor { NSEvent.removeMonitor(localMonitor) }
+        if let globalMonitor { NSEvent.removeMonitor(globalMonitor) }
+        localMonitor = nil
+        globalMonitor = nil
+        endPassing()
     }
 
     // MARK: Fade
@@ -325,6 +484,7 @@ final class LiveDraw {
             NSWorkspace.shared.notificationCenter.removeObserver(watcher)
         }
         watchers = []
+        stopWatchingMouse()
         fadeTimer?.invalidate()
         fadeTimer = nil
         session.onChange = {}
@@ -372,6 +532,7 @@ final class LiveDraw {
             "size": session.weight.rawValue,
             "fade": session.fadeAfter,
             "fading": fadeTimer != nil,
+            "passing": passing.rawValue,
             "canUndo": session.canUndo,
             "canRedo": session.canRedo,
             "shapes": session.shapes.map {

@@ -30,16 +30,17 @@ final class CaptureHistory: ObservableObject {
         folder.appendingPathComponent(shot.fileName)
     }
 
-    /// "Capture 2026-12-03 at 05.12.33.png", like macOS names its screenshots.
-    func makeFileURL(date: Date = Date()) -> URL {
+    /// "Capture 2026-12-03 at 05.12.33.png", like macOS names its
+    /// screenshots; "Recording 2026-12-17 at 03.10.02.mp4" for a recording.
+    func makeFileURL(date: Date = Date(), prefix: String = "Capture", ext: String = "png") -> URL {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = "yyyy-MM-dd 'at' HH.mm.ss"
-        let base = "Capture \(formatter.string(from: date))"
-        var name = base + ".png"
+        let base = "\(prefix) \(formatter.string(from: date))"
+        var name = "\(base).\(ext)"
         var n = 2
         while fileManager.fileExists(atPath: folder.appendingPathComponent(name).path) {
-            name = "\(base) (\(n)).png"
+            name = "\(base) (\(n)).\(ext)"
             n += 1
         }
         return folder.appendingPathComponent(name)
@@ -51,6 +52,19 @@ final class CaptureHistory: ObservableObject {
             id: UUID(), kind: kind, createdAt: Date(),
             width: size.width, height: size.height, fileName: fileURL.lastPathComponent,
             source: source)
+        shots.insert(shot, at: 0)
+        prune()
+        save()
+        return shot
+    }
+
+    /// A finished screen recording (ScreenRecorder): its size and length
+    /// come from the recorder, since ImageIO can't read a movie.
+    func addRecording(fileURL: URL, width: Int, height: Int, duration: Double) -> Shot {
+        let shot = Shot(
+            id: UUID(), kind: .recording, createdAt: Date(),
+            width: width, height: height, fileName: fileURL.lastPathComponent,
+            duration: duration)
         shots.insert(shot, at: 0)
         prune()
         save()

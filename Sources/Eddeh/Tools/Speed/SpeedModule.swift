@@ -116,7 +116,8 @@ struct SpeedModule: View {
         guard let last = speed.last else { return speed.failed ? "Speed test failed. \(action)" : action }
         let age = RelativeDateTimeFormatter().localizedString(for: last.date, relativeTo: Date())
         let via = last.interface.map { " on \($0)" } ?? ""
-        return "Tested \(age)\(via). Ping is idle latency, then latency while downloading and uploading. \(action)"
+        let hourly = SpeedSample.shared.helpLine.map { " \($0)" } ?? ""
+        return "Tested \(age)\(via). Ping is idle latency, then latency while downloading and uploading.\(hourly) \(action)"
     }
 
     private var accessibilityText: String {
