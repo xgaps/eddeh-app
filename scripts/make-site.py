@@ -18,6 +18,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 BASE = "https://eddeh.app/"
+# Every Download button. GitHub sends the newest release's asset of this name, so a
+# new release needs no change here: upload its DMG as Eddeh.dmg (see make-release.sh).
+DOWNLOAD = "https://github.com/xgaps/eddeh-app/releases/latest/download/Eddeh.dmg"
 
 
 MARK = ('<svg viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" rx="1.8" fill="currentColor"/>'
@@ -105,8 +108,8 @@ def top(root):
     Eddeh
   </a>
   <nav class="nav" aria-label="Site">
-    <a class="by" href="https://gapsinc.xyz">by Gaps Inc</a>
-    <a class="pill dark" href="{root}#kit">Download</a>
+    <a class="by" href="https://gapsinc.xyz/">by gaps labs</a>
+    <a class="pill dark" href="{DOWNLOAD}">Download</a>
   </nav>
 </header>
 """
@@ -115,7 +118,7 @@ def top(root):
 def foot(root):
     return f"""<footer class="foot">
   <a href="{root or './'}">eddeh.app</a>
-  <span>© 2026 gaps inc</span>
+  <span>© 2026 gaps labs</span>
 </footer>
 
 </body>
@@ -188,8 +191,8 @@ def article_page(t):
         "@context": "https://schema.org", "@type": "Article", "headline": t["h1"],
         "description": t["desc"], "dateModified": "@@DATE@@", "mainEntityOfPage": BASE + path,
         "image": BASE + ("img/" + imgs[0] if imgs else "hero.jpg"),
-        "author": {"@type": "Organization", "name": "gaps inc", "url": "https://gapsinc.xyz"},
-        "publisher": {"@type": "Organization", "name": "gaps inc", "url": "https://gapsinc.xyz"},
+        "author": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"},
+        "publisher": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"},
     })
     out += ld({
         "@context": "https://schema.org", "@type": "FAQPage",
@@ -234,8 +237,8 @@ def article_page(t):
     <aside class="side">
       <div class="side-box">
         {side_tool}
-        <p><a class="soon" href="../#kit">Download for Mac</a></p>
-        <p class="req">Free, always · macOS 13 or later</p>
+        <p><a class="soon" href="{DOWNLOAD}">Download for Mac</a></p>
+        <p class="req">Free, always · macOS 13 or later, Apple silicon</p>
       </div>
       <nav class="toc" aria-label="On this page">
         <p class="side-label">On this page</p>
@@ -269,7 +272,7 @@ def article_page(t):
 
 def index_page():
     title = "Eddeh: a free kit of small tools for your Mac menu bar"
-    desc = ("Eddeh is a Mac menu bar app from gaps inc: screenshots, clipboard history, files sent to any phone, "
+    desc = ("Eddeh is a Mac menu bar app from gaps labs: screenshots, clipboard history, files sent to any phone, "
             "hidden menu bar icons, brightness and sound and more, each one a hotkey away. Free, always.")
     out = head(title, desc, "", "")
     out += ld({
@@ -277,7 +280,8 @@ def index_page():
         "operatingSystem": "macOS 13 or later", "applicationCategory": "UtilitiesApplication",
         "description": desc, "url": BASE,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-        "publisher": {"@type": "Organization", "name": "gaps inc", "url": "https://gapsinc.xyz"},
+        "downloadUrl": DOWNLOAD,
+        "publisher": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"},
         "featureList": [t["name"] for t in TOOLS],
     })
     out += '</head>\n<body class="home">\n\n<main>\n'
@@ -291,8 +295,8 @@ def index_page():
       Eddeh
     </a>
     <nav class="nav">
-      <a class="by" href="https://gapsinc.xyz" tabindex="-1">by Gaps Inc</a>
-      <a class="pill dark" href="#kit" tabindex="-1">Download free</a>
+      <a class="by" href="https://gapsinc.xyz/" tabindex="-1">by gaps labs</a>
+      <a class="pill dark" href="{DOWNLOAD}" tabindex="-1">Download free</a>
     </nav>
   </div>
 </div>
@@ -362,7 +366,7 @@ def md_block(b):
     raise ValueError(b)
 
 
-SUMMARY = ("Eddeh is a Mac menu bar app from gaps inc with many small everyday tools behind one icon: "
+SUMMARY = ("Eddeh is a Mac menu bar app from gaps labs with many small everyday tools behind one icon: "
            "screenshots, text from screen, clipboard history, files sent to any phone or computer on the network, "
            "voice typing, video and transcript downloads, a process list with quit and force quit, keep awake, "
            "display brightness, volume and microphone mute, menu bar cleanup and more. Its panel opens out of the "
@@ -372,7 +376,7 @@ SUMMARY = ("Eddeh is a Mac menu bar app from gaps inc with many small everyday t
 
 def llms_txt():
     out = ["# Eddeh", "", f"> {SUMMARY}", "",
-           "Eddeh is free, always, with every tool included. It is for macOS 13 and later and is coming soon; it is not downloadable yet. "
+           "Eddeh is free, always, with every tool included. It is for macOS 13 and later on Apple silicon Macs. Download it at https://github.com/xgaps/eddeh-app/releases/latest/download/Eddeh.dmg (the newest release; the code is at https://github.com/xgaps/eddeh-app). "
            "The name is Levantine Arabic عدّة (eddeh): a kit of tools. Each page below is an article with steps, "
            "tables and common questions. The full text of every page is in "
            f"[llms-full.txt]({BASE}llms-full.txt).", "", "## Tools", ""]

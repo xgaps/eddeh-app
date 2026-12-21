@@ -1227,6 +1227,7 @@ enum DebugHooks {
             case "center": snapper.center()
             case "next": snapper.moveToOtherScreen(forward: true)
             case "prev": snapper.moveToOtherScreen(forward: false)
+            case "stack": snapper.stack()
             default: note("windows: no key named \(rest)")
             }
         case "frame":
@@ -1254,6 +1255,10 @@ enum DebugHooks {
             // One of the panel's place buttons. Only with an app picked, so a
             // test never moves the window Ahmed has in front.
             guard snapper.picked != nil else { return note("windows: press needs `windows pick` first") }
+            if rest == "stack" {
+                snapper.fromPanel { snapper.stack() }
+                return
+            }
             guard let place = SnapPlace(word: rest) else { return note("windows: no place named \(rest)") }
             snapper.fromPanel { snapper.snap(place) }
         case "save":

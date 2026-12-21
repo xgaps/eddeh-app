@@ -16,6 +16,9 @@
 # The app is signed with Resources/Eddeh.entitlements only: no provisioning profile and no
 # get-task-allow, which the notary refuses. It doesn't touch /Applications/Eddeh.app: the
 # installed copy keeps its own signature and permissions.
+#
+# To publish: a GitHub release on xgaps/eddeh-app with the DMG uploaded as Eddeh.dmg (the
+# site's Download buttons ask GitHub for the newest release's Eddeh.dmg) and its .sha256.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

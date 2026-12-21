@@ -196,6 +196,11 @@ struct AXWindow {
 
     // MARK: Moving
 
+    /// Brings this window in front of its app's other windows.
+    func raise() {
+        AXUIElementPerformAction(element, kAXRaiseAction as CFString)
+    }
+
     @discardableResult
     func setPosition(_ origin: CGPoint) -> Bool {
         var origin = origin

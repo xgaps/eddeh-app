@@ -62,6 +62,13 @@ Every tool has a hotkey with ⌃⌥ (Control and Option).
 Everything runs on the Mac. Text recognition, speech and translation use
 Apple's on-device frameworks; nothing is uploaded.
 
+## Download
+
+[Download Eddeh](https://github.com/xgaps/eddeh-app/releases/latest/download/Eddeh.dmg)
+(the newest release, signed and notarized), open the DMG and drag Eddeh into
+Applications. It needs macOS 13 or later on an Apple silicon Mac. Every
+version is on the [Releases](https://github.com/xgaps/eddeh-app/releases) page.
+
 ## Build and run
 
 You need macOS 13 or later and Xcode 16 or its command line tools

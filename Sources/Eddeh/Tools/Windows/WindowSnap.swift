@@ -295,6 +295,7 @@ final class WindowSnapper: ObservableObject {
             (kVK_Return, base, "⌃⌥↩", { $0.toggleMaximize() }),
             (kVK_LeftArrow, withCommand, "⌃⌥⌘←", { $0.moveToOtherScreen(forward: false) }),
             (kVK_RightArrow, withCommand, "⌃⌥⌘→", { $0.moveToOtherScreen(forward: true) }),
+            (kVK_DownArrow, withCommand, "⌃⌥⌘↓", { $0.stack() }),
         ]
         for (key, modifiers, display, action) in keys {
             let id = hotkeys.register(keyCode: UInt32(key), modifiers: modifiers) { [weak self] in
@@ -523,6 +524,90 @@ final class WindowSnapper: ObservableObject {
         let origin = CGPoint(x: (to.minX + shareX * (to.width - size.width)).rounded(),
                              y: (to.minY + shareY * (to.height - size.height)).rounded())
         put(window, at: CGRect(origin: origin, size: size), place: nil, from: frame, visible: to)
+    }
+
+    // MARK: Stacking an app's windows
+
+    /// Ahmed, 2026-12-20: "for orgnizing windows, add option to get the
+    /// same app windows in stack". Every window of the app (on the Spaces
+    /// that show, not minimized, not in full screen) goes onto the front
+    /// window's screen at one size, one over the other, each a title bar
+    /// lower and to the right of the one behind it, so every title shows
+    /// and a click on one brings it forward. The front window ends on top.
+    /// Stacking again, while they haven't moved, puts them back.
+    static let stackStep = CGSize(width: 30, height: 28)
+
+    /// Where each window of the last stack was before, and where the
+    /// stack put it: for putting them back.
+    private var stackBefore: [UInt: CGRect] = [:]
+    private var stackPlaced: [UInt: CGRect] = [:]
+
+    func stack() {
+        guard let (front, frontFrame) = target(), let screen = ScreenSpace.screen(holding: frontFrame) else { return }
+        let frontKey = front.key
+        // Front to back, as Accessibility lists them; the front one last,
+        // so the order to lay them out in is back to front.
+        var windows: [(window: AXWindow, frame: CGRect)] = AXWindow.all(of: front.pid).compactMap { window in
+            guard window.key != frontKey, window.isOrdinary, !window.isMinimized, !window.isFullScreen,
+                  let frame = window.frame, frame.width >= 100, frame.height >= 60 else { return nil }
+            return (window: window, frame: frame)
+        }
+        windows.reverse()
+        windows.append((window: front, frame: frontFrame))
+
+        // Stacked already and nothing moved since: back to where they were.
+        let keys = Set(windows.map { $0.window.key })
+        if !stackPlaced.isEmpty, keys == Set(stackPlaced.keys),
+           windows.allSatisfy({ entry in
+               stackPlaced[entry.window.key].map { placed in near(placed, entry.frame) } ?? false
+           }) {
+            for (window, _) in windows {
+                if let before = stackBefore[window.key] { window.setFrame(before) }
+            }
+            front.raise()
+            DebugHooks.note("windows: unstacked \(windows.count) windows")
+            stackBefore = [:]
+            stackPlaced = [:]
+            return
+        }
+
+        guard windows.count > 1 else {
+            DebugHooks.note("windows: only one window to stack")
+            NSSound.beep()
+            return
+        }
+
+        let visible = ScreenSpace.visible(of: screen)
+        let steps = CGFloat(windows.count - 1)
+        // The steps shrink when there are many windows, so the stack never
+        // takes more than half the screen's width or height in steps.
+        let step = CGSize(width: min(Self.stackStep.width, (visible.width * 0.5 / steps).rounded(.down)),
+                          height: min(Self.stackStep.height, (visible.height * 0.5 / steps).rounded(.down)))
+        // All at the front window's size, as large as fits with the steps.
+        let size = CGSize(width: min(frontFrame.width, visible.width - step.width * steps),
+                          height: min(frontFrame.height, visible.height - step.height * steps))
+        let box = CGSize(width: size.width + step.width * steps, height: size.height + step.height * steps)
+        let origin = CGPoint(x: (visible.midX - box.width / 2).rounded(), y: (visible.midY - box.height / 2).rounded())
+
+        var before: [UInt: CGRect] = [:]
+        var placed: [UInt: CGRect] = [:]
+        for (index, entry) in windows.enumerated() {
+            let target = CGRect(x: origin.x + step.width * CGFloat(index), y: origin.y + step.height * CGFloat(index),
+                                width: size.width, height: size.height)
+            put(entry.window, at: target, place: nil, from: entry.frame, visible: visible)
+            entry.window.raise()
+            before[entry.window.key] = entry.frame
+            placed[entry.window.key] = entry.window.frame ?? target
+        }
+        stackBefore = before
+        stackPlaced = placed
+        DebugHooks.note("windows: stacked \(windows.count) windows at \(Int(size.width))x\(Int(size.height)), step \(Int(step.width)),\(Int(step.height))")
+    }
+
+    /// How many windows the panel's app has that a stack would take.
+    func stackableCount() -> Int {
+        guard let pid = panelApp?.pid else { return 0 }
+        return WindowList.onScreen().filter { $0.pid == pid && $0.bounds.width >= 100 && $0.bounds.height >= 60 }.count
     }
 
     // MARK: For a drag

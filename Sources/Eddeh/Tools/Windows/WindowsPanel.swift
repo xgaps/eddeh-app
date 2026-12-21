@@ -13,6 +13,8 @@ struct WindowsPanel: View {
     @State private var allowed = AXIsProcessTrusted()
     @State private var renaming: UUID?
     @State private var screens = NSScreen.screens.count
+    @State private var stackHover = false
+    @State private var stackable = 0
 
     private let everySecond = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
@@ -36,6 +38,9 @@ struct WindowsPanel: View {
                 appMenu
             }
             places
+                .disabled(!allowed)
+                .opacity(allowed ? 1 : 0.45)
+            stackRow
                 .disabled(!allowed)
                 .opacity(allowed ? 1 : 0.45)
 
@@ -66,8 +71,11 @@ struct WindowsPanel: View {
             snapper.resetPick()
             allowed = AXIsProcessTrusted()
             screens = NSScreen.screens.count
+            stackable = snapper.stackableCount()
         }
         .onReceive(everySecond) { _ in
+            let windows = snapper.stackableCount()
+            if windows != stackable { stackable = windows }
             let now = AXIsProcessTrusted()
             if now != allowed { allowed = now }
             let count = NSScreen.screens.count
@@ -145,6 +153,38 @@ struct WindowsPanel: View {
             }
         }
         .padding(.horizontal, 4)
+    }
+
+    /// Every window of the app one over the other, each title showing.
+    private var stackRow: some View {
+        let name = snapper.panelApp?.name ?? "the App"
+        return Button {
+            snapper.fromPanel { snapper.stack() }
+            stackable = snapper.stackableCount()
+        } label: {
+            HStack(spacing: 9) {
+                RoundIcon(symbol: "square.stack.3d.down.right", hovering: stackHover)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("Stack \(name)’s Windows")
+                        .font(.system(size: 13))
+                        .lineLimit(1)
+                    Text(stackable > 1 ? "\(stackable) windows, one over the other · ⌃⌥⌘↓"
+                                       : "One window, nothing to stack · ⌃⌥⌘↓")
+                        .font(.system(size: 11))
+                        .foregroundColor(.secondary)
+                        .lineLimit(1)
+                }
+                Spacer(minLength: 4)
+            }
+            .padding(.horizontal, 4)
+            .frame(height: 34)
+            .background(RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .fill(stackHover ? Brand.fill : Color.clear))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PressDimStyle())
+        .onHover { stackHover = $0 }
+        .tip("Every window of \(name) at one size, a title bar apart · again puts them back")
     }
 
     private func place(_ place: SnapPlace, keys: String? = nil) -> some View {
