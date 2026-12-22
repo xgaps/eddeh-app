@@ -148,11 +148,7 @@ final class MenuBarApps: ObservableObject {
 
     func requestScreenRecording() {
         askedForScreenRecording = true
-        Permissions.shared.markAsked(.screenRecording)
-        if !CGRequestScreenCaptureAccess() {
-            let link = "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture"
-            if let url = URL(string: link) { NSWorkspace.shared.open(url) }
-        }
+        Permissions.shared.request(.screenRecording, resume: false)
         canCapture = CGPreflightScreenCaptureAccess()
     }
 

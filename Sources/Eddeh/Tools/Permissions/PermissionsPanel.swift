@@ -65,15 +65,16 @@ private struct PermissionsSetup: View {
     @EnvironmentObject private var model: AppModel
     @ObservedObject private var perms = Permissions.shared
 
-    private var step: Int { min(max(perms.setupStep, 0), Permissions.setupSteps - 1) }
+    private var pages: [Permission] { perms.setupList }
+    private var step: Int { min(max(perms.setupStep, 0), perms.setupSteps - 1) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Group {
                 if step == 0 {
                     welcome
-                } else if step <= Permission.allCases.count {
-                    page(Permission.allCases[step - 1])
+                } else if step <= pages.count {
+                    page(pages[step - 1])
                 } else {
                     summary
                 }
@@ -98,10 +99,12 @@ private struct PermissionsSetup: View {
                 .frame(width: 52, height: 52)
                 .padding(.leading, -4)
                 .padding(.bottom, 10)
-            Text("Welcome to Eddeh")
+            Text(perms.setupAgain ? "Eddeh needs your OK again" : "Welcome to Eddeh")
                 .font(.system(size: 17, weight: .semibold))
                 .padding(.bottom, 6)
-            Text("Many small tools behind one icon. A few need your OK in macOS first. Here's what each one is for, one at a time.")
+            Text(perms.setupAgain
+                 ? "macOS turned off what you allowed before, as it does for a copy of Eddeh signed another way. Here's what each one is for, one at a time."
+                 : "Many small tools behind one icon. A few need your OK in macOS first. Here's what each one is for, one at a time.")
                 .font(.system(size: 13))
                 .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -127,7 +130,7 @@ private struct PermissionsSetup: View {
                 .padding(.top, 10)
             if let status = status(state) {
                 HStack(spacing: 5) {
-                    if state != .denied {
+                    if state != .denied, state != .stillOff {
                         Image(systemName: "checkmark")
                             .font(.system(size: 10, weight: .bold))
                             .foregroundColor(.accentColor)
@@ -144,7 +147,8 @@ private struct PermissionsSetup: View {
     private func status(_ state: PermissionState) -> String? {
         switch state {
         case .allowed: return "Allowed"
-        case .needsRelaunch: return "If you turned it on, reopen Eddeh to finish."
+        case .needsRelaunch: return perms.relaunchText
+        case .stillOff: return perms.stillOffText
         case .denied: return "Turned off. You can allow it in System Settings."
         case .notAsked: return nil
         }
@@ -181,7 +185,7 @@ private struct PermissionsSetup: View {
         switch state {
         case .allowed: return "Allowed"
         case .needsRelaunch: return "After reopening"
-        case .denied: return "Off"
+        case .denied, .stillOff: return "Off"
         case .notAsked: return "Not yet"
         }
     }
@@ -189,12 +193,12 @@ private struct PermissionsSetup: View {
     @ViewBuilder private var bottom: some View {
         HStack(spacing: 6) {
             if step == 0 {
-                Text("Takes about a minute.")
+                Text(perms.setupAgain ? (pages.count == 1 ? "One to allow." : "\(pages.count) to allow.") : "Takes about a minute.")
                     .font(.system(size: 11))
                     .foregroundColor(.secondary)
-            } else if step <= Permission.allCases.count {
+            } else if step <= pages.count {
                 HStack(spacing: 6) {
-                    ForEach(1...Permission.allCases.count, id: \.self) { index in
+                    ForEach(1...pages.count, id: \.self) { index in
                         Circle()
                             .fill(index == step ? Color.primary : Color.primary.opacity(0.22))
                             .frame(width: 6, height: 6)
@@ -210,13 +214,14 @@ private struct PermissionsSetup: View {
         if step == 0 {
             PlainPill(title: "Later", large: true) { finish() }
             PermissionPill(title: "Get Started", prominent: true, large: true) { next() }
-        } else if step <= Permission.allCases.count {
-            let permission = Permission.allCases[step - 1]
+        } else if step <= pages.count {
+            let permission = pages[step - 1]
             switch perms.state(permission) {
             case .allowed:
                 PermissionPill(title: "Continue", prominent: true, large: true) { next() }
             case .needsRelaunch:
                 PlainPill(title: "Later", large: true) { next() }
+                PlainPill(title: "Settings…", large: true) { perms.openSettings(permission) }
                 PermissionPill(title: "Reopen Eddeh", prominent: true, large: true) {
                     perms.setupStep = step + 1
                     perms.relaunch()
@@ -224,7 +229,10 @@ private struct PermissionsSetup: View {
             case .denied:
                 PlainPill(title: "Not now", large: true) { next() }
                 PermissionPill(title: "Open Settings…", large: true) { perms.openSettings(permission) }
-            case .notAsked:
+            case .stillOff where perms.needsRemovingByHand:
+                PlainPill(title: "Not now", large: true) { next() }
+                PermissionPill(title: "Open Settings…", prominent: true, large: true) { perms.openByHand() }
+            case .notAsked, .stillOff:
                 PlainPill(title: "Not now", large: true) { next() }
                 PermissionPill(title: "Allow…", prominent: true, large: true) { perms.request(permission) }
                     .disabled(perms.isAsking)
@@ -250,7 +258,8 @@ private struct PermissionRow: View {
 
     private var detail: String {
         switch state {
-        case .needsRelaunch: return "If you turned it on, reopen Eddeh to finish."
+        case .needsRelaunch: return perms.relaunchText
+        case .stillOff: return perms.stillOffText
         case .denied: return "Turned off. You can allow it in System Settings."
         default: return permission.macName
         }
@@ -292,10 +301,15 @@ private struct PermissionRow: View {
             }
             .padding(.trailing, 4)
         case .needsRelaunch:
-            PermissionPill(title: "Reopen Eddeh", prominent: true) { perms.relaunch() }
+            HStack(spacing: 2) {
+                PlainPill(title: "Settings…") { perms.openSettings(permission) }
+                PermissionPill(title: "Reopen Eddeh", prominent: true) { perms.relaunch() }
+            }
+        case .stillOff where perms.needsRemovingByHand:
+            PermissionPill(title: "Open Settings…", prominent: true) { perms.openByHand() }
         case .denied:
             PermissionPill(title: "Open Settings…") { perms.openSettings(permission) }
-        case .notAsked:
+        case .notAsked, .stillOff:
             PermissionPill(title: "Allow", prominent: perms.flagged.contains(permission)) {
                 perms.request(permission)
             }

@@ -130,6 +130,8 @@ struct PopoverRootView: View {
                 TextActionsPanel().measured("textActions").transition(.panelSwap)
             case .permissions:
                 PermissionsPanel().measured("permissions").transition(.panelSwap)
+            case .about:
+                AboutPanel().measured("about").transition(.panelSwap)
             }
         }
         // minHeight 0: take the window's height even when the view is
@@ -155,6 +157,7 @@ private struct NotchTopRow: View {
             .padding(.leading, 8)
             Spacer(minLength: notchWidth)
             HStack(spacing: 2) {
+                AboutButton()
                 PermissionsButton()
                 if ToolCatalog.shows(.recentCaptures) {
                     IconButton(symbol: "folder", label: "Open the Captures folder") { model.openCapturesFolder() }
@@ -204,7 +207,19 @@ extension AppModel.Route {
         case .password: return "password"
         case .textActions: return "textActions"
         case .permissions: return "permissions"
+        case .about: return "about"
         }
+    }
+}
+
+/// The "i" that opens About, with the version (and goes back home when it
+/// shows).
+private struct AboutButton: View {
+    @EnvironmentObject private var model: AppModel
+
+    var body: some View {
+        IconButton(symbol: model.route == .about ? "info.circle.fill" : "info.circle",
+                   label: "About Eddeh") { model.go(model.route == .about ? .home : .about) }
     }
 }
 
@@ -225,6 +240,7 @@ private struct FooterView: View {
     var body: some View {
         HStack(spacing: 2) {
             Spacer()
+            AboutButton()
             PermissionsButton()
             if ToolCatalog.shows(.recentCaptures) {
                 IconButton(symbol: "folder", label: "Open the Captures folder") { model.openCapturesFolder() }

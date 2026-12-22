@@ -58,7 +58,7 @@ If you want to learn the built-in shortcuts first, read [how to screenshot on a 
 
 ## Permission
 
-The first capture asks for Screen Recording, which macOS requires for any app that captures other windows. Allow Eddeh in System Settings, Privacy & Security, then reopen it once.
+Eddeh explains Screen Recording before macOS asks for it; macOS requires it for any app that captures other windows. Allow Eddeh in System Settings, Privacy & Security, then reopen it once.
 
 ## Common questions
 
@@ -1752,7 +1752,7 @@ Eddeh asks macOS for an on-device speech recognizer, so your voice isn't sent to
 
 Eddeh types what you said. It doesn't turn rambling into polished prose, change the tone, or learn your own words with a personal dictionary. If you dictate long emails in a rush and want them tidied, an AI dictation app does more. If you want accurate words where your cursor is, without an account, Eddeh is built for that.
 
-Eddeh is a menu bar toolbox for macOS 13 and later and isn't released yet. Voice typing needs Microphone, Speech Recognition and Accessibility permissions; Eddeh explains each before macOS asks.
+Eddeh is a free menu bar toolbox for Macs with Apple silicon and macOS 13 or later. Voice typing needs Microphone, Speech Recognition and Accessibility permissions; Eddeh explains each before macOS asks.
 
 ## Getting the most out of any voice typing
 
@@ -2003,7 +2003,7 @@ Eddeh's menu bar icon is a small arrow. A click [hides the other icons](https://
 
 It isn't the most powerful version of each tool. An app that has done nothing but screenshots for ten years will have more settings than Eddeh's screenshot tool. The bet is that most people use each of these a few times a day and want them close, quick and quiet.
 
-Eddeh is for macOS 13 and later and isn't released yet. Pages on this site say what is built and what is still being tested.
+Eddeh is free, for Macs with Apple silicon and macOS 13 or later. Pages on this site say what is still being tested.
 
 ## Looking for a specific replacement?
 

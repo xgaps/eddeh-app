@@ -9,6 +9,7 @@ final class AppModel: ObservableObject {
         case send
         case windows
         case permissions
+        case about
 
         /// Where Back and Esc go: Storage and Battery open from Activity.
         var parent: Route {

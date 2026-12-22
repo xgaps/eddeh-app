@@ -115,7 +115,7 @@ enum DebugHooks {
                 "menuBar": .menuBar, "history": .history, "clipboard": .clipboard, "web": .web, "clock": .clock,
                 "activity": .activity, "colors": .colors, "awake": .awake, "download": .download,
                 "storage": .storage, "battery": .battery, "password": .password, "textActions": .textActions,
-                "permissions": .permissions, "send": .send, "windows": .windows,
+                "permissions": .permissions, "about": .about, "send": .send, "windows": .windows,
             ]
             model.go(routes[arg] ?? .home)
             model.openPopover()
@@ -1451,7 +1451,9 @@ enum DebugHooks {
     /// `permissions setup` (the first-launch panel), `permissions step <n>`
     /// (0 welcome, 1-5 a permission, 6 the summary), `permissions need
     /// <names,comma separated> [reason]`, `permissions ask <name>` (the real
-    /// request), `permissions state <json path>`.
+    /// request), `permissions state <json path>`, `permissions again
+    /// [names,comma separated]` (the setup as after macOS turned them off;
+    /// all four unless named).
     private static func permissionsCommand(_ sub: String, _ rest: String, model: AppModel) {
         let perms = Permissions.shared
         switch sub {
@@ -1461,6 +1463,13 @@ enum DebugHooks {
             perms.clearFlags()
             perms.setupStep = sub == "step" ? (Int(rest) ?? 0) : 0
             perms.setupMode = true
+            model.closeEddehBar()
+            model.go(.permissions)
+            model.openPopover()
+        case "again":
+            let list = rest.split(separator: ",").compactMap { Permission(rawValue: String($0)) }
+            perms.clearFlags()
+            perms.startSetup(list, again: true)
             model.closeEddehBar()
             model.go(.permissions)
             model.openPopover()
@@ -1479,6 +1488,9 @@ enum DebugHooks {
             info["setupMode"] = perms.setupMode
             info["setupStep"] = perms.setupStep
             info["setupDone"] = perms.setupDone
+            info["setupList"] = perms.setupList.map(\.rawValue)
+            info["setupAgain"] = perms.setupAgain
+            info["signatureChanged"] = perms.signatureChanged
             info["flagged"] = perms.flagged.map(\.rawValue).sorted()
             info["route"] = model.route.key
             if let data = try? JSONSerialization.data(withJSONObject: info, options: [.prettyPrinted, .sortedKeys]) {

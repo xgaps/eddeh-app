@@ -47,7 +47,7 @@ dict(
           "[[color-picker|Color picker]] and [[screen-ruler|screen ruler]]: a pixel's color, or the distance between two points."]),
   "If you want to learn the built-in shortcuts first, read [[how-to-screenshot-on-mac|how to screenshot on a Mac]].",
   "## Permission",
-  "The first capture asks for Screen Recording, which macOS requires for any app that captures other windows. Allow Eddeh in System Settings, Privacy & Security, then reopen it once.",
+  "Eddeh explains Screen Recording before macOS asks for it; macOS requires it for any app that captures other windows. Allow Eddeh in System Settings, Privacy & Security, then reopen it once.",
  ],
  faq=[
   ("Where are Eddeh's screenshots saved?", "In Eddeh's Captures folder, open it from the panel. They are also copied to the clipboard."),
