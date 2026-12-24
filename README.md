@@ -21,8 +21,9 @@ Every tool has a hotkey with ⌃⌥ (Control and Option).
 | Capture an area, a window or a screen, with a history of 30 days | ⌃⌥A, ⌃⌥W, ⌃⌥F, ⌃⌥H |
 | Capture a whole web page, from an address or a page open in your browser | ⌃⌥U |
 | Copy text from the screen, as Markdown with headings, lists and tables | ⌃⌥T |
-| Mark up a capture: arrows, boxes, circles, pen, text, highlight, blur, crop | |
-| Draw on the screen, as a presenter | ⌃⌥Q |
+| Record an area of the screen as a video (.mp4, with the pointer, no sound) | ⌃⌥⇧A |
+| Mark up a capture: arrows, boxes, circles, pen, text, highlight, blur, crop, keep it on screen | |
+| Draw on the screen as a presenter, across every screen; marks can fade after a few seconds, and scrolling still works underneath | ⌃⌥Q |
 
 ### Text and typing
 
@@ -31,6 +32,7 @@ Every tool has a hotkey with ⌃⌥ (Control and Option).
 | Clipboard history | ⌃⌥V |
 | Copy and Translate on text selected in any app | ⌃⌥X |
 | Type with your voice: hold fn, speak, let go | fn, ⌃⌥O |
+| Eddeh at text boxes: a small icon beside the box you type in, with the clipboard items that fit it (emails in an email box, links in a website box), voice typing, and a strong password in password boxes | |
 | Password and passphrase generator | ⌃⌥G |
 
 ### Handy tools
@@ -46,7 +48,9 @@ Every tool has a hotkey with ⌃⌥ (Control and Option).
 
 | Tool | Hotkey |
 | --- | --- |
-| Snap windows to halves, thirds and quarters; layouts; put windows back when screens change | ⌃⌥ arrows, ⌃⌥↩, ⌃⌥1–9 |
+| Snap windows to halves, thirds and quarters, by key or by dragging to a screen edge | ⌃⌥ arrows, ⌃⌥↩ |
+| Stack an app's windows one over the other; again puts them back | ⌃⌥⌘↓ |
+| Save window layouts, and put windows back when a screen reconnects | ⌃⌥1–9 |
 | Hide menu bar icons, with live copies of the hidden ones | ⌃⌥D |
 
 ### Your Mac
@@ -56,11 +60,28 @@ Every tool has a hotkey with ⌃⌥ (Control and Option).
 | External monitor brightness (DDC), volume and microphone | ⌃⌥B |
 | Keep the Mac awake, with timers and schedules | ⌃⌥E |
 | CPU, memory, processes, battery health, SSD health | ⌃⌥M |
-| Storage: what takes the space, app by app | |
-| Internet speed test | ⌃⌥K |
+| Storage: what takes the space, app by app, and what is safe to clear | |
+| Internet speed test, with a small daily check that tells you when your speed changes | ⌃⌥K |
 
 Everything runs on the Mac. Text recognition, speech and translation use
 Apple's on-device frameworks; nothing is uploaded.
+
+### A look
+
+<table>
+<tr>
+<td width="50%"><img src="site/img/kit/screenshot-app.webp" alt="The Screenshot tile with Area, Window, Screen, Web page and Text, over Capture History"><br><b>Screenshots</b>: an area, a window, a screen, a whole web page or its text, kept for 30 days.</td>
+<td width="50%"><img src="docs/readme/markup.png" alt="A sample page marked up with an arrow, a circle, a pen line, a highlight, a box and a blur, with the markup bar under it"><br><b>Mark up</b>: arrows, boxes, circles, a pen, text, highlight and blur, then Copy.</td>
+</tr>
+<tr>
+<td><img src="site/img/kit/clipboard-manager.webp" alt="Clipboard history with a pinned line, a link, a color, code and a file"><br><b>Clipboard history</b>: search, pin, and paste with or without formatting.</td>
+<td><img src="docs/readme/windows.png" alt="The Windows panel with buttons for halves, thirds and quarters, and switches for keys, dragging and putting windows back"><br><b>Windows</b>: halves, thirds and quarters, layouts, and windows put back per set of screens.</td>
+</tr>
+<tr>
+<td><img src="site/img/kit/send-files.webp" alt="Send files with a QR code, and the page a phone opens"><br><b>Send files</b>: a QR code any phone opens in its browser, or the LocalSend protocol.</td>
+<td><img src="site/img/kit/voice-typing.webp" alt="Holding the fn key to type with your voice"><br><b>Type with your voice</b>: hold fn, speak, let go, in any app.</td>
+</tr>
+</table>
 
 ## Download
 

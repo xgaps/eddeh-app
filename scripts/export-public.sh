@@ -27,6 +27,7 @@ KEEP=(
   server
   site
   docs/screenshots/download-audio-done.png
+  docs/readme
 )
 
 mkdir -p "$OUT"

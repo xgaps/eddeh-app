@@ -1,5 +1,19 @@
 [
  {
+  "version": "0.2.4",
+  "tag": "v0.2.4",
+  "day": "2026-12-24",
+  "file": "Eddeh.dmg",
+  "size": 3540232,
+  "sha256": "6c93e437d1bd6123d72220cb398279bc08178b7926e6590cc8dc2f848cc4c034",
+  "url": "https://github.com/xgaps/eddeh-app/releases/download/v0.2.4/Eddeh.dmg",
+  "notes": "https://github.com/xgaps/eddeh-app/releases/tag/v0.2.4",
+  "new": [
+   "**Eddeh at text boxes.** When you click into a text box in any app, a small Eddeh icon shows beside it. Its list has your last five clipboard items, with what fits the box first (emails in an email box, links in a website box), and each item shows the icon of the app it came from. A click pastes it as plain text. The list also has Type with your voice. Turn it off in Enable › Text boxes, or right-click the icon to hide it in one app.",
+   "**A strong password in password boxes.** The list suggests one, with buttons to make a new one and to copy it. Filling it in leaves your clipboard and Clipboard history as they were."
+  ]
+ },
+ {
   "version": "0.2.3",
   "tag": "v0.2.3",
   "day": "2026-12-22",
