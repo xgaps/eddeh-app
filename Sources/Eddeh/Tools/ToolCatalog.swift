@@ -29,6 +29,7 @@ enum ToolID: String, CaseIterable {
     case sendFiles
     case windows
     case markup
+    case textBoxes
 }
 
 /// The four color groups from the prototype.
@@ -233,7 +234,16 @@ enum ToolCatalog {
         symbol: "rectangle.split.2x1", hotkey: nil,
         modules: [.toolButton])
 
-    static let all: [ToolDescriptor] = [area, window, screen, web, text, record, share, history, tidy, awake, textActions, dictation, brightness, clipboard,
+    /// A small Eddeh icon at the text box with the focus, in any app: the
+    /// clipboard sorted to fit the box, voice typing, a strong password
+    /// (Tools/TextBox, 2026-12-23, Ahmed's picks on the prototype). A
+    /// switch in Enable; no letter of its own.
+    static let textBoxes = ToolDescriptor(
+        id: .textBoxes, name: "Eddeh at text boxes", short: "Text boxes", group: .text,
+        symbol: "text.cursor", hotkey: nil,
+        modules: [.switchCard])
+
+    static let all: [ToolDescriptor] = [area, window, screen, web, text, record, share, history, tidy, awake, textActions, dictation, textBoxes, brightness, clipboard,
                                         color, ruler, password, worldClock, activity, speed, download, sendFiles, windows,
                                         markup]
 

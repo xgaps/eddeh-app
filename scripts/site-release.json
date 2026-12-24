@@ -1,0 +1,44 @@
+[
+ {
+  "version": "0.2.3",
+  "tag": "v0.2.3",
+  "day": "2026-12-22",
+  "file": "Eddeh.dmg",
+  "size": 3446956,
+  "sha256": "3233d34027df25486887cc8889d7852673d88ab0f97ef03d1801e3f56de0679b",
+  "url": "https://github.com/xgaps/eddeh-app/releases/download/v0.2.3/Eddeh.dmg",
+  "notes": "https://github.com/xgaps/eddeh-app/releases/tag/v0.2.3",
+  "new": [
+   "**Permissions are explained before macOS asks.** If macOS turns them off, as it can after you switch to a copy signed another way, Eddeh shows what each one is for and asks again. No folder prompt shows up at launch without a reason.",
+   "**Allow works when macOS holds an old answer.** Eddeh clears its own old entry for Screen Recording or Accessibility and asks again, so it no longer repeats \"Reopen Eddeh\" without effect.",
+   "**An About page** with the version: the \"i\" at the top of the panel."
+  ]
+ },
+ {
+  "version": "0.2.0",
+  "tag": "v0.2.0",
+  "day": "2026-12-21",
+  "file": "Eddeh.dmg",
+  "size": 3420613,
+  "sha256": "bd755c93bdfdb88bb1cdc42c71911507f5a63987f0046bcc3e55318534ab5bf5",
+  "url": "https://github.com/xgaps/eddeh-app/releases/download/v0.2.0/Eddeh.dmg",
+  "notes": "https://github.com/xgaps/eddeh-app/releases/tag/v0.2.0",
+  "new": [
+   "**Record an area of the screen** as an .mp4 (no sound): the Record button in the Screenshot tile, or ⌃⌥⇧A.",
+   "**Stack an app's windows** one over the other, a title bar apart: a row in the Windows panel, or ⌃⌥⌘↓. Again puts them back.",
+   "**Draw on the screen** lets scrolls and double clicks through to the app underneath.",
+   "**A daily internet check**: a 2 MB sample once a day; a full speed test runs only when the sample looks off, and Eddeh tells you if your connection changed."
+  ]
+ },
+ {
+  "version": "0.1.0",
+  "tag": "v0.1.0",
+  "day": "2026-12-14",
+  "file": "Eddeh-0.1.0.dmg",
+  "size": 3307146,
+  "sha256": "02deea7ea03ba3c1ee558be686c3474eba77e0c050cbd49a45a435e532ec3e1a",
+  "url": "https://github.com/xgaps/eddeh-app/releases/download/v0.1.0/Eddeh-0.1.0.dmg",
+  "notes": "https://github.com/xgaps/eddeh-app/releases/tag/v0.1.0",
+  "new": []
+ }
+]

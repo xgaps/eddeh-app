@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Eddeh 0.2.3 for Mac: free, signed, notarized</title>
+<meta name="description" content="Download Eddeh 0.2.3, the free kit of small Mac menu bar tools. Notarized by Apple, for macOS 13+ on Apple silicon. Checksums, past releases, MIT code.">
+<link rel="canonical" href="https://eddeh.app/download/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eddeh">
+<meta property="og:title" content="Download Eddeh 0.2.3 for Mac: free, signed, notarized">
+<meta property="og:description" content="Download Eddeh 0.2.3, the free kit of small Mac menu bar tools. Notarized by Apple, for macOS 13+ on Apple silicon. Checksums, past releases, MIT code.">
+<meta property="og:url" content="https://eddeh.app/download/">
+<meta property="og:image" content="https://eddeh.app/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script id="counterscale-script" data-site-id="eddeh" src="https://analytics.gapsinc.xyz/tracker.js" defer></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YEZ688CTXP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YEZ688CTXP');
+  // download_click: every click on a Download button. link_type "file" is
+  // the DMG itself (the download page's button and its table of releases),
+  // "download_page" a click through to eddeh.app/download/.
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var file = /\.dmg([?#]|$)/i.test(href);
+    if (!file && !/(^|\/)download\/?([?#]|$)/.test(href)) return;
+    gtag('event', 'download_click', {
+      button_location: a.getAttribute('data-dl') || 'other',
+      link_type: file ? 'file' : 'download_page',
+      file_name: file ? new URL(a.href, location.href).pathname.split('/').pop() : '(download page)',
+      app_version: a.getAttribute('data-v') || '0.2.3',
+      link_url: a.href,
+      transport_type: 'beacon'
+    });
+  }, true);
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Eddeh", "softwareVersion": "0.2.3", "operatingSystem": "macOS 13 or later", "applicationCategory": "UtilitiesApplication", "processorRequirements": "Apple silicon", "fileSize": "3.4 MB", "downloadUrl": "https://github.com/xgaps/eddeh-app/releases/download/v0.2.3/Eddeh.dmg", "releaseNotes": "https://github.com/xgaps/eddeh-app/releases/tag/v0.2.3", "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://eddeh.app/download/", "publisher": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "Download", "item": "https://eddeh.app/download/"}]}</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="Eddeh home">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" width="7" height="7" rx="1.8" fill="#33a6ff"/><rect y="9" width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" y="9" width="7" height="7" rx="1.8" fill="currentColor"/></svg>
+    Eddeh
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a class="by" href="https://gapsinc.xyz/">by gaps labs</a>
+    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.3</span></a>
+  </nav>
+</header>
+
+<main class="tool dl">
+  <header>
+    <ol class="crumbs"><li><a href="../">Eddeh</a></li><li>Download</li></ol>
+    <h1>Download Eddeh <span class="ver">0.2.3</span></h1>
+    <p class="lede">Free, signed and notarized by Apple. For macOS 13 or later on Apple silicon Macs.</p>
+    <div class="get">
+      <a class="pill sky big" href="https://github.com/xgaps/eddeh-app/releases/download/v0.2.3/Eddeh.dmg" data-dl="download_page" data-v="0.2.3">Download Eddeh 0.2.3<span class="size">Eddeh.dmg · 3.4 MB</span></a>
+      <a class="pill light" href="https://github.com/xgaps/eddeh-app">Source on GitHub</a>
+    </div>
+  </header>
+
+  <section class="term" aria-label="This release">
+    <p class="tbar"><i></i><i></i><i></i><span>~/Downloads $ eddeh --version</span></p>
+    <dl class="spec">
+      <div><dt>version</dt><dd>0.2.3</dd></div>
+      <div><dt>released</dt><dd>2026-12-22</dd></div>
+      <div><dt>file</dt><dd>Eddeh.dmg</dd></div>
+      <div><dt>size</dt><dd>3,446,956 bytes</dd></div>
+      <div><dt>sha256</dt><dd><span class="hash">3233d34027df25486887cc8889d7852673d88ab0f97ef03d1801e3f56de0679b</span></dd></div>
+      <div><dt>needs</dt><dd>macOS 13 or later, Apple silicon (M1 or later)</dd></div>
+      <div><dt>signed</dt><dd>Developer ID, notarized and stapled by Apple</dd></div>
+      <div><dt>price</dt><dd>free, always. No account</dd></div>
+      <div><dt>license</dt><dd><a href="https://github.com/xgaps/eddeh-app/blob/main/LICENSE">MIT</a></dd></div>
+    </dl>
+  </section>
+
+  <div class="dl-body">
+    <h2>Install</h2>
+    <ol class="steps">
+      <li><span>Open <code>Eddeh.dmg</code> from your Downloads.</span></li>
+      <li><span>Drag Eddeh onto the Applications folder in the window that opens.</span></li>
+      <li><span>Open Eddeh from Applications. Its icon shows up in the menu bar,
+        and it walks you through the permissions it needs, one at a time.</span></li>
+    </ol>
+
+    <h2>Check the download</h2>
+    <p>The file should match the checksum above, and macOS should call it notarized.
+      In Terminal:</p>
+    <pre class="code"><span class="c"># the checksum</span>
+<b>$</b> shasum -a 256 ~/Downloads/Eddeh.dmg
+3233d34027df25486887cc8889d7852673d88ab0f97ef03d1801e3f56de0679b  Eddeh.dmg
+
+<span class="c"># Apple's notarization</span>
+<b>$</b> spctl -a -t open --context context:primary-signature -v ~/Downloads/Eddeh.dmg
+Eddeh.dmg: accepted
+source=Notarized Developer ID</pre>
+
+    <h2>What's new in 0.2.3</h2>
+    <ul class="news">
+      <li><b>Permissions are explained before macOS asks.</b> If macOS turns them off, as it can after you switch to a copy signed another way, Eddeh shows what each one is for and asks again. No folder prompt shows up at launch without a reason.</li>
+      <li><b>Allow works when macOS holds an old answer.</b> Eddeh clears its own old entry for Screen Recording or Accessibility and asks again, so it no longer repeats &quot;Reopen Eddeh&quot; without effect.</li>
+      <li><b>An About page</b> with the version: the &quot;i&quot; at the top of the panel.</li>
+    </ul>
+    <p><a href="https://github.com/xgaps/eddeh-app/releases/tag/v0.2.3">Release notes on GitHub</a></p>
+
+    <h2>Build it yourself</h2>
+    <p>Eddeh is open source under the MIT license: Swift, AppKit and SwiftUI,
+      no third-party code. You need macOS 13 or later and Xcode 16 or its command line tools.</p>
+    <pre class="code"><b>$</b> git clone https://github.com/xgaps/eddeh-app.git
+<b>$</b> cd eddeh-app
+<b>$</b> ./scripts/build-app.sh --open</pre>
+    <p>Issues and pull requests are welcome at <a href="https://github.com/xgaps/eddeh-app">github.com/xgaps/eddeh-app</a>.</p>
+
+    <h2>Every release</h2>
+    <table class="releases">
+      <thead><tr><th>Version</th><th>Released</th><th>Size</th><th>File</th></tr></thead>
+      <tbody>
+      <tr><td><a href="https://github.com/xgaps/eddeh-app/releases/tag/v0.2.3">0.2.3</a> <span class="tag">latest</span></td><td>2026-12-22</td><td>3.4 MB</td><td><a href="https://github.com/xgaps/eddeh-app/releases/download/v0.2.3/Eddeh.dmg" data-dl="release_table" data-v="0.2.3">Eddeh.dmg</a></td></tr>
+      <tr><td><a href="https://github.com/xgaps/eddeh-app/releases/tag/v0.2.0">0.2.0</a></td><td>2026-12-21</td><td>3.4 MB</td><td><a href="https://github.com/xgaps/eddeh-app/releases/download/v0.2.0/Eddeh.dmg" data-dl="release_table" data-v="0.2.0">Eddeh.dmg</a></td></tr>
+      <tr><td><a href="https://github.com/xgaps/eddeh-app/releases/tag/v0.1.0">0.1.0</a></td><td>2026-12-14</td><td>3.3 MB</td><td><a href="https://github.com/xgaps/eddeh-app/releases/download/v0.1.0/Eddeh-0.1.0.dmg" data-dl="release_table" data-v="0.1.0">Eddeh-0.1.0.dmg</a></td></tr>
+      </tbody>
+    </table>
+    <p class="later">The newest is always at
+      <code>github.com/xgaps/eddeh-app/releases/latest</code>.</p>
+  </div>
+</main>
+
+<footer class="foot">
+  <a href="../">eddeh.app</a>
+  <span>© 2026 gaps labs</span>
+</footer>
+
+</body>
+</html>

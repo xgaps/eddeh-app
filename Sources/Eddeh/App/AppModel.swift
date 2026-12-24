@@ -142,6 +142,15 @@ final class AppModel: ObservableObject {
         _ = SpeedSample.shared
         // Dictation keeps what it typed in Clipboard history.
         Dictation.shared.clips = clips
+        // The small icon at text boxes in other apps.
+        TextBoxHelper.shared.clips = clips
+        TextBoxHelper.shared.openPasswordSettings = { [weak self] in
+            guard let self else { return }
+            self.closeEddehBar()
+            if self.popoverIsVisible { self.go(.password) } else { self.route = .password }
+            self.openPopover()
+        }
+        TextBoxHelper.shared.start()
         // A permission prompt over the panel took its focus: give it back.
         Permissions.shared.onAnswered = { [weak self] in
             guard let self, self.popoverIsVisible else { return }
@@ -292,6 +301,11 @@ final class AppModel: ObservableObject {
             // that listens until the next one.
             closePopover()
             Dictation.shared.toggle()
+        case .textBoxes:
+            let helper = TextBoxHelper.shared
+            helper.isOn.toggle()
+            HUD.shared.show(helper.isOn ? "Eddeh shows at text boxes" : "Eddeh no longer shows at text boxes",
+                            symbol: "text.cursor")
         }
     }
 

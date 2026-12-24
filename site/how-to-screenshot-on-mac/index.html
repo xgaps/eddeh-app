@@ -21,7 +21,32 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
 <script id="counterscale-script" data-site-id="eddeh" src="https://analytics.gapsinc.xyz/tracker.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to take a screenshot on a Mac", "description": "Every way to take a screenshot on a Mac: ⌘⇧3, ⌘⇧4, ⌘⇧5, a window, the clipboard, where files go, how to change the format, and what to add for more.", "dateModified": "2026-12-21", "mainEntityOfPage": "https://eddeh.app/how-to-screenshot-on-mac/", "image": "https://eddeh.app/img/panel.png", "author": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"}, "publisher": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YEZ688CTXP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YEZ688CTXP');
+  // download_click: every click on a Download button. link_type "file" is
+  // the DMG itself (the download page's button and its table of releases),
+  // "download_page" a click through to eddeh.app/download/.
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var file = /\.dmg([?#]|$)/i.test(href);
+    if (!file && !/(^|\/)download\/?([?#]|$)/.test(href)) return;
+    gtag('event', 'download_click', {
+      button_location: a.getAttribute('data-dl') || 'other',
+      link_type: file ? 'file' : 'download_page',
+      file_name: file ? new URL(a.href, location.href).pathname.split('/').pop() : '(download page)',
+      app_version: a.getAttribute('data-v') || '0.2.3',
+      link_url: a.href,
+      transport_type: 'beacon'
+    });
+  }, true);
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to take a screenshot on a Mac", "description": "Every way to take a screenshot on a Mac: ⌘⇧3, ⌘⇧4, ⌘⇧5, a window, the clipboard, where files go, how to change the format, and what to add for more.", "dateModified": "2026-12-23", "mainEntityOfPage": "https://eddeh.app/how-to-screenshot-on-mac/", "image": "https://eddeh.app/img/panel.png", "author": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"}, "publisher": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the shortcut for a screenshot on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "⌘⇧3 captures the whole screen, ⌘⇧4 an area, ⌘⇧4 then Space a window, and ⌘⇧5 opens the screenshot toolbar."}}, {"@type": "Question", "name": "How do I copy a screenshot instead of saving it?", "acceptedAnswer": {"@type": "Answer", "text": "Hold Control with the shortcut: ⌃⌘⇧4 copies an area to the clipboard, ready to paste with ⌘V."}}, {"@type": "Question", "name": "Where do screenshots go on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "To the Desktop by default. Change it in ⌘⇧5, Options, Save to."}}, {"@type": "Question", "name": "How do I take a screenshot of a whole web page on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "macOS can't do it on its own. Firefox has a built-in full page screenshot, and Eddeh's web page capture works for any address."}}, {"@type": "Question", "name": "How do I screenshot on a Mac without the keyboard?", "acceptedAnswer": {"@type": "Answer", "text": "Open Screenshot from Launchpad or Spotlight. It opens the same toolbar as ⌘⇧5."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "How to screenshot on a Mac", "item": "https://eddeh.app/how-to-screenshot-on-mac/"}]}</script>
 </head>
@@ -34,7 +59,7 @@
   </a>
   <nav class="nav" aria-label="Site">
     <a class="by" href="https://gapsinc.xyz/">by gaps labs</a>
-    <a class="pill dark" href="https://github.com/xgaps/eddeh-app/releases/latest/download/Eddeh.dmg">Download</a>
+    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.3</span></a>
   </nav>
 </header>
 
@@ -50,7 +75,7 @@
     <aside class="side">
       <div class="side-box">
         <p class="side-label">In Eddeh</p><p class="side-name"><a href="../screenshot-app/">Screenshots</a></p><p class="keys"><kbd>⌃⌥A</kbd><kbd>⌃⌥W</kbd><kbd>⌃⌥F</kbd></p><p class="side-card">Capture an area, a window or the whole screen. Every shot is copied and kept in a history.</p>
-        <p><a class="soon" href="https://github.com/xgaps/eddeh-app/releases/latest/download/Eddeh.dmg">Download for Mac</a></p>
+        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.3</span></a></p>
         <p class="req">Free, always · macOS 13 or later, Apple silicon</p>
       </div>
       <nav class="toc" aria-label="On this page">

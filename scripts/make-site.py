@@ -18,9 +18,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 BASE = "https://eddeh.app/"
-# Every Download button. GitHub sends the newest release's asset of this name, so a
-# new release needs no change here: upload its DMG as Eddeh.dmg (see make-release.sh).
+# Google Analytics 4 (the "gaps labs" account), beside gaps labs' own Counterscale.
+GA_ID = "G-YEZ688CTXP"
+# GitHub sends the newest release's asset of this name, so this link never goes
+# stale: upload a release's DMG as Eddeh.dmg (see make-release.sh).
 DOWNLOAD = "https://github.com/xgaps/eddeh-app/releases/latest/download/Eddeh.dmg"
+REPO = "https://github.com/xgaps/eddeh-app"
+# Every Download button goes to the download page, which names the version.
+# The version comes from GitHub's list of releases when this script runs
+# (kept in RELEASES for a run with no network), so after publishing a
+# release: run this script and push. See CLAUDE.md, "Releases".
+RELEASES = Path(__file__).resolve().parent / "site-release.json"
+REL = []  # newest first; filled in by load_releases()
 
 
 MARK = ('<svg viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" rx="1.8" fill="currentColor"/>'
@@ -73,6 +82,56 @@ def png_size(path):
 e = html.escape
 
 
+def load_releases():
+    """The published releases, newest first: version, day, file, size, sha256, notes."""
+    import urllib.request
+    try:
+        req = urllib.request.Request("https://api.github.com/repos/xgaps/eddeh-app/releases?per_page=50",
+                                     headers={"Accept": "application/vnd.github+json", "User-Agent": "eddeh-site"})
+        raw = json.load(urllib.request.urlopen(req, timeout=20))
+    except Exception as err:  # offline: the last list this script saw
+        print(f"releases: GitHub unreachable ({err}), using {RELEASES.name}")
+        return json.loads(RELEASES.read_text())
+    out = []
+    for r in raw:
+        if r["draft"] or r["prerelease"]:
+            continue
+        dmgs = [a for a in r["assets"] if a["name"].endswith(".dmg")]
+        if not dmgs:
+            continue
+        a = next((a for a in dmgs if a["name"] == "Eddeh.dmg"), dmgs[0])
+        sha = (a.get("digest") or "").removeprefix("sha256:")
+        out.append({"version": r["tag_name"].lstrip("v"), "tag": r["tag_name"], "day": r["published_at"][:10],
+                    "file": a["name"], "size": a["size"], "sha256": sha, "url": a["browser_download_url"],
+                    "notes": r["html_url"], "new": release_news(r.get("body") or "")})
+    out.sort(key=lambda r: tuple(int(x) for x in re.findall(r"\d+", r["version"])), reverse=True)
+    RELEASES.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    return out
+
+
+def release_news(body):
+    """The list under "New since …" in a release's notes, as Markdown lines."""
+    lines, on = [], False
+    for ln in body.splitlines():
+        if ln.lower().startswith("new since"):
+            on = True
+        elif on and ln.startswith("- "):
+            lines.append(ln[2:].strip())
+        elif on and lines and not ln.strip():
+            break
+    return lines
+
+
+def mini_md(s):
+    s = e(s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+    return re.sub(r"`(.+?)`", r"<code>\1</code>", s)
+
+
+def mb(n):
+    return f"{n / 1e6:.1f} MB"
+
+
 def head(title, desc, path, root):
     url = BASE + path
     return f"""<!DOCTYPE html>
@@ -98,6 +157,31 @@ def head(title, desc, path, root):
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}styles.css">
 <script id="counterscale-script" data-site-id="eddeh" src="https://analytics.gapsinc.xyz/tracker.js" defer></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', '{GA_ID}');
+  // download_click: every click on a Download button. link_type "file" is
+  // the DMG itself (the download page's button and its table of releases),
+  // "download_page" a click through to eddeh.app/download/.
+  document.addEventListener('click', function (ev) {{
+    var a = ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var file = /\.dmg([?#]|$)/i.test(href);
+    if (!file && !/(^|\/)download\/?([?#]|$)/.test(href)) return;
+    gtag('event', 'download_click', {{
+      button_location: a.getAttribute('data-dl') || 'other',
+      link_type: file ? 'file' : 'download_page',
+      file_name: file ? new URL(a.href, location.href).pathname.split('/').pop() : '(download page)',
+      app_version: a.getAttribute('data-v') || '{REL[0]["version"]}',
+      link_url: a.href,
+      transport_type: 'beacon'
+    }});
+  }}, true);
+</script>
 """
 
 
@@ -109,7 +193,7 @@ def top(root):
   </a>
   <nav class="nav" aria-label="Site">
     <a class="by" href="https://gapsinc.xyz/">by gaps labs</a>
-    <a class="pill dark" href="{DOWNLOAD}">Download</a>
+    <a class="pill dark" href="{root or './'}download/" data-dl="top_bar">Download <span class="v">{REL[0]["version"]}</span></a>
   </nav>
 </header>
 """
@@ -237,7 +321,7 @@ def article_page(t):
     <aside class="side">
       <div class="side-box">
         {side_tool}
-        <p><a class="soon" href="{DOWNLOAD}">Download for Mac</a></p>
+        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">{REL[0]["version"]}</span></a></p>
         <p class="req">Free, always · macOS 13 or later, Apple silicon</p>
       </div>
       <nav class="toc" aria-label="On this page">
@@ -270,6 +354,112 @@ def article_page(t):
     out += foot(root)
     return out
 
+
+def download_page():
+    """eddeh.app/download/: the newest version, how to check it, the code, every release."""
+    r, root = REL[0], "../"
+    v, path = r["version"], "download/"
+    title = f"Download Eddeh {v} for Mac: free, signed, notarized"
+    desc = (f"Download Eddeh {v}, the free kit of small Mac menu bar tools. Notarized by Apple, "
+            "for macOS 13+ on Apple silicon. Checksums, past releases, MIT code.")
+    assert len(title) <= 60 and len(desc) <= 160, (len(title), len(desc))
+    out = head(title, desc, path, root)
+    out += ld({
+        "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Eddeh",
+        "softwareVersion": v, "operatingSystem": "macOS 13 or later", "applicationCategory": "UtilitiesApplication",
+        "processorRequirements": "Apple silicon", "fileSize": mb(r["size"]), "downloadUrl": r["url"],
+        "releaseNotes": r["notes"], "license": "https://opensource.org/licenses/MIT",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": BASE + path,
+        "publisher": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"},
+    })
+    out += ld({
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Eddeh", "item": BASE},
+            {"@type": "ListItem", "position": 2, "name": "Download", "item": BASE + path},
+        ],
+    })
+    out += "</head>\n<body>\n\n" + top(root)
+    rows = [("version", f'{v}'), ("released", r["day"]), ("file", r["file"]), ("size", f'{r["size"]:,} bytes'),
+            ("sha256", f'<span class="hash">{r["sha256"]}</span>'), ("needs", "macOS 13 or later, Apple silicon (M1 or later)"),
+            ("signed", "Developer ID, notarized and stapled by Apple"), ("price", "free, always. No account"),
+            ("license", f'<a href="{REPO}/blob/main/LICENSE">MIT</a>')]
+    spec = "\n".join(f'      <div><dt>{k}</dt><dd>{val}</dd></div>' for k, val in rows)
+    news = "\n".join(f"      <li>{mini_md(x)}</li>" for x in r["new"])
+    news_block = (f'<ul class="news">\n{news}\n    </ul>\n    ' if news else "")
+    LATEST = ' <span class="tag">latest</span>'
+    hist = "\n".join(
+        f'      <tr><td><a href="{x["notes"]}">{x["version"]}</a>{LATEST if x is r else ""}</td>'
+        f'<td>{x["day"]}</td><td>{mb(x["size"])}</td><td><a href="{x["url"]}" data-dl="release_table" data-v="{x["version"]}">{x["file"]}</a></td></tr>'
+        for x in REL)
+    out += f"""
+<main class="tool dl">
+  <header>
+    <ol class="crumbs"><li><a href="../">Eddeh</a></li><li>Download</li></ol>
+    <h1>Download Eddeh <span class="ver">{v}</span></h1>
+    <p class="lede">Free, signed and notarized by Apple. For macOS 13 or later on Apple silicon Macs.</p>
+    <div class="get">
+      <a class="pill sky big" href="{r["url"]}" data-dl="download_page" data-v="{v}">Download Eddeh {v}<span class="size">{r["file"]} · {mb(r["size"])}</span></a>
+      <a class="pill light" href="{REPO}">Source on GitHub</a>
+    </div>
+  </header>
+
+  <section class="term" aria-label="This release">
+    <p class="tbar"><i></i><i></i><i></i><span>~/Downloads $ eddeh --version</span></p>
+    <dl class="spec">
+{spec}
+    </dl>
+  </section>
+
+  <div class="dl-body">
+    <h2>Install</h2>
+    <ol class="steps">
+      <li><span>Open <code>{r["file"]}</code> from your Downloads.</span></li>
+      <li><span>Drag Eddeh onto the Applications folder in the window that opens.</span></li>
+      <li><span>Open Eddeh from Applications. Its icon shows up in the menu bar,
+        and it walks you through the permissions it needs, one at a time.</span></li>
+    </ol>
+
+    <h2>Check the download</h2>
+    <p>The file should match the checksum above, and macOS should call it notarized.
+      In Terminal:</p>
+    <pre class="code"><span class="c"># the checksum</span>
+<b>$</b> shasum -a 256 ~/Downloads/{r["file"]}
+{r["sha256"]}  {r["file"]}
+
+<span class="c"># Apple's notarization</span>
+<b>$</b> spctl -a -t open --context context:primary-signature -v ~/Downloads/{r["file"]}
+{r["file"]}: accepted
+source=Notarized Developer ID</pre>
+
+    <h2>What's new in {v}</h2>
+    {news_block}<p><a href="{r["notes"]}">Release notes on GitHub</a></p>
+
+    <h2>Build it yourself</h2>
+    <p>Eddeh is open source under the MIT license: Swift, AppKit and SwiftUI,
+      no third-party code. You need macOS 13 or later and Xcode 16 or its command line tools.</p>
+    <pre class="code"><b>$</b> git clone {REPO}.git
+<b>$</b> cd eddeh-app
+<b>$</b> ./scripts/build-app.sh --open</pre>
+    <p>Issues and pull requests are welcome at <a href="{REPO}">github.com/xgaps/eddeh-app</a>.</p>
+
+    <h2>Every release</h2>
+    <table class="releases">
+      <thead><tr><th>Version</th><th>Released</th><th>Size</th><th>File</th></tr></thead>
+      <tbody>
+{hist}
+      </tbody>
+    </table>
+    <p class="later">The newest is always at
+      <code>github.com/xgaps/eddeh-app/releases/latest</code>.</p>
+  </div>
+</main>
+
+"""
+    out += foot(root)
+    return out
+
+
 def index_page():
     title = "Eddeh: a free kit of small tools for your Mac menu bar"
     desc = ("Eddeh is a Mac menu bar app from gaps labs: screenshots, clipboard history, files sent to any phone, "
@@ -280,12 +470,12 @@ def index_page():
         "operatingSystem": "macOS 13 or later", "applicationCategory": "UtilitiesApplication",
         "description": desc, "url": BASE,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-        "downloadUrl": DOWNLOAD,
+        "downloadUrl": DOWNLOAD, "softwareVersion": REL[0]["version"],
         "publisher": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"},
         "featureList": [t["name"] for t in TOOLS],
     })
     out += '</head>\n<body class="home">\n\n<main>\n'
-    out += (ROOT / "scripts" / "site-hero.html").read_text()
+    out += (ROOT / "scripts" / "site-hero.html").read_text().replace("@@VERSION@@", REL[0]["version"])
     # The bar that stays at the top once the hero is passed. No script: it
     # waits behind the hero's last 60 px and sticks as the hero leaves.
     out += f"""<div class="stick" aria-hidden="true">
@@ -296,7 +486,7 @@ def index_page():
     </a>
     <nav class="nav">
       <a class="by" href="https://gapsinc.xyz/" tabindex="-1">by gaps labs</a>
-      <a class="pill dark" href="{DOWNLOAD}" tabindex="-1">Download free</a>
+      <a class="pill dark" href="download/" data-dl="sticky_bar" tabindex="-1">Download free <span class="v">{REL[0]["version"]}</span></a>
     </nav>
   </div>
 </div>
@@ -376,7 +566,7 @@ SUMMARY = ("Eddeh is a Mac menu bar app from gaps labs with many small everyday 
 
 def llms_txt():
     out = ["# Eddeh", "", f"> {SUMMARY}", "",
-           "Eddeh is free, always, with every tool included. It is for macOS 13 and later on Apple silicon Macs. Download it at https://github.com/xgaps/eddeh-app/releases/latest/download/Eddeh.dmg (the newest release; the code is at https://github.com/xgaps/eddeh-app). "
+           f"Eddeh is free, always, with every tool included. It is for macOS 13 and later on Apple silicon Macs. Download it at {DOWNLOAD} (the newest release, now {REL[0]['version']}; versions, checksums and the code at {BASE}download/). "
            "The name is Levantine Arabic عدّة (eddeh): a kit of tools. Each page below is an article with steps, "
            "tables and common questions. The full text of every page is in "
            f"[llms-full.txt]({BASE}llms-full.txt).", "", "## Tools", ""]
@@ -384,6 +574,7 @@ def llms_txt():
     out += ["", "## Guides", ""]
     out += [f"- [{t['h1']}]({BASE}{t['slug']}/): {t['desc']}" for t in GUIDES]
     out += ["", "## Optional", "", f"- [Home page]({BASE}): all tools by group, with hotkeys",
+            f"- [Download]({BASE}download/): the newest version, its checksum and every release",
             f"- [Sitemap]({BASE}sitemap.xml): every page", ""]
     return "\n".join(out)
 
@@ -417,6 +608,8 @@ def dated(path, html, dates, today):
 
 def main():
     import datetime
+    REL[:] = load_releases()
+    print(f"newest release: {REL[0]['version']} ({REL[0]['day']})")
     today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     dates = json.loads(DATES.read_text()) if DATES.exists() else {}
     (SITE / "index.html").write_text(dated("", index_page(), dates, today))
@@ -427,7 +620,9 @@ def main():
         d = SITE / t["slug"]
         d.mkdir(exist_ok=True)
         (d / "index.html").write_text(dated(t["slug"] + "/", article_page(t), dates, today))
-    urls = [""] + [t["slug"] + "/" for t in ALL]
+    (SITE / "download").mkdir(exist_ok=True)
+    (SITE / "download" / "index.html").write_text(dated("download/", download_page(), dates, today))
+    urls = ["", "download/"] + [t["slug"] + "/" for t in ALL]
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{dates[u][1]}</lastmod></url>\n" for u in urls)

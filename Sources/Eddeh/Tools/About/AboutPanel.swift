@@ -4,7 +4,7 @@ import SwiftUI
 enum AppVersion {
     static var version: String { value("CFBundleShortVersionString") }
     static var build: String { value("CFBundleVersion") }
-    /// "Version 0.2.3 (5)", as macOS's own About windows write it.
+    /// "Version 0.2.4 (6)", as macOS's own About windows write it.
     static var text: String { "Version \(version) (\(build))" }
 
     private static func value(_ key: String) -> String {

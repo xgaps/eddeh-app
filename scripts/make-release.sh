@@ -107,3 +107,5 @@ spctl --assess --type execute --verbose=2 "$APP" || true
 
 shasum -a 256 "$DMG" | tee "$DMG.sha256"
 echo "Made $DMG ($(du -h "$DMG" | cut -f1))"
+echo "Once this DMG is tested and published as the latest release, run"
+echo "python3 scripts/make-site.py and push, so eddeh.app shows the new version."

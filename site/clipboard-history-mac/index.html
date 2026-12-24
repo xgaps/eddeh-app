@@ -21,7 +21,32 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
 <script id="counterscale-script" data-site-id="eddeh" src="https://analytics.gapsinc.xyz/tracker.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to see your clipboard history on a Mac", "description": "A Mac's clipboard keeps one item. How to see what is on it, what newer macOS keeps, and how a clipboard manager gives you searchable copy and paste history.", "dateModified": "2026-12-21", "mainEntityOfPage": "https://eddeh.app/clipboard-history-mac/", "image": "https://eddeh.app/img/clipboard.png", "author": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"}, "publisher": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YEZ688CTXP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YEZ688CTXP');
+  // download_click: every click on a Download button. link_type "file" is
+  // the DMG itself (the download page's button and its table of releases),
+  // "download_page" a click through to eddeh.app/download/.
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var file = /\.dmg([?#]|$)/i.test(href);
+    if (!file && !/(^|\/)download\/?([?#]|$)/.test(href)) return;
+    gtag('event', 'download_click', {
+      button_location: a.getAttribute('data-dl') || 'other',
+      link_type: file ? 'file' : 'download_page',
+      file_name: file ? new URL(a.href, location.href).pathname.split('/').pop() : '(download page)',
+      app_version: a.getAttribute('data-v') || '0.2.3',
+      link_url: a.href,
+      transport_type: 'beacon'
+    });
+  }, true);
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to see your clipboard history on a Mac", "description": "A Mac's clipboard keeps one item. How to see what is on it, what newer macOS keeps, and how a clipboard manager gives you searchable copy and paste history.", "dateModified": "2026-12-23", "mainEntityOfPage": "https://eddeh.app/clipboard-history-mac/", "image": "https://eddeh.app/img/clipboard.png", "author": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"}, "publisher": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does a Mac have clipboard history?", "acceptedAnswer": {"@type": "Answer", "text": "It keeps one item, and recent macOS versions keep a short history in Spotlight. A clipboard manager keeps much more."}}, {"@type": "Question", "name": "How do I see what is on my clipboard on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "In the Finder, choose Edit, Show Clipboard."}}, {"@type": "Question", "name": "What is Win+V on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "There is no built-in equivalent with long history. In Eddeh it is ⌃⌥V."}}, {"@type": "Question", "name": "Does a clipboard manager see my passwords?", "acceptedAnswer": {"@type": "Answer", "text": "A good one skips items password managers mark as concealed. Eddeh skips them and records nothing while a password manager is in front."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "Clipboard history on a Mac", "item": "https://eddeh.app/clipboard-history-mac/"}]}</script>
 </head>
@@ -34,7 +59,7 @@
   </a>
   <nav class="nav" aria-label="Site">
     <a class="by" href="https://gapsinc.xyz/">by gaps labs</a>
-    <a class="pill dark" href="https://github.com/xgaps/eddeh-app/releases/latest/download/Eddeh.dmg">Download</a>
+    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.3</span></a>
   </nav>
 </header>
 
@@ -50,7 +75,7 @@
     <aside class="side">
       <div class="side-box">
         <p class="side-label">In Eddeh</p><p class="side-name"><a href="../clipboard-manager/">Clipboard history</a></p><p class="keys"><kbd>⌃⌥V</kbd></p><p class="side-card">Everything you copied, searchable. Pin what you use often. Passwords are skipped.</p>
-        <p><a class="soon" href="https://github.com/xgaps/eddeh-app/releases/latest/download/Eddeh.dmg">Download for Mac</a></p>
+        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.3</span></a></p>
         <p class="req">Free, always · macOS 13 or later, Apple silicon</p>
       </div>
       <nav class="toc" aria-label="On this page">

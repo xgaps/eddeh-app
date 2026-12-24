@@ -21,7 +21,32 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
 <script id="counterscale-script" data-site-id="eddeh" src="https://analytics.gapsinc.xyz/tracker.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Bartender alternatives for hiding menu bar icons", "description": "Comparing Bartender alternatives for Mac: Ice, Thaw, Hidden Bar, macOS's own settings and Eddeh, which hides icons and shows them as live copies.", "dateModified": "2026-12-21", "mainEntityOfPage": "https://eddeh.app/bartender-alternative/", "image": "https://eddeh.app/img/eddeh-bar.png", "author": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"}, "publisher": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YEZ688CTXP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YEZ688CTXP');
+  // download_click: every click on a Download button. link_type "file" is
+  // the DMG itself (the download page's button and its table of releases),
+  // "download_page" a click through to eddeh.app/download/.
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var file = /\.dmg([?#]|$)/i.test(href);
+    if (!file && !/(^|\/)download\/?([?#]|$)/.test(href)) return;
+    gtag('event', 'download_click', {
+      button_location: a.getAttribute('data-dl') || 'other',
+      link_type: file ? 'file' : 'download_page',
+      file_name: file ? new URL(a.href, location.href).pathname.split('/').pop() : '(download page)',
+      app_version: a.getAttribute('data-v') || '0.2.3',
+      link_url: a.href,
+      transport_type: 'beacon'
+    });
+  }, true);
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Bartender alternatives for hiding menu bar icons", "description": "Comparing Bartender alternatives for Mac: Ice, Thaw, Hidden Bar, macOS's own settings and Eddeh, which hides icons and shows them as live copies.", "dateModified": "2026-12-23", "mainEntityOfPage": "https://eddeh.app/bartender-alternative/", "image": "https://eddeh.app/img/eddeh-bar.png", "author": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"}, "publisher": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the best free alternative to Bartender?", "acceptedAnswer": {"@type": "Answer", "text": "Ice, Thaw and Hidden Bar are the most often recommended, and Eddeh is free too, with its other tools in the same icon."}}, {"@type": "Question", "name": "How do I hide menu bar icons without an app?", "acceptedAnswer": {"@type": "Answer", "text": "Hold ⌘ and drag an icon off the menu bar to remove it, and turn items off in System Settings. To hide icons but keep them one click away, you need an app."}}, {"@type": "Question", "name": "Why do some menu bar icons disappear on my MacBook?", "acceptedAnswer": {"@type": "Answer", "text": "They don't fit beside the notch, so macOS hides them. A menu bar manager lets you choose which ones stay visible."}}, {"@type": "Question", "name": "Which permissions does Eddeh need for this?", "acceptedAnswer": {"@type": "Answer", "text": "Screen Recording to draw live copies, and Accessibility to click and move icons. Without them you can still hide icons."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "Bartender alternative", "item": "https://eddeh.app/bartender-alternative/"}]}</script>
 </head>
@@ -34,7 +59,7 @@
   </a>
   <nav class="nav" aria-label="Site">
     <a class="by" href="https://gapsinc.xyz/">by gaps labs</a>
-    <a class="pill dark" href="https://github.com/xgaps/eddeh-app/releases/latest/download/Eddeh.dmg">Download</a>
+    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.3</span></a>
   </nav>
 </header>
 
@@ -50,7 +75,7 @@
     <aside class="side">
       <div class="side-box">
         <p class="side-label">In Eddeh</p><p class="side-name"><a href="../hide-menu-bar-icons/">Hidden menu bar icons</a></p><p class="keys"><kbd>⌃⌥D</kbd></p><p class="side-card">Hide the icons you rarely use and see them as live copies in Eddeh.</p>
-        <p><a class="soon" href="https://github.com/xgaps/eddeh-app/releases/latest/download/Eddeh.dmg">Download for Mac</a></p>
+        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.3</span></a></p>
         <p class="req">Free, always · macOS 13 or later, Apple silicon</p>
       </div>
       <nav class="toc" aria-label="On this page">

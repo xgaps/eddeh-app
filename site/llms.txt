@@ -2,7 +2,7 @@
 
 > Eddeh is a Mac menu bar app from gaps labs with many small everyday tools behind one icon: screenshots, text from screen, clipboard history, files sent to any phone or computer on the network, voice typing, video and transcript downloads, a process list with quit and force quit, keep awake, display brightness, volume and microphone mute, menu bar cleanup and more. Its panel opens out of the MacBook's notch or under its menu bar arrow. Nearly every tool has a ⌃⌥ hotkey. It works on the Mac, with no account.
 
-Eddeh is free, always, with every tool included. It is for macOS 13 and later on Apple silicon Macs. Download it at https://github.com/xgaps/eddeh-app/releases/latest/download/Eddeh.dmg (the newest release; the code is at https://github.com/xgaps/eddeh-app). The name is Levantine Arabic عدّة (eddeh): a kit of tools. Each page below is an article with steps, tables and common questions. The full text of every page is in [llms-full.txt](https://eddeh.app/llms-full.txt).
+Eddeh is free, always, with every tool included. It is for macOS 13 and later on Apple silicon Macs. Download it at https://github.com/xgaps/eddeh-app/releases/latest/download/Eddeh.dmg (the newest release, now 0.2.3; versions, checksums and the code at https://eddeh.app/download/). The name is Levantine Arabic عدّة (eddeh): a kit of tools. Each page below is an article with steps, tables and common questions. The full text of every page is in [llms-full.txt](https://eddeh.app/llms-full.txt).
 
 ## Tools
 
@@ -40,4 +40,5 @@ Eddeh is free, always, with every tool included. It is for macOS 13 and later on
 ## Optional
 
 - [Home page](https://eddeh.app/): all tools by group, with hotkeys
+- [Download](https://eddeh.app/download/): the newest version, its checksum and every release
 - [Sitemap](https://eddeh.app/sitemap.xml): every page

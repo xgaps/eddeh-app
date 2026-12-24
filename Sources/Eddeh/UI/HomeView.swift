@@ -87,6 +87,7 @@ struct HomeView: View {
         case .keepAwake: AwakeModule()
         case .textActions: TextActionsModule()
         case .dictation: VoiceTypingModule()
+        case .textBoxes: TextBoxModule()
         default: EmptyView()
         }
     }

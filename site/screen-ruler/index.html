@@ -21,7 +21,32 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
 <script id="counterscale-script" data-site-id="eddeh" src="https://analytics.gapsinc.xyz/tracker.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "An on-screen ruler for your Mac", "description": "Measure the distance between any two points on your Mac screen in points and pixels. Click, click, and the length is copied. With a magnifier.", "dateModified": "2026-12-21", "mainEntityOfPage": "https://eddeh.app/screen-ruler/", "image": "https://eddeh.app/hero.jpg", "author": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"}, "publisher": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YEZ688CTXP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YEZ688CTXP');
+  // download_click: every click on a Download button. link_type "file" is
+  // the DMG itself (the download page's button and its table of releases),
+  // "download_page" a click through to eddeh.app/download/.
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var file = /\.dmg([?#]|$)/i.test(href);
+    if (!file && !/(^|\/)download\/?([?#]|$)/.test(href)) return;
+    gtag('event', 'download_click', {
+      button_location: a.getAttribute('data-dl') || 'other',
+      link_type: file ? 'file' : 'download_page',
+      file_name: file ? new URL(a.href, location.href).pathname.split('/').pop() : '(download page)',
+      app_version: a.getAttribute('data-v') || '0.2.3',
+      link_url: a.href,
+      transport_type: 'beacon'
+    });
+  }, true);
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "An on-screen ruler for your Mac", "description": "Measure the distance between any two points on your Mac screen in points and pixels. Click, click, and the length is copied. With a magnifier.", "dateModified": "2026-12-23", "mainEntityOfPage": "https://eddeh.app/screen-ruler/", "image": "https://eddeh.app/hero.jpg", "author": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"}, "publisher": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there an on-screen ruler for Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Press ⌃⌥R in Eddeh, click two points, and the distance is shown and copied."}}, {"@type": "Question", "name": "How do I measure pixels on my Mac screen?", "acceptedAnswer": {"@type": "Answer", "text": "Use the ruler: it shows points and, on Retina screens, pixels."}}, {"@type": "Question", "name": "Why do points and pixels differ?", "acceptedAnswer": {"@type": "Answer", "text": "Retina screens use two pixels per point in each direction."}}, {"@type": "Question", "name": "Can I measure a diagonal?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It shows the length plus width and height."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "Screen ruler", "item": "https://eddeh.app/screen-ruler/"}]}</script>
 </head>
@@ -34,7 +59,7 @@
   </a>
   <nav class="nav" aria-label="Site">
     <a class="by" href="https://gapsinc.xyz/">by gaps labs</a>
-    <a class="pill dark" href="https://github.com/xgaps/eddeh-app/releases/latest/download/Eddeh.dmg">Download</a>
+    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.3</span></a>
   </nav>
 </header>
 
@@ -50,7 +75,7 @@
     <aside class="side">
       <div class="side-box">
         <p class="side-label">In Eddeh</p><p class="side-name">Screen ruler</p><p class="keys"><kbd>⌃⌥R</kbd></p><p class="side-card">Click two points to measure the distance between them, in points and pixels.</p>
-        <p><a class="soon" href="https://github.com/xgaps/eddeh-app/releases/latest/download/Eddeh.dmg">Download for Mac</a></p>
+        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.3</span></a></p>
         <p class="req">Free, always · macOS 13 or later, Apple silicon</p>
       </div>
       <nav class="toc" aria-label="On this page">

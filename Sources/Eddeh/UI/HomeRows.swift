@@ -267,6 +267,7 @@ struct EnableSwitch: View {
         case .keepAwake: AwakeSwitchButton()
         case .textActions: TextActionsSwitchButton()
         case .dictation: VoiceTypingSwitchButton()
+        case .textBoxes: TextBoxSwitchButton()
         default: EmptyView()
         }
     }

@@ -902,6 +902,10 @@ enum DebugHooks {
             // allowed with copy) | select now (as ⌃⌥X) | select show <text>
             // (the bar at the pointer) | select translate | select frame
             await selectCommand(arg, arg2, model: model)
+        case "textbox":
+            // textbox on|off|open|close|pick <n>|keep on|off|voice|password|use
+            //   | textbox look (log the focused box) | textbox state [json path]
+            TextBoxHelper.shared.debug(arg, arg2)
         case "dictate":
             // dictate down|up (the hotkey) | dictate start|stop|cancel
             //   | dictate file <audio path> (an audio file instead of the

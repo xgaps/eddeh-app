@@ -1,114 +1,118 @@
 {
  "": [
-  "db4b1c01f663fdb5",
-  "2026-12-21"
+  "4cd817520c1f88ef",
+  "2026-12-23"
  ],
  "bartender-alternative/": [
-  "518578eed6e1260f",
-  "2026-12-21"
+  "0b07b57d8a6ed1ae",
+  "2026-12-23"
  ],
  "clipboard-history-mac/": [
-  "9e126c1cd774d752",
-  "2026-12-21"
+  "2e31c2a2c47484a4",
+  "2026-12-23"
  ],
  "clipboard-manager/": [
-  "404f984a19c038f9",
-  "2026-12-21"
+  "74fa8c356c46fc15",
+  "2026-12-23"
  ],
  "color-picker/": [
-  "8f6a01e01add0c56",
-  "2026-12-21"
+  "6a52226ac111ec4f",
+  "2026-12-23"
  ],
  "copy-text-from-screen/": [
-  "b2385d070d4f86a9",
-  "2026-12-21"
+  "a4fedbd43c2e7d01",
+  "2026-12-23"
  ],
  "cpu-memory-monitor/": [
-  "ceb6d1bb50932110",
-  "2026-12-21"
+  "06ed59bd59163138",
+  "2026-12-23"
+ ],
+ "download/": [
+  "1ea8376a9f7966e0",
+  "2026-12-23"
  ],
  "external-monitor-brightness/": [
-  "2b36514ec653ccfd",
-  "2026-12-21"
+  "b2255db409543864",
+  "2026-12-23"
  ],
  "full-page-screenshot/": [
-  "931429bb64c715a1",
-  "2026-12-21"
+  "bfde693b23a0332a",
+  "2026-12-23"
  ],
  "hide-menu-bar-icons/": [
-  "124dea795af555cd",
-  "2026-12-21"
+  "2921492cda570e6e",
+  "2026-12-23"
  ],
  "how-to-screenshot-on-mac/": [
-  "8de41d65cdd7d383",
-  "2026-12-21"
+  "3bffc27d928d7726",
+  "2026-12-23"
  ],
  "internet-speed-test/": [
-  "dbea4142b45c1e51",
-  "2026-12-21"
+  "f1963b7ca5fbda4d",
+  "2026-12-23"
  ],
  "keep-mac-awake/": [
-  "87106cb54e54d563",
-  "2026-12-21"
+  "a1098bbe3ae56318",
+  "2026-12-23"
  ],
  "mac-camera-mirror/": [
-  "ee20ffd2d2e8d435",
-  "2026-12-21"
+  "5f7861cb69caa952",
+  "2026-12-23"
  ],
  "mac-ssd-battery-health/": [
-  "7d0a463e0979b2e2",
-  "2026-12-21"
+  "8d4d127b00c5555d",
+  "2026-12-23"
  ],
  "mac-utilities-in-one-app/": [
-  "6b328a43ac53ce69",
-  "2026-12-22"
+  "e2496749c45063e5",
+  "2026-12-23"
  ],
  "mute-microphone-mac/": [
-  "c42d73c8be815f26",
-  "2026-12-21"
+  "1c109c8ad53f1a2d",
+  "2026-12-23"
  ],
  "password-generator/": [
-  "559cc55a37fd6617",
-  "2026-12-21"
+  "a49667b3de2c63f6",
+  "2026-12-23"
  ],
  "screen-ruler/": [
-  "8832382a7fb8041c",
-  "2026-12-21"
+  "689cd5ceedef97fd",
+  "2026-12-23"
  ],
  "screenshot-app/": [
-  "fe1f8ef4f87ee993",
-  "2026-12-22"
+  "2cd955fefa9d8fe4",
+  "2026-12-23"
  ],
  "send-files/": [
-  "cbd873c6b883614f",
-  "2026-12-21"
+  "1556e384cdc6632b",
+  "2026-12-23"
  ],
  "snipping-tool-for-mac/": [
-  "c8a200ed756441a1",
-  "2026-12-21"
+  "65f1abd760ed7e45",
+  "2026-12-23"
  ],
  "task-manager-for-mac/": [
-  "afa7e23871862a1f",
-  "2026-12-21"
+  "da4f299d54970342",
+  "2026-12-23"
  ],
  "translate-selected-text/": [
-  "f09c0ad38d5a6960",
-  "2026-12-21"
+  "8d8f8eeb8f25162b",
+  "2026-12-23"
  ],
  "video-downloader/": [
-  "1f58152bec27726d",
-  "2026-12-21"
+  "016c1a8102230c4a",
+  "2026-12-23"
  ],
  "voice-typing/": [
-  "ce46590a8d736d83",
-  "2026-12-21"
+  "f75ef16a55345c92",
+  "2026-12-23"
  ],
  "wispr-flow-alternative/": [
-  "bc64dcf5fd383237",
-  "2026-12-22"
+  "7730bbbd517b99f2",
+  "2026-12-23"
  ],
  "youtube-transcript/": [
-  "bd23933b1690fa0a",
-  "2026-12-21"
+  "141321e267c79227",
+  "2026-12-23"
  ]
 }
