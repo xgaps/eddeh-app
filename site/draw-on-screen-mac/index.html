@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw on your Mac screen: free screen annotation tool | Eddeh</title>
+<meta name="description" content="Draw on your Mac screen while you present, teach or record. Pen, arrows, boxes, text and a highlighter over any app, on every screen. Free and open source.">
+<link rel="canonical" href="https://eddeh.app/draw-on-screen-mac/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eddeh">
+<meta property="og:title" content="Draw on your Mac screen: free screen annotation tool | Eddeh">
+<meta property="og:description" content="Draw on your Mac screen while you present, teach or record. Pen, arrows, boxes, text and a highlighter over any app, on every screen. Free and open source.">
+<meta property="og:url" content="https://eddeh.app/draw-on-screen-mac/">
+<meta property="og:image" content="https://eddeh.app/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script id="counterscale-script" data-site-id="eddeh" src="https://analytics.gapsinc.xyz/tracker.js" defer></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YEZ688CTXP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YEZ688CTXP');
+  // download_click: every click on a Download button. link_type "file" is
+  // the DMG itself (the download page's button and its table of releases),
+  // "download_page" a click through to eddeh.app/download/.
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var file = /\.dmg([?#]|$)/i.test(href);
+    if (!file && !/(^|\/)download\/?([?#]|$)/.test(href)) return;
+    gtag('event', 'download_click', {
+      button_location: a.getAttribute('data-dl') || 'other',
+      link_type: file ? 'file' : 'download_page',
+      file_name: file ? new URL(a.href, location.href).pathname.split('/').pop() : '(download page)',
+      app_version: a.getAttribute('data-v') || '0.2.4',
+      link_url: a.href,
+      transport_type: 'beacon'
+    });
+  }, true);
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Draw on your Mac screen", "description": "Draw on your Mac screen while you present, teach or record. Pen, arrows, boxes, text and a highlighter over any app, on every screen. Free and open source.", "dateModified": "2026-12-27", "mainEntityOfPage": "https://eddeh.app/draw-on-screen-mac/", "image": "https://eddeh.app/hero.jpg", "author": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}, "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I draw on my Mac screen?", "acceptedAnswer": {"@type": "Answer", "text": "macOS can't on its own. Install Eddeh, press ⌃⌥Q and drag. Esc ends it."}}, {"@type": "Question", "name": "Is there a free screen annotation tool for Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Eddeh's Draw is free, with a pen, arrows, boxes, circles, text and a highlighter. Epic Pen and ScreenBrush also have free versions with fewer tools."}}, {"@type": "Question", "name": "Can I write on the screen while presenting or recording?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Draw works over any app, full screen slides included, and over a screen recording, since the marks are on the screen itself."}}, {"@type": "Question", "name": "Does it work in a Teams, Zoom or Google Meet call?", "acceptedAnswer": {"@type": "Answer", "text": "Share your whole screen and the marks are part of what you share. If you share one window, they aren't in it, because Draw is a window of its own."}}, {"@type": "Question", "name": "Can I draw on my Mac screen with an iPad?", "acceptedAnswer": {"@type": "Answer", "text": "Eddeh has no iPad app. With Sidecar, an iPad becomes a second Mac screen where Apple Pencil works like a mouse, and Draw covers that screen too, though we haven't tried it with a Pencil."}}, {"@type": "Question", "name": "How do I draw on a screenshot instead?", "acceptedAnswer": {"@type": "Answer", "text": "Take the screenshot, click the thumbnail in the corner, and use Markup. Eddeh's screenshot tool has its own markup too."}}, {"@type": "Question", "name": "Does Draw save what I draw?", "acceptedAnswer": {"@type": "Answer", "text": "No. Take a screenshot before you press Esc if you want to keep it."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "Draw on the screen", "item": "https://eddeh.app/draw-on-screen-mac/"}]}</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="Eddeh home">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" width="7" height="7" rx="1.8" fill="#33a6ff"/><rect y="9" width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" y="9" width="7" height="7" rx="1.8" fill="currentColor"/></svg>
+    Eddeh
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a class="by" href="https://gapslabs.co/">by gaps labs</a>
+    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.4</span></a>
+  </nav>
+</header>
+
+<main class="tool article">
+  <header>
+    <ol class="crumbs"><li><a href="../">Eddeh</a></li><li>Draw on the screen</li></ol>
+    <h1>Draw on your Mac screen</h1>
+    <p class="lede">macOS has no pen for the live screen: Markup only draws on a screenshot. With Eddeh, press ⌃⌥Q and drag. You draw straight over whatever is open, on every screen, and Esc puts the screen back as it was.</p>
+    <p class="lede">It is made for presenting, teaching and recording: circle a number on a slide, point an arrow at a button, underline a line of code. Marks can fade by themselves after a few seconds, and you can still scroll the app underneath while you draw.</p>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="side-box">
+        <p class="side-label">In Eddeh</p><p class="side-name">Draw on the screen</p><p class="keys"><kbd>⌃⌥Q</kbd></p><p class="side-card">Draw on the live screen with a pen, arrows, boxes and text, over any app and every screen, while you present.</p>
+        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.4</span></a></p>
+        <p class="req">Free, always · macOS 13 or later, Apple silicon</p>
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <p class="side-label">On this page</p>
+        <ol>
+        <li><a href="#how-to-draw-on-your-screen">How to draw on your screen</a></li>
+        <li><a href="#the-tools-and-their-keys">The tools and their keys</a></li>
+        <li><a href="#make-marks-fade-by-themselves">Make marks fade by themselves</a></li>
+        <li><a href="#scroll-and-click-while-you-draw">Scroll and click while you draw</a></li>
+        <li><a href="#draw-on-two-or-more-screens">Draw on two or more screens</a></li>
+        <li><a href="#draw-during-a-zoom-teams-or-meet-call">Draw during a Zoom, Teams or Meet call</a></li>
+        <li><a href="#keep-a-copy">Keep a copy</a></li>
+        <li><a href="#what-macos-has-built-in">What macOS has built in</a></li>
+        <li><a href="#other-apps-compared">Other apps, compared</a></li>
+        <li><a href="#questions">Common questions</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <article class="body">
+    <h2 id="how-to-draw-on-your-screen">How to draw on your screen</h2>
+    <ol><li>Press ⌃⌥Q, or click Draw in the Tools tile of Eddeh&#x27;s panel. A small bar appears at the bottom of the screen.</li><li>Pick a tool and a color on the bar, or press the tool&#x27;s letter.</li><li>Drag to draw. For text, click where it goes and type.</li><li>Press Esc, or click Done, when you are finished. The marks go away.</li></ol>
+    <p>Press ⌃⌥Q again to end it the same way. Changing to another Space or plugging in a screen ends it too.</p>
+    <h2 id="the-tools-and-their-keys">The tools and their keys</h2>
+    <div class="table"><table><thead><tr><th>Tool</th><th>Key</th><th>For</th></tr></thead><tbody><tr><td>Pen</td><td>P</td><td>Free lines: circle, underline, tick</td></tr><tr><td>Arrow</td><td>A</td><td>Pointing at one thing</td></tr><tr><td>Box</td><td>R</td><td>Framing an area</td></tr><tr><td>Circle</td><td>O</td><td>Ringing a number or a word</td></tr><tr><td>Text</td><td>T</td><td>A short note on the screen</td></tr><tr><td>Highlighter</td><td>H</td><td>Marking a line without hiding it</td></tr></tbody></table></div>
+    <p>Six colors and three sizes are on the bar. More keys while you draw:</p>
+    <div class="table"><table><thead><tr><th>Key</th><th>Does</th></tr></thead><tbody><tr><td>E</td><td>Clears everything (⌘Z brings it back)</td></tr><tr><td>F</td><td>Changes the fade: off, 3, 5 or 10 seconds</td></tr><tr><td>⌘Z or Delete</td><td>Undoes the last mark</td></tr><tr><td>⇧⌘Z</td><td>Redoes</td></tr><tr><td>Esc</td><td>Ends the drawing</td></tr></tbody></table></div>
+    <h2 id="make-marks-fade-by-themselves">Make marks fade by themselves</h2>
+    <p>Click Fade on the bar, or press F, to choose 3, 5 or 10 seconds. Each mark then stays for that long and fades out on its own, so you can keep pointing at things without stopping to clear the screen. Fade is off until you turn it on, and Eddeh remembers your choice.</p>
+    <h2 id="scroll-and-click-while-you-draw">Scroll and click while you draw</h2>
+    <p>A drag or a single click draws. Scrolling goes to the app under the pointer, so you can move down a page or a slide deck without ending the drawing, and a double click reaches the app as one click. This needs Eddeh to be allowed under Accessibility in System Settings.</p>
+    <p class="tip">Marks stay where you drew them on the screen. They don&#x27;t move with a page that scrolls, so clear them (E) when the page moves on.</p>
+    <h2 id="draw-on-two-or-more-screens">Draw on two or more screens</h2>
+    <p>Draw covers every screen at once, and a line can run from one screen onto the next. The bar opens on the screen your pointer is on, and one Clear or undo works for all of them.</p>
+    <h2 id="draw-during-a-zoom-teams-or-meet-call">Draw during a Zoom, Teams or Meet call</h2>
+    <p>Share your whole screen, not one window or one app. Draw lays its own clear window over the screen, so a shared window or app won&#x27;t include the marks. When you share the whole screen, expect people on the call to see Draw&#x27;s bar at the bottom too.</p>
+    <h2 id="keep-a-copy">Keep a copy</h2>
+    <p>Nothing you draw is saved: Esc throws it away. To keep it, take a screenshot before you end, with ⌘⇧4 or Eddeh&#x27;s <a href="../screenshot-app/">screenshot tool</a>. To draw on a picture you already have instead, see <a href="../how-to-screenshot-on-mac/">how to screenshot on a Mac</a>: macOS&#x27;s Markup opens from the thumbnail after a screenshot.</p>
+    <h2 id="what-macos-has-built-in">What macOS has built in</h2>
+    <ul><li>Markup draws on a screenshot or a picture in Preview, not on the live screen.</li><li>Presenter Overlay, in a video call, puts you in front of what you share. It shows you, not a pen.</li><li>Screenshot&#x27;s thumbnail opens Markup right after a capture.</li></ul>
+    <h2 id="other-apps-compared">Other apps, compared</h2>
+    <div class="table"><table><thead><tr><th>App</th><th>Price</th><th>macOS</th></tr></thead><tbody><tr><td>Eddeh</td><td>Free, open source</td><td>13 and later, Apple silicon</td></tr><tr><td>Presentify</td><td>$9.99 on the Mac App Store</td><td>13 and later</td></tr><tr><td>ScreenBrush</td><td>Free; shapes, text and undo need Plus, $6.99</td><td>10.11 and later</td></tr><tr><td>Epic Pen</td><td>Free Basic version, paid Pro</td><td>See its site</td></tr></tbody></table></div>
+    <p>Presentify and ScreenBrush do more for presenters, such as a spotlight, a zoom and a whiteboard, which Draw doesn&#x27;t have. Draw is the one to pick if you want the tools above for free, alongside the rest of Eddeh. Prices are from December 2026.</p>
+
+    <h2 id="questions">Common questions</h2>
+    <div class="faq">
+      <div><h3>How do I draw on my Mac screen?</h3><p>macOS can&#x27;t on its own. Install Eddeh, press ⌃⌥Q and drag. Esc ends it.</p></div>
+      <div><h3>Is there a free screen annotation tool for Mac?</h3><p>Yes. Eddeh&#x27;s Draw is free, with a pen, arrows, boxes, circles, text and a highlighter. Epic Pen and ScreenBrush also have free versions with fewer tools.</p></div>
+      <div><h3>Can I write on the screen while presenting or recording?</h3><p>Yes. Draw works over any app, full screen slides included, and over a screen recording, since the marks are on the screen itself.</p></div>
+      <div><h3>Does it work in a Teams, Zoom or Google Meet call?</h3><p>Share your whole screen and the marks are part of what you share. If you share one window, they aren&#x27;t in it, because Draw is a window of its own.</p></div>
+      <div><h3>Can I draw on my Mac screen with an iPad?</h3><p>Eddeh has no iPad app. With Sidecar, an iPad becomes a second Mac screen where Apple Pencil works like a mouse, and Draw covers that screen too, though we haven&#x27;t tried it with a Pencil.</p></div>
+      <div><h3>How do I draw on a screenshot instead?</h3><p>Take the screenshot, click the thumbnail in the corner, and use Markup. Eddeh&#x27;s <a href="../screenshot-app/">screenshot tool</a> has its own markup too.</p></div>
+      <div><h3>Does Draw save what I draw?</h3><p>No. Take a screenshot before you press Esc if you want to keep it.</p></div>
+    </div>
+    </article>
+  </div>
+
+  <section class="keep">
+    <h2>Keep reading</h2>
+    <ul class="cards">
+      <li><a href="../screenshot-app/"><b>Screenshots</b><span>Capture an area, a window or the whole screen. Every shot is copied and kept in a history.</span></a></li>
+      <li><a href="../how-to-screenshot-on-mac/"><b>How to screenshot on a Mac</b><span>Every way to take a screenshot on a Mac: ⌘⇧3, ⌘⇧4, ⌘⇧5, a window, the clipboard, where files go, how to change the format, and what to add for more.</span></a></li>
+      <li><a href="../snipping-tool-for-mac/"><b>Snipping Tool for Mac</b><span>There is no Snipping Tool on a Mac, but every Snipping Tool habit has a Mac shortcut. Here is the Mac version of Win+Shift+S, delays, markup and history.</span></a></li>
+      <li><a href="../screen-ruler/"><b>Screen ruler</b><span>Click two points to measure the distance between them, in points and pixels.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="../">eddeh.app</a>
+  <span>© 2026 gaps labs</span>
+</footer>
+
+</body>
+</html>

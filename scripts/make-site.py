@@ -192,16 +192,38 @@ def top(root):
     Eddeh
   </a>
   <nav class="nav" aria-label="Site">
-    <a class="by" href="https://gapsinc.xyz/">by gaps labs</a>
+    <a class="by" href="https://gapslabs.co/">by gaps labs</a>
     <a class="pill dark" href="{root or './'}download/" data-dl="top_bar">Download <span class="v">{REL[0]["version"]}</span></a>
   </nav>
 </header>
 """
 
 
-def foot(root):
+# gaps labs' other apps, linked from the home page's footer only (Ahmed's ask
+# from the gapsinc project, 2026-12-24): plain links, each with the app's name
+# and a few words in the app's own home page's wording.
+SISTERS = [
+    ("TidyShow", "screen recorder for Mac", "https://tidyshow.com"),
+    ("Camlight", "webcam filters for Mac", "https://camlight.io"),
+    ("HootNote", "meeting notes for Mac", "https://hootnote.ai"),
+    ("referred", "the professional network run by AI agents", "https://referred.io"),
+]
+
+
+def sisters():
+    links = "\n".join(f'    <li><a href="{u}"><b>{n}</b>, {d}</a></li>' for n, d, u in SISTERS)
+    return f"""  <nav class="sisters" aria-label="More from gaps labs">
+    <span>More from gaps labs</span>
+    <ul>
+{links}
+    </ul>
+  </nav>
+"""
+
+
+def foot(root, with_sisters=False):
     return f"""<footer class="foot">
-  <a href="{root or './'}">eddeh.app</a>
+{sisters() if with_sisters else ""}  <a href="{root or './'}">eddeh.app</a>
   <span>© 2026 gaps labs</span>
 </footer>
 
@@ -275,8 +297,8 @@ def article_page(t):
         "@context": "https://schema.org", "@type": "Article", "headline": t["h1"],
         "description": t["desc"], "dateModified": "@@DATE@@", "mainEntityOfPage": BASE + path,
         "image": BASE + ("img/" + imgs[0] if imgs else "hero.jpg"),
-        "author": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"},
-        "publisher": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"},
+        "author": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"},
+        "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"},
     })
     out += ld({
         "@context": "https://schema.org", "@type": "FAQPage",
@@ -370,7 +392,7 @@ def download_page():
         "processorRequirements": "Apple silicon", "fileSize": mb(r["size"]), "downloadUrl": r["url"],
         "releaseNotes": r["notes"], "license": "https://opensource.org/licenses/MIT",
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": BASE + path,
-        "publisher": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"},
+        "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"},
     })
     out += ld({
         "@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -471,7 +493,7 @@ def index_page():
         "description": desc, "url": BASE,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
         "downloadUrl": DOWNLOAD, "softwareVersion": REL[0]["version"],
-        "publisher": {"@type": "Organization", "@id": "https://gapsinc.xyz/#organization", "name": "gaps labs", "url": "https://gapsinc.xyz/"},
+        "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"},
         "featureList": [t["name"] for t in TOOLS],
     })
     out += '</head>\n<body class="home">\n\n<main>\n'
@@ -485,7 +507,7 @@ def index_page():
       Eddeh
     </a>
     <nav class="nav">
-      <a class="by" href="https://gapsinc.xyz/" tabindex="-1">by gaps labs</a>
+      <a class="by" href="https://gapslabs.co/" tabindex="-1">by gaps labs</a>
       <a class="pill dark" href="download/" data-dl="sticky_bar" tabindex="-1">Download free <span class="v">{REL[0]["version"]}</span></a>
     </nav>
   </div>
@@ -529,7 +551,7 @@ def index_page():
 </main>
 
 """
-    out += foot("")
+    out += foot("", with_sisters=True)
     return out
 
 
@@ -557,7 +579,7 @@ def md_block(b):
 
 
 SUMMARY = ("Eddeh is a Mac menu bar app from gaps labs with many small everyday tools behind one icon: "
-           "screenshots, text from screen, clipboard history, files sent to any phone or computer on the network, "
+           "screenshots, text from screen, drawing on the screen, clipboard history, files sent to any phone or computer on the network, "
            "voice typing, video and transcript downloads, a process list with quit and force quit, keep awake, "
            "display brightness, volume and microphone mute, menu bar cleanup and more. Its panel opens out of the "
            "MacBook's notch or under its menu bar arrow. Nearly every tool has a ⌃⌥ hotkey. It works on the Mac, "

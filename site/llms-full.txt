@@ -1,6 +1,6 @@
 # Eddeh
 
-> Eddeh is a Mac menu bar app from gaps labs with many small everyday tools behind one icon: screenshots, text from screen, clipboard history, files sent to any phone or computer on the network, voice typing, video and transcript downloads, a process list with quit and force quit, keep awake, display brightness, volume and microphone mute, menu bar cleanup and more. Its panel opens out of the MacBook's notch or under its menu bar arrow. Nearly every tool has a ⌃⌥ hotkey. It works on the Mac, with no account.
+> Eddeh is a Mac menu bar app from gaps labs with many small everyday tools behind one icon: screenshots, text from screen, drawing on the screen, clipboard history, files sent to any phone or computer on the network, voice typing, video and transcript downloads, a process list with quit and force quit, keep awake, display brightness, volume and microphone mute, menu bar cleanup and more. Its panel opens out of the MacBook's notch or under its menu bar arrow. Nearly every tool has a ⌃⌥ hotkey. It works on the Mac, with no account.
 
 
 ---
@@ -580,6 +580,118 @@ The wider color range of Mac screens. Some colors in it can't be written exactly
 
 ---
 
+# Draw on your Mac screen
+
+Source: https://eddeh.app/draw-on-screen-mac/
+
+Hotkey: ⌃⌥Q
+
+macOS has no pen for the live screen: Markup only draws on a screenshot. With Eddeh, press ⌃⌥Q and drag. You draw straight over whatever is open, on every screen, and Esc puts the screen back as it was.
+
+It is made for presenting, teaching and recording: circle a number on a slide, point an arrow at a button, underline a line of code. Marks can fade by themselves after a few seconds, and you can still scroll the app underneath while you draw.
+
+## How to draw on your screen
+
+1. Press ⌃⌥Q, or click Draw in the Tools tile of Eddeh's panel. A small bar appears at the bottom of the screen.
+2. Pick a tool and a color on the bar, or press the tool's letter.
+3. Drag to draw. For text, click where it goes and type.
+4. Press Esc, or click Done, when you are finished. The marks go away.
+
+Press ⌃⌥Q again to end it the same way. Changing to another Space or plugging in a screen ends it too.
+
+## The tools and their keys
+
+| Tool | Key | For |
+| --- | --- | --- |
+| Pen | P | Free lines: circle, underline, tick |
+| Arrow | A | Pointing at one thing |
+| Box | R | Framing an area |
+| Circle | O | Ringing a number or a word |
+| Text | T | A short note on the screen |
+| Highlighter | H | Marking a line without hiding it |
+
+Six colors and three sizes are on the bar. More keys while you draw:
+
+| Key | Does |
+| --- | --- |
+| E | Clears everything (⌘Z brings it back) |
+| F | Changes the fade: off, 3, 5 or 10 seconds |
+| ⌘Z or Delete | Undoes the last mark |
+| ⇧⌘Z | Redoes |
+| Esc | Ends the drawing |
+
+## Make marks fade by themselves
+
+Click Fade on the bar, or press F, to choose 3, 5 or 10 seconds. Each mark then stays for that long and fades out on its own, so you can keep pointing at things without stopping to clear the screen. Fade is off until you turn it on, and Eddeh remembers your choice.
+
+## Scroll and click while you draw
+
+A drag or a single click draws. Scrolling goes to the app under the pointer, so you can move down a page or a slide deck without ending the drawing, and a double click reaches the app as one click. This needs Eddeh to be allowed under Accessibility in System Settings.
+
+Tip: Marks stay where you drew them on the screen. They don't move with a page that scrolls, so clear them (E) when the page moves on.
+
+## Draw on two or more screens
+
+Draw covers every screen at once, and a line can run from one screen onto the next. The bar opens on the screen your pointer is on, and one Clear or undo works for all of them.
+
+## Draw during a Zoom, Teams or Meet call
+
+Share your whole screen, not one window or one app. Draw lays its own clear window over the screen, so a shared window or app won't include the marks. When you share the whole screen, expect people on the call to see Draw's bar at the bottom too.
+
+## Keep a copy
+
+Nothing you draw is saved: Esc throws it away. To keep it, take a screenshot before you end, with ⌘⇧4 or Eddeh's [screenshot tool](https://eddeh.app/screenshot-app/). To draw on a picture you already have instead, see [how to screenshot on a Mac](https://eddeh.app/how-to-screenshot-on-mac/): macOS's Markup opens from the thumbnail after a screenshot.
+
+## What macOS has built in
+
+- Markup draws on a screenshot or a picture in Preview, not on the live screen.
+- Presenter Overlay, in a video call, puts you in front of what you share. It shows you, not a pen.
+- Screenshot's thumbnail opens Markup right after a capture.
+
+## Other apps, compared
+
+| App | Price | macOS |
+| --- | --- | --- |
+| Eddeh | Free, open source | 13 and later, Apple silicon |
+| Presentify | $9.99 on the Mac App Store | 13 and later |
+| ScreenBrush | Free; shapes, text and undo need Plus, $6.99 | 10.11 and later |
+| Epic Pen | Free Basic version, paid Pro | See its site |
+
+Presentify and ScreenBrush do more for presenters, such as a spotlight, a zoom and a whiteboard, which Draw doesn't have. Draw is the one to pick if you want the tools above for free, alongside the rest of Eddeh. Prices are from December 2026.
+
+## Common questions
+
+### How do I draw on my Mac screen?
+
+macOS can't on its own. Install Eddeh, press ⌃⌥Q and drag. Esc ends it.
+
+### Is there a free screen annotation tool for Mac?
+
+Yes. Eddeh's Draw is free, with a pen, arrows, boxes, circles, text and a highlighter. Epic Pen and ScreenBrush also have free versions with fewer tools.
+
+### Can I write on the screen while presenting or recording?
+
+Yes. Draw works over any app, full screen slides included, and over a screen recording, since the marks are on the screen itself.
+
+### Does it work in a Teams, Zoom or Google Meet call?
+
+Share your whole screen and the marks are part of what you share. If you share one window, they aren't in it, because Draw is a window of its own.
+
+### Can I draw on my Mac screen with an iPad?
+
+Eddeh has no iPad app. With Sidecar, an iPad becomes a second Mac screen where Apple Pencil works like a mouse, and Draw covers that screen too, though we haven't tried it with a Pencil.
+
+### How do I draw on a screenshot instead?
+
+Take the screenshot, click the thumbnail in the corner, and use Markup. Eddeh's [screenshot tool](https://eddeh.app/screenshot-app/) has its own markup too.
+
+### Does Draw save what I draw?
+
+No. Take a screenshot before you press Esc if you want to keep it.
+
+
+---
+
 # An on-screen ruler for your Mac
 
 Source: https://eddeh.app/screen-ruler/
@@ -1078,7 +1190,7 @@ It says unverified, not dangerous. Tools installed with Homebrew are often unsig
 
 ## Storage and battery
 
-Two rows under Memory open [storage and battery health](https://eddeh.app/mac-ssd-battery-health/): free space, SSD wear, the largest folders, and battery capacity and cycles.
+Two rows under Memory open [storage and battery health](https://eddeh.app/mac-ssd-battery-health/): free space, SSD wear, what takes the space app by app, and battery capacity and cycles. To free space, see [how to clear System Data](https://eddeh.app/clear-system-data-mac/).
 
 Coming from Windows? See [Task Manager for Mac](https://eddeh.app/task-manager-for-mac/).
 
@@ -1146,9 +1258,18 @@ The drive reads Good, Worn (80% or more of its life used) or Check drive (a warn
 
 ## What takes up space
 
-Storage shows free space the way System Settings counts it, then measures the largest items in your home folder: Desktop, Documents, Downloads, Movies, Music and others, plus hidden folders like caches. Click a folder to look inside it, and go deeper from there. Hover for Show in Finder.
+Storage shows free space the way System Settings counts it. Click Find What Takes the Space and, a minute or two later, it lists what uses the disk by app and by kind of data, biggest first: Chrome with its cache and AI models, Xcode with its simulators, your projects with their node_modules, iPhone backups, and so on.
 
-Eddeh never deletes anything. It shows you where the space went; you decide what to remove.
+![Eddeh's Storage view with a bar by group, 45.82 GB safe to clear, and a list of apps biggest first](https://eddeh.app/img/storage.png)
+
+A sample result: the disk by group, how much is safe to clear, and what takes the space.
+
+- Each row says how much of it is safe to clear. Click it to see its parts, each marked Safe to clear or Clear with care, with what it is.
+- Hover a part for Show in Finder, or right-click a folder to look inside it.
+- If Time Machine keeps local snapshots, it says how many. macOS doesn't tell apps how much space they take.
+- Without Full Disk Access, macOS keeps apps out of places such as iPhone backups, Mail and the Trash. Eddeh lists what it couldn't look at, and counts it once you turn Eddeh on under Full Disk Access in System Settings.
+
+Eddeh never deletes anything. It shows you where the space went and what comes back by itself; you decide what to remove. For what to clear first, see [how to clear System Data on a Mac](https://eddeh.app/clear-system-data-mac/).
 
 ## Built-in ways
 
@@ -1166,11 +1287,11 @@ macOS doesn't show it. Eddeh reads the drive's health log: life used, data writt
 
 ### How do I see what is taking up space on my Mac?
 
-Eddeh's Storage view lists the largest items in your home folder, and you can look inside each.
+Eddeh's Storage view lists what takes the space by app and kind of data, biggest first, and says which parts are safe to clear.
 
 ### Does Eddeh delete files?
 
-No. It only shows sizes.
+No. It shows sizes and what is safe to clear. You clear what you choose, in Finder or in the app.
 
 
 ---
@@ -1556,6 +1677,147 @@ Press ⌘⌥Esc, select it and click Force Quit. If even that fails, hold the po
 
 ---
 
+# How to clear System Data on a Mac
+
+Source: https://eddeh.app/clear-system-data-mac/
+
+There is no button that clears System Data. It is not one thing: it is everything on your Mac that Storage settings doesn't put in another category. To shrink it, find the few parts that are large and clear the ones that come back by themselves: caches, old installers, old iPhone backups, Time Machine's local snapshots and developer files.
+
+Below: how to see your own number, what to clear first and what you lose each time, what to leave alone, and how to see which part is the big one, since macOS won't tell you.
+
+## See your own number
+
+1. Choose Apple menu, System Settings.
+2. Click General in the sidebar, then Storage. Give it a minute: the sizes are worked out while you wait.
+3. Find System Data in the list under the bar. It has a size, but no ⓘ button to open it.
+
+Apple describes System Data as files that don't fall into the other categories, and says you can't manage it there. Its size also changes from hour to hour, because some of what it counts is temporary.
+
+## How to clear it, safest first
+
+Work down this list and look at Storage settings again after each step. Most people find one or two big parts and stop there.
+
+### 1. App caches
+
+Caches are copies apps keep to open things faster. They are safe to clear: the app makes them again when it needs them. Browsers are usually the biggest. Clear a browser's cache from its own settings (in Chrome: Delete browsing data, Cached images and files). For other apps, quit the app first, then open Finder, choose Go, Go to Folder, type ~/Library/Caches and look at the largest folders.
+
+Tip: Clear the cache, not the website data. Website data holds your sign-ins, so clearing it signs you out of every site.
+
+### 2. Old downloads and installers
+
+Installers you already ran (.dmg and .pkg files) and files you downloaded months ago are easy to forget. Open Downloads in Finder, switch to list view and sort by size. Storage settings may count these under Documents rather than System Data, but the space comes back either way.
+
+### 3. Old iPhone and iPad backups
+
+A backup made to the Mac is a full copy of the device and can take tens of gigabytes, more for each device and each one you never deleted. Open System Settings, General, Storage, and click ⓘ next to iOS Files, or connect the device and choose Manage Backups in Finder. Keep the newest backup of a device you still use, unless it also backs up to iCloud. Update files downloaded to install on an iPhone are safe to delete: they download again.
+
+### 4. Time Machine's local snapshots
+
+If you use Time Machine, macOS saves a snapshot of your disk about every hour and keeps it for 24 hours, so a file you delete stays on the disk until the snapshots that hold it are gone. Apple counts that space as available, but it often shows up in System Data until then. macOS removes snapshots on its own as they age or when space runs low. To remove them now, turn off automatic backups in Time Machine settings, wait a few minutes, then turn them back on.
+
+To see how many you have, run tmutil listlocalsnapshots / in Terminal. macOS doesn't say how much each one holds.
+
+### 5. Developer files
+
+If you write code, this is often the biggest part of all. Xcode's derived data, old simulators and device support files, node_modules folders, Python environments, Docker's disk image and virtual machines can each reach tens of gigabytes.
+
+| What | How to clear it | What you lose |
+| --- | --- | --- |
+| Xcode derived data | Delete ~/Library/Developer/Xcode/DerivedData | The next build of each project takes longer |
+| Old simulators | xcrun simctl delete unavailable | Simulators no installed Xcode can run |
+| node_modules | Delete it in projects you aren't working on | Run npm install again when you go back |
+| Docker | docker system prune | Images and containers nothing uses |
+| Virtual machines | Delete them in their own app | Everything inside the machine |
+
+### 6. Restart
+
+A restart clears most temporary files and the swap space macOS uses when memory is short. It costs nothing, so do it before you go looking for more.
+
+## See which part is the big one, in Eddeh
+
+Storage settings tells you how big System Data is, not what it is. [Eddeh's Storage view](https://eddeh.app/mac-ssd-battery-health/) does the opposite: it lists what takes the space on your Mac by app and by kind of data, biggest first, and says what each part is and whether it is safe to clear.
+
+1. Click Disk in the Resources tile of Eddeh's panel, or press ⌃⌥M and click Storage.
+2. Click Find What Takes the Space. The first look takes a minute or two.
+3. Click a row to see its parts, each marked Safe to clear or Clear with care.
+4. Hover a part and click Show in Finder to clear it yourself.
+
+![Eddeh's Storage view with a bar by group, 45.82 GB safe to clear, and a list of apps biggest first](https://eddeh.app/img/storage.png)
+
+A sample result: the disk by group, how much is safe to clear, and what takes the space, biggest first.
+
+![Google Chrome opened in Eddeh's Storage view, with AI models, cache, offline site files, website data and extensions](https://eddeh.app/img/storage-open.png)
+
+One app opened: each part says what it is, with a Safe to clear or Clear with care tag.
+
+- It knows about 140 apps and kinds of data, from Chrome's AI models to Xcode's simulators, and finds the folders of apps it doesn't know by their names.
+- Copies that share the same space on the disk are counted once, not twice.
+- If Time Machine keeps local snapshots, it says how many there are. It can't say how much space they take, because macOS doesn't tell apps.
+- macOS keeps every app out of some places, such as iPhone backups, Mail, Messages, the Trash and other apps' containers. Eddeh lists what it couldn't look at; to count those too, turn Eddeh on under Full Disk Access in System Settings. Eddeh never asks for it by itself.
+
+Eddeh only reads. It has no button that deletes anything, so nothing is cleared by accident: you decide, and you clear it in Finder or in the app that made it.
+
+Tip: Eddeh's list and the System Data figure won't match exactly. Apple doesn't say what it puts in System Data, and Eddeh groups the space by app instead of by Apple's categories.
+
+## Safe to clear, clear with care, leave alone
+
+|  | Examples | Why |
+| --- | --- | --- |
+| Safe to clear | Caches, logs, crash reports, app updates already installed, Xcode derived data, node_modules you aren't using, iPhone update files | They come back by themselves when needed |
+| Clear with care | Website data, AI models apps downloaded, old iPhone backups, simulators, Python environments, virtual machines, old installers | They come back at a cost: signing in again, a long download, or not at all |
+| Leave alone | Anything in /System, apps' own data folders in Application Support, the Photos and Music libraries, Mail's folders, swap and sleep files | macOS or the app needs them, or they hold your own files |
+
+When you don't recognize a folder, leave it. The space you gain from a mystery folder is rarely worth what breaking an app costs.
+
+## What System Data is, and why it's so high
+
+Storage settings sorts your disk into categories such as Applications, Documents, Photos and macOS, and System Data is the remainder: used space minus everything it could name. That makes it a mix. On most Macs it holds:
+
+- App caches and logs.
+- What apps keep in your Library folder: chats, mail, models, offline files.
+- Time Machine's local snapshots.
+- Virtual machines, Docker and other disk images.
+- Developer files: simulators, build products and packages.
+- Temporary files and swap.
+
+Because it is a remainder, it also absorbs whatever the other categories miscount. That is why it can jump after an update, a big download or a long day of builds, and why it can read 100, 200 or even 400 GB on a Mac that has a few large things in it: one virtual machine, a year of iPhone backups or a developer's caches is enough.
+
+## Why deleted files don't free space right away
+
+- Files in the Trash still take space. Empty it in Finder.
+- Time Machine's local snapshots keep deleted files for up to 24 hours.
+- Storage settings takes time to count again. Close it and open it a few minutes later.
+- Some space is marked purgeable: macOS can free it when it needs to, and decides when.
+
+## Common questions
+
+### How do I reduce System Data storage on my Mac?
+
+Clear app caches, delete old installers and iPhone backups, let Time Machine's local snapshots go, clear developer files you don't need, and restart. Eddeh's Storage view shows which of these is the big one on your Mac.
+
+### Why is my System Data suddenly so high?
+
+Usually one new large thing: Time Machine snapshots after you deleted a lot, a big app cache, a new iPhone backup, a virtual machine or a macOS update. Restart, wait a day for snapshots to go, then look again.
+
+### Is it normal to have 100 GB of System Data?
+
+There is no normal number. On a Mac with developer tools, virtual machines or many apps, 100 GB is common. On a Mac used for mail and the web, look for one large backup or cache.
+
+### Why do I have 400 GB of System Data?
+
+Something very large is counted there, such as a virtual machine, Docker's disk image, years of iPhone backups or a stuck snapshot. A tool that lists the space by app finds it in a minute.
+
+### Is it safe to delete System Data?
+
+Not as a whole, and macOS doesn't let you. Clear the parts that come back by themselves, such as caches, and leave folders you don't recognize.
+
+### Is Eddeh a Mac cleaner?
+
+No. It shows what takes the space and says what is safe to clear, but never deletes anything. You clear what you choose, in Finder or in the app.
+
+
+---
+
 # How to get a YouTube transcript
 
 Source: https://eddeh.app/youtube-transcript/
@@ -1638,20 +1900,49 @@ Eddeh can transcribe the audio on your Mac when a video has no captions at all.
 
 Source: https://eddeh.app/clipboard-history-mac/
 
-A Mac's clipboard holds one thing at a time. To see it, click the Finder, then Edit, Show Clipboard. Anything you copied before that is gone.
+On macOS Tahoe 26 and later, press ⌘Space, then ⌘4. Spotlight lists what you copied recently: type to search it, and click an item to copy it again. It keeps items for 8 hours unless you change it, and since macOS 26.1 you can choose 30 minutes, 8 hours or 7 days.
 
-To get a real history, like Win+V on Windows, you need a clipboard manager. This page explains what macOS keeps, what to look for in a manager, and how to use one well.
+On older versions of macOS the clipboard holds one item, and Finder's Edit, Show Clipboard shows it. For a history that lasts longer, keeps pinned snippets or works on older Macs, you need a clipboard manager. This page covers both.
 
-## What the Mac keeps on its own
+## Clipboard history in Spotlight
 
-- One item: the last thing you copied. Copy something new and the old one is replaced.
+macOS Tahoe 26 added a clipboard history to Spotlight. It keeps text, links, images and files you copied.
+
+1. Press ⌘Space to open Spotlight.
+2. Press ⌘4, or click the clipboard button in Spotlight. If it is off, click Turn On.
+3. Type to search, then click an item to put it back on the clipboard.
+4. Paste it with ⌘V.
+
+Spotlight's other views are on the keys before it: ⌘1 for apps, ⌘2 for files and ⌘3 for actions.
+
+### How long it keeps things
+
+Items stay for 8 hours by default. Since macOS 26.1, System Settings, Spotlight lets you choose 30 minutes, 8 hours or 7 days, and has a Clear Clipboard History button. You can also turn the clipboard history off there. Even at 7 days, older items age out: there is no way to keep one for good.
+
+## On older macOS: one item
+
+- The clipboard holds the last thing you copied. Copy something new and the old one is replaced.
 - Show Clipboard in the Finder's Edit menu shows that one item.
 - Universal Clipboard shares it with your iPhone and iPad when they are near and signed in to the same Apple Account.
-- Recent versions of macOS add a short clipboard history to Spotlight, kept for a limited time.
 
-If you only need the last thing you copied, that is enough. If you have ever copied a link, then copied something else and lost the link, read on.
+If you have ever copied a link, then copied something else and lost the link, that is the gap a clipboard manager fills.
 
-## What a clipboard manager adds
+## Spotlight's history and Eddeh's, side by side
+
+|  | Spotlight | Eddeh |
+| --- | --- | --- |
+| macOS | Tahoe 26 and later | 13 and later |
+| How long | 8 hours; 30 minutes or 7 days since macOS 26.1 | 200 items for 30 days, pinned ones until you unpin them |
+| Open it | ⌘Space, then ⌘4 | ⌃⌥V from any app |
+| Search | Yes | Yes |
+| Pinning | No | Yes |
+| Images and files | Yes | Yes, images up to 300 MB in total |
+| Paste as plain text | Apple doesn't document it | Hold Option while you paste |
+| Passwords | Apple doesn't say whether it skips them | Skips what password managers mark as concealed |
+
+If 8 hours or a week of history is enough and you are on Tahoe, Spotlight's is fine. A manager is worth it for pinned snippets, a month of history, plain text pasting, or an older Mac.
+
+## What to look for in a clipboard manager
 
 A clipboard manager watches what you copy and keeps it. You open it with a hotkey, find an older item and paste it. Good ones keep text with its formatting, images and files, and let you search.
 
@@ -1681,6 +1972,12 @@ Eddeh keeps up to 200 items for 30 days, and images up to 300 MB in total. Pinne
 
 Items that password managers mark as concealed or temporary are skipped, and nothing is recorded while 1Password, Bitwarden, Keychain Access or another password manager is in front. Eddeh's own [password generator](https://eddeh.app/password-generator/) marks its copies the same way, and clears them from the clipboard after a minute.
 
+## How to clear your clipboard history
+
+- Spotlight, on macOS 26.1 and later: System Settings, Spotlight, Clear Clipboard History.
+- Eddeh: Clear Unpinned Items at the bottom of the clipboard panel. Pinned items stay. To remove one item, right-click it and choose Delete.
+- The single clipboard on older macOS: copy something else, such as one space.
+
 ## Habits that make it worth having
 
 - Copy several things in a row, then paste them one by one from the panel.
@@ -1694,15 +1991,23 @@ Text you speak with [voice typing](https://eddeh.app/voice-typing/) also lands i
 
 ### Does a Mac have clipboard history?
 
-It keeps one item, and recent macOS versions keep a short history in Spotlight. A clipboard manager keeps much more.
+Yes, since macOS Tahoe 26: press ⌘Space, then ⌘4. It keeps items for 8 hours by default, up to 7 days. Older versions keep only the last item.
 
 ### How do I see what is on my clipboard on a Mac?
 
-In the Finder, choose Edit, Show Clipboard.
+In the Finder, choose Edit, Show Clipboard. On macOS Tahoe, ⌘Space then ⌘4 shows the recent history too.
 
 ### What is Win+V on a Mac?
 
-There is no built-in equivalent with long history. In Eddeh it is ⌃⌥V.
+On macOS Tahoe, ⌘Space then ⌘4 opens Spotlight's clipboard history. In Eddeh it is ⌃⌥V, on macOS 13 and later.
+
+### How long does a Mac keep clipboard history?
+
+Spotlight keeps items for 8 hours by default. On macOS 26.1 and later you can choose 30 minutes, 8 hours or 7 days in System Settings, Spotlight. Eddeh keeps 30 days.
+
+### How do I clear clipboard history on a Mac?
+
+On macOS 26.1 and later, click Clear Clipboard History in System Settings, Spotlight. In Eddeh, click Clear Unpinned Items in the clipboard panel.
 
 ### Does a clipboard manager see my passwords?
 
@@ -1937,6 +2242,7 @@ Eddeh puts those tools behind one menu bar icon, each with its own hotkey. The n
 | Speech to text | A dictation app | [Voice typing](https://eddeh.app/voice-typing/), hold fn |
 | Copy or translate selected text | A selection toolbar | [Text actions](https://eddeh.app/translate-selected-text/), ⌃⌥X |
 | A color from the screen | A color picker | [Color picker](https://eddeh.app/color-picker/), ⌃⌥C |
+| Draw on the screen as you present | A screen annotation app | [Draw](https://eddeh.app/draw-on-screen-mac/), ⌃⌥Q |
 | Measure on screen | A ruler app | [Screen ruler](https://eddeh.app/screen-ruler/), ⌃⌥R |
 | A strong password | A generator website | [Password generator](https://eddeh.app/password-generator/), ⌃⌥G |
 | Fewer menu bar icons | A menu bar manager | [Hidden icons](https://eddeh.app/hide-menu-bar-icons/), ⌃⌥D |
@@ -1944,6 +2250,7 @@ Eddeh puts those tools behind one menu bar icon, each with its own hotkey. The n
 | Mute the microphone anywhere | A mute app | [Volume and microphone](https://eddeh.app/mute-microphone-mac/) |
 | Stop the Mac sleeping | A caffeine app | [Keep awake](https://eddeh.app/keep-mac-awake/), ⌃⌥E |
 | CPU, memory, force quit | A system monitor | [Activity](https://eddeh.app/cpu-memory-monitor/), ⌃⌥M |
+| What fills the disk, and what is safe to clear | A disk space app | [Storage](https://eddeh.app/clear-system-data-mac/) |
 | Drive and battery health | A disk or battery app | [Storage and battery](https://eddeh.app/mac-ssd-battery-health/) |
 | Internet speed | A speed test website | [Internet speed](https://eddeh.app/internet-speed-test/), ⌃⌥K |
 | Save a video, audio or transcript | A downloader | [Download](https://eddeh.app/video-downloader/), ⌃⌥Y |

@@ -1,6 +1,6 @@
 # Eddeh
 
-> Eddeh is a Mac menu bar app from gaps labs with many small everyday tools behind one icon: screenshots, text from screen, clipboard history, files sent to any phone or computer on the network, voice typing, video and transcript downloads, a process list with quit and force quit, keep awake, display brightness, volume and microphone mute, menu bar cleanup and more. Its panel opens out of the MacBook's notch or under its menu bar arrow. Nearly every tool has a ⌃⌥ hotkey. It works on the Mac, with no account.
+> Eddeh is a Mac menu bar app from gaps labs with many small everyday tools behind one icon: screenshots, text from screen, drawing on the screen, clipboard history, files sent to any phone or computer on the network, voice typing, video and transcript downloads, a process list with quit and force quit, keep awake, display brightness, volume and microphone mute, menu bar cleanup and more. Its panel opens out of the MacBook's notch or under its menu bar arrow. Nearly every tool has a ⌃⌥ hotkey. It works on the Mac, with no account.
 
 Eddeh is free, always, with every tool included. It is for macOS 13 and later on Apple silicon Macs. Download it at https://github.com/xgaps/eddeh-app/releases/latest/download/Eddeh.dmg (the newest release, now 0.2.4; versions, checksums and the code at https://eddeh.app/download/). The name is Levantine Arabic عدّة (eddeh): a kit of tools. Each page below is an article with steps, tables and common questions. The full text of every page is in [llms-full.txt](https://eddeh.app/llms-full.txt).
 
@@ -14,6 +14,7 @@ Eddeh is free, always, with every tool included. It is for macOS 13 and later on
 - [Type with your voice](https://eddeh.app/voice-typing/): Hold fn, speak, let go. Your words are typed where the cursor is. Recognized on your Mac.
 - [Text actions](https://eddeh.app/translate-selected-text/): Select text in any app and a small bar offers Copy and Translate.
 - [Color picker](https://eddeh.app/color-picker/): Pick any color on screen and copy it as HEX, RGB, HSL or Display P3.
+- [Draw on the screen](https://eddeh.app/draw-on-screen-mac/): Draw on the live screen with a pen, arrows, boxes and text, over any app and every screen, while you present.
 - [Screen ruler](https://eddeh.app/screen-ruler/): Click two points to measure the distance between them, in points and pixels.
 - [Password generator](https://eddeh.app/password-generator/): A strong password or passphrase on your clipboard with one hotkey, cleared after a minute.
 - [Hidden menu bar icons](https://eddeh.app/hide-menu-bar-icons/): Hide the icons you rarely use and see them as live copies in Eddeh.
@@ -21,7 +22,7 @@ Eddeh is free, always, with every tool included. It is for macOS 13 and later on
 - [Volume and microphone](https://eddeh.app/mute-microphone-mac/): A slider for the volume and one for the microphone, each with a mute button.
 - [Keep awake](https://eddeh.app/keep-mac-awake/): Keep your Mac from sleeping for a while, while an app runs, or on a schedule.
 - [Activity](https://eddeh.app/cpu-memory-monitor/): CPU, memory, disk, battery and internet at a glance, and every app and process with Quit and Force Quit.
-- [Storage and battery health](https://eddeh.app/mac-ssd-battery-health/): SSD wear, free space, the largest folders, and battery capacity and cycles.
+- [Storage and battery health](https://eddeh.app/mac-ssd-battery-health/): SSD wear, what takes the space app by app, and battery capacity and cycles.
 - [Internet speed](https://eddeh.app/internet-speed-test/): Download, upload and ping from the menu bar, measured with Apple's own test.
 - [Video and audio download](https://eddeh.app/video-downloader/): Paste a link and save the video, its audio as MP3 or M4A, or a transcript.
 
@@ -30,8 +31,9 @@ Eddeh is free, always, with every tool included. It is for macOS 13 and later on
 - [How to take a screenshot on a Mac](https://eddeh.app/how-to-screenshot-on-mac/): Every way to take a screenshot on a Mac: ⌘⇧3, ⌘⇧4, ⌘⇧5, a window, the clipboard, where files go, how to change the format, and what to add for more.
 - [The Snipping Tool for Mac, and what replaces it](https://eddeh.app/snipping-tool-for-mac/): There is no Snipping Tool on a Mac, but every Snipping Tool habit has a Mac shortcut. Here is the Mac version of Win+Shift+S, delays, markup and history.
 - [Task Manager for Mac: Force Quit and Activity Monitor](https://eddeh.app/task-manager-for-mac/): The Mac's Task Manager is two tools: Force Quit (⌘⌥Esc) for frozen apps and Activity Monitor for what uses your CPU and memory. How to use both.
+- [How to clear System Data on a Mac](https://eddeh.app/clear-system-data-mac/): What System Data is on a Mac, what you can clear safely, what to leave alone, and why it grows past 100 GB. With a free app that shows it part by part.
 - [How to get a YouTube transcript](https://eddeh.app/youtube-transcript/): Get the transcript of a YouTube video: the Show transcript button on YouTube, how to copy it without timestamps, and how to save it as a clean text file.
-- [How to see your clipboard history on a Mac](https://eddeh.app/clipboard-history-mac/): A Mac's clipboard keeps one item. How to see what is on it, what newer macOS keeps, and how a clipboard manager gives you searchable copy and paste history.
+- [How to see your clipboard history on a Mac](https://eddeh.app/clipboard-history-mac/): See your clipboard history on a Mac: Spotlight's history on macOS Tahoe (⌘Space, ⌘4), Show Clipboard on older Macs, and an app that keeps 30 days of it.
 - [A Wispr Flow alternative for Mac](https://eddeh.app/wispr-flow-alternative/): A Wispr Flow alternative for Mac: compare macOS Dictation and Eddeh's voice typing, where speech is processed, what each does, and the trade-offs.
 - [Bartender alternatives for hiding menu bar icons](https://eddeh.app/bartender-alternative/): Comparing Bartender alternatives for Mac: Ice, Thaw, Hidden Bar, macOS's own settings and Eddeh, which hides icons and shows them as live copies.
 - [How to check your camera on a Mac before a call](https://eddeh.app/mac-camera-mirror/): See yourself on your Mac's camera before a call: Photo Booth, QuickTime, menu bar mirrors, macOS video effects, and a checklist for light and framing.

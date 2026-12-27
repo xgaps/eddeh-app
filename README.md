@@ -21,7 +21,7 @@ Every tool has a hotkey with ⌃⌥ (Control and Option).
 | Capture an area, a window or a screen, with a history of 30 days | ⌃⌥A, ⌃⌥W, ⌃⌥F, ⌃⌥H |
 | Capture a whole web page, from an address or a page open in your browser | ⌃⌥U |
 | Copy text from the screen, as Markdown with headings, lists and tables | ⌃⌥T |
-| Record an area of the screen as a video (.mp4, with the pointer, no sound) | ⌃⌥⇧A |
+| Record an area of the screen as a video (.mp4, with the pointer, no sound); resize or move the area while it records | ⌃⌥⇧A |
 | Mark up a capture: arrows, boxes, circles, pen, text, highlight, blur, crop, keep it on screen | |
 | Draw on the screen as a presenter, across every screen; marks can fade after a few seconds, and scrolling still works underneath | ⌃⌥Q |
 

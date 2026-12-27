@@ -788,13 +788,22 @@ enum DebugHooks {
             // record: as the Record button (the crosshair, or stop).
             // record x,y,w,h: record that area (global top-left points), no
             //   crosshair. record stop. record state [json path]
-            //   (/tmp/eddeh-record.json). It records his screen: only over a
+            //   (/tmp/eddeh-record.json). record resize x,y,w,h: while
+            //   recording, as if the outline were dragged to that area (kept
+            //   on the recording's screen). It records his screen: only over a
             //   spare window, never while he's at the Mac, and delete the
             //   test's recordings from history after.
             let recorder = ScreenRecorder.shared
             switch arg {
             case "stop":
                 recorder.stop()
+            case "resize":
+                let n = arg2.split(separator: ",").compactMap { Double($0.trimmingCharacters(in: .whitespaces)) }
+                guard n.count == 4 else {
+                    note("record: resize needs x,y,w,h")
+                    return
+                }
+                recorder.debugResize(to: CGRect(x: n[0], y: n[1], width: n[2], height: n[3]))
             case "state":
                 let path = arg2.isEmpty ? "/tmp/eddeh-record.json" : arg2
                 let encoder = JSONEncoder()
