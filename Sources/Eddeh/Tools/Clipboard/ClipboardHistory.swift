@@ -1,5 +1,6 @@
 import AppKit
 import Carbon.HIToolbox
+import CryptoKit
 
 /// One thing that was on the clipboard.
 struct ClipItem: Codable, Identifiable, Equatable {
@@ -21,6 +22,11 @@ struct ClipItem: Codable, Identifiable, Equatable {
     var appName: String?
     var copiedAt: Date
     var pinned = false
+    /// What kind of secret it looks like ("API key · GitHub", "Password"),
+    /// or nil. A secret is hidden in lists, kept in memory only (never in
+    /// history.json) and dropped at `secretUntil`.
+    var secret: String?
+    var secretUntil: Date?
 
     var fileURLs: [URL] {
         guard kind == .files, let text else { return [] }
@@ -31,6 +37,8 @@ struct ClipItem: Codable, Identifiable, Equatable {
     var title: String {
         switch kind {
         case .text:
+            // A secret is only ever shown by its kind.
+            if let secret { return secret }
             return (text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         case .image:
             if let width, let height { return "Image · \(width) × \(height)" }
@@ -46,13 +54,17 @@ struct ClipItem: Codable, Identifiable, Equatable {
 /// Clipboard history: watches the clipboard (there's no notification, so it
 /// checks `changeCount` twice a second), keeps text, images and files in
 /// ~/Library/Application Support/Eddeh/Clipboard, and puts items back.
-/// Nothing leaves the Mac. Password managers' and concealed items are skipped.
+/// Nothing leaves the Mac. Password managers' and concealed items are skipped;
+/// passwords, keys and other secrets copied elsewhere (`SecretText`) are
+/// hidden, never written to disk and dropped after 10 minutes.
 @MainActor
 final class ClipboardHistory: ObservableObject {
     static let maxItems = 200
     static let keepDays = 30
     static let maxImageBytes = 300 * 1024 * 1024
     static let maxImageItemBytes = 40 * 1024 * 1024
+    /// How long a secret stays in the list after it was copied.
+    static let secretKeep: TimeInterval = 10 * 60
 
     @Published private(set) var items: [ClipItem] = []
     /// The panel's search and selection, kept here so ⌃⌥V and the debug
@@ -76,7 +88,19 @@ final class ClipboardHistory: ObservableObject {
         "com.1password.1password", "com.agilebits.onepassword7", "com.agilebits.onepassword-osx",
         "com.bitwarden.desktop", "com.apple.keychainaccess", "com.apple.Passwords",
         "com.lastpass.LastPass", "com.dashlane.dashlanephonefinal", "in.sinew.Enpass-Desktop",
+        "org.keepassxc.keepassxc", "com.hicknhacksoftware.MacPass",
     ]
+    /// Password managers by name too, where their bundle ID isn't known
+    /// for sure or changes between versions.
+    static let skippedAppNames: Set<String> = [
+        "1Password", "Bitwarden", "KeePassXC", "KeePassium", "MacPass", "Strongbox", "Proton Pass",
+        "NordPass", "Keeper", "Keeper Password Manager", "RoboForm", "Enpass", "Dashlane", "LastPass",
+        "Passwords", "Keychain Access", "Secrets",
+    ]
+
+    /// Texts the person said are not secrets (right-click, Not a Secret),
+    /// by SHA-256, so the same copy isn't hidden again.
+    private var notSecret: Set<String> = Set(UserDefaults.standard.stringArray(forKey: "ClipboardNotSecret") ?? [])
 
     init() {
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -102,7 +126,9 @@ final class ClipboardHistory: ObservableObject {
     var filtered: [ClipItem] {
         let words = query.lowercased().split(separator: " ")
         let list = items.filter { item in
-            words.allSatisfy { word in
+            // A search never shows a secret, so typing part of a key can't confirm it.
+            if item.secret != nil { return words.isEmpty }
+            return words.allSatisfy { word in
                 item.title.lowercased().contains(word) || (item.appName?.lowercased().contains(word) ?? false)
             }
         }
@@ -135,6 +161,7 @@ final class ClipboardHistory: ObservableObject {
     }
 
     func check() {
+        dropExpiredSecrets()
         let pasteboard = NSPasteboard.general
         guard pauses == 0, pasteboard.changeCount != lastChange else { return }
         lastChange = pasteboard.changeCount
@@ -142,9 +169,52 @@ final class ClipboardHistory: ObservableObject {
         guard types.isDisjoint(with: Self.skippedTypes) else { return }
         let app = NSWorkspace.shared.frontmostApplication
         if let id = app?.bundleIdentifier, Self.skippedApps.contains(id) { return }
+        if let name = app?.localizedName, Self.skippedAppNames.contains(name) { return }
+        let copiedAt = Date()
+        if let string = pasteboard.string(forType: .string),
+           !string.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+           pasteboard.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true])?.isEmpty ?? true {
+            // Text: whether it is a secret is worked out off the main thread,
+            // one copy after another, and only then is anything written.
+            var formatted: [(String, String, Data)] = []
+            for (type, ext) in [(NSPasteboard.PasteboardType.rtf, "rtf"), (.html, "html")] {
+                if let data = pasteboard.data(forType: type), data.count < 2_000_000 { formatted.append((type.rawValue, ext, data)) }
+            }
+            let source = (app?.bundleIdentifier, app?.localizedName)
+            let previous = detecting
+            detecting = Task.detached(priority: .utility) { [weak self] in
+                await previous?.value
+                let kind = SecretText.detect(string)
+                await self?.addText(string, formatted: formatted, secret: kind, app: source, copiedAt: copiedAt)
+            }
+            return
+        }
         guard var item = read(pasteboard) else { return }
         item.appBundleID = app?.bundleIdentifier
         item.appName = app?.localizedName
+        add(item)
+    }
+
+    /// The copies whose secret check is still running, newest last.
+    private var detecting: Task<Void, Never>?
+
+    private func addText(_ string: String, formatted: [(String, String, Data)], secret: String?,
+                         app: (String?, String?), copiedAt: Date) {
+        var item = ClipItem(id: UUID(), kind: .text, text: string, bytes: string.utf8.count, copiedAt: copiedAt)
+        item.appBundleID = app.0
+        item.appName = app.1
+        if let secret, !notSecret.contains(Self.digest(string)) {
+            // Nothing of it goes to disk: no RTF or HTML copies either.
+            item.secret = secret
+            item.secretUntil = copiedAt.addingTimeInterval(Self.secretKeep)
+        } else {
+            var extras: [String: String] = [:]
+            for (type, ext, data) in formatted {
+                let name = "\(item.id.uuidString).\(ext)"
+                if save(data, as: name) { extras[type] = name }
+            }
+            item.extras = extras.isEmpty ? nil : extras
+        }
         add(item)
     }
 
@@ -154,19 +224,7 @@ final class ClipboardHistory: ObservableObject {
            !urls.isEmpty {
             return ClipItem(id: id, kind: .files, text: urls.map(\.path).joined(separator: "\n"), copiedAt: Date())
         }
-        if let string = pasteboard.string(forType: .string),
-           !string.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            var item = ClipItem(id: id, kind: .text, text: string, bytes: string.utf8.count, copiedAt: Date())
-            var extras: [String: String] = [:]
-            for (type, ext) in [(NSPasteboard.PasteboardType.rtf, "rtf"), (.html, "html")] {
-                if let data = pasteboard.data(forType: type), data.count < 2_000_000 {
-                    let name = "\(id.uuidString).\(ext)"
-                    if save(data, as: name) { extras[type.rawValue] = name }
-                }
-            }
-            item.extras = extras.isEmpty ? nil : extras
-            return item
-        }
+        // Text is read in check(), for the secret check.
         if let data = pasteboard.data(forType: .png) ?? pasteboard.data(forType: .tiff),
            data.count <= Self.maxImageItemBytes,
            let rep = NSBitmapImageRep(data: data),
@@ -183,6 +241,13 @@ final class ClipboardHistory: ObservableObject {
     func add(_ item: ClipItem) {
         if item.kind != .image, let index = items.firstIndex(where: { $0.kind == item.kind && $0.text == item.text }) {
             var existing = items.remove(at: index)
+            if item.secret != nil, !existing.pinned {
+                // Copied again: hidden from now on, and off the disk at the next save.
+                existing.secret = existing.secret ?? item.secret
+                existing.secretUntil = item.secretUntil
+                removeFiles(of: existing)
+                existing.extras = nil
+            }
             existing.copiedAt = item.copiedAt
             existing.appBundleID = item.appBundleID ?? existing.appBundleID
             existing.appName = item.appName ?? existing.appName
@@ -207,6 +272,8 @@ final class ClipboardHistory: ObservableObject {
         case .text:
             let entry = NSPasteboardItem()
             entry.setString(item.text ?? "", forType: .string)
+            // Other clipboard managers skip it too (nspasteboard.org).
+            if item.secret != nil { entry.setData(Data(), forType: NSPasteboard.PasteboardType("org.nspasteboard.ConcealedType")) }
             if !plain {
                 for (type, name) in item.extras ?? [:] {
                     if let data = try? Data(contentsOf: url(name)) {
@@ -232,7 +299,8 @@ final class ClipboardHistory: ObservableObject {
         lastChange = pasteboard.changeCount
         if let index = items.firstIndex(where: { $0.id == item.id }) {
             var moved = items.remove(at: index)
-            moved.copiedAt = Date()
+            // A secret keeps its time, so it still goes 10 minutes after it was copied.
+            if moved.secret == nil { moved.copiedAt = Date() }
             items.insert(moved, at: 0)
             save()
         }
@@ -273,6 +341,31 @@ final class ClipboardHistory: ObservableObject {
         save()
     }
 
+    /// The person says it isn't a secret: shown and kept like any other
+    /// copy from now on, and not hidden when copied again.
+    func markNotSecret(_ item: ClipItem) {
+        guard let index = items.firstIndex(where: { $0.id == item.id }), let text = item.text else { return }
+        items[index].secret = nil
+        items[index].secretUntil = nil
+        notSecret.insert(Self.digest(text))
+        UserDefaults.standard.set(Array(notSecret.prefix(200)), forKey: "ClipboardNotSecret")
+        save()
+    }
+
+    // MARK: Secrets
+
+    private static func digest(_ text: String) -> String {
+        SHA256.hash(data: Data(text.utf8)).map { String(format: "%02x", $0) }.joined()
+    }
+
+    private func dropExpiredSecrets() {
+        guard items.first(where: { $0.secretUntil != nil }) != nil else { return }
+        let now = Date()
+        guard items.contains(where: { $0.secretUntil.map { $0 <= now } ?? false }) else { return }
+        items.removeAll { $0.secretUntil.map { $0 <= now } ?? false }
+        if !items.contains(where: { $0.id == selectedID }) { selectedID = nil }
+    }
+
     func delete(_ item: ClipItem) {
         items.removeAll { $0.id == item.id }
         removeFiles(of: item)
@@ -298,13 +391,44 @@ final class ClipboardHistory: ObservableObject {
         selectedID = nil
         query = ""
         prune()
+        hideSavedSecrets()
+    }
+
+    /// Secrets saved before Eddeh knew them: hidden, off the disk at once,
+    /// gone in 10 minutes. Pinned ones stay. Checked off the main thread.
+    private func hideSavedSecrets() {
+        let loadedFolder = folder
+        let texts = items.filter { $0.kind == .text && !$0.pinned && $0.secret == nil }
+            .map { ($0.id, $0.text ?? "") }
+            .filter { !notSecret.contains(Self.digest($0.1)) }
+        guard !texts.isEmpty else { return }
+        let previous = detecting
+        detecting = Task.detached(priority: .utility) { [weak self] in
+            await previous?.value
+            let found = texts.compactMap { id, text in SecretText.detect(text).map { (id, $0) } }
+            guard !found.isEmpty else { return }
+            await self?.hide(found, in: loadedFolder)
+        }
+    }
+
+    private func hide(_ found: [(UUID, String)], in loadedFolder: URL) {
+        guard folder == loadedFolder else { return }
+        for (id, kind) in found {
+            guard let index = items.firstIndex(where: { $0.id == id }), !items[index].pinned else { continue }
+            removeFiles(of: items[index])
+            items[index].extras = nil
+            items[index].secret = kind
+            items[index].secretUntil = Date().addingTimeInterval(Self.secretKeep)
+        }
+        save()
     }
 
     private func save() {
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
         encoder.outputFormatting = [.prettyPrinted]
-        if let data = try? encoder.encode(items) {
+        // Secrets are never written.
+        if let data = try? encoder.encode(items.filter { $0.secret == nil }) {
             try? data.write(to: indexURL, options: .atomic)
         }
     }

@@ -88,7 +88,7 @@ final class SelectionBarController {
         Task { @MainActor [weak self] in
             try? await Task.sleep(nanoseconds: 150_000_000)
             guard NSApp.isActive, self?.panel == nil, !app.isTerminated else { return }
-            app.activate(options: [])
+            app.comeForward()
         }
     }
 

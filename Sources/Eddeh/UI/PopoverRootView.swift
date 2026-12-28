@@ -28,7 +28,10 @@ struct PopoverRootView: View {
 
     var body: some View {
         Group {
-            if model.inNotch { notchBody } else { popoverBody }
+            if !model.panelLive {
+                // Closed: nothing to watch or draw (AppModel.panelLive).
+                Color.clear
+            } else if model.inNotch { notchBody } else { popoverBody }
         }
         .onPreferenceChange(RouteHeightKey.self) { heights in
             // SwiftUI calls this on the main thread.

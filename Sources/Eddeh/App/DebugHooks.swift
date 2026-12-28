@@ -861,6 +861,7 @@ enum DebugHooks {
             await brightnessCommand(arg, arg2, model: model)
         case "clip":
             // clip store <folder>|default | clip state <json path> | clip paste <index> [plain] | clip pin <index>
+            //   | clip detect <text> | clip notsecret <index>
             //   | clip key down|up|return|esc | clip type <text> | clip cmd <key code>
             clipCommand(arg, arg2, model: model)
         case "color":
@@ -1315,7 +1316,7 @@ enum DebugHooks {
             clips.useFolder(rest == "default" ? nil : URL(fileURLWithPath: rest))
         case "state":
             let list = clips.filtered.map {
-                ["kind": $0.kind.rawValue, "title": $0.title, "pinned": $0.pinned,
+                ["kind": $0.kind.rawValue, "title": $0.title, "pinned": $0.pinned, "secret": $0.secret ?? "",
                  "app": $0.appName ?? "", "extras": Array(($0.extras ?? [:]).keys)] as [String: Any]
             }
             let info: [String: Any] = [
@@ -1329,6 +1330,15 @@ enum DebugHooks {
             if let data = try? JSONSerialization.data(withJSONObject: info, options: [.prettyPrinted, .sortedKeys]) {
                 try? data.write(to: URL(fileURLWithPath: rest))
             }
+        case "detect":
+            // clip detect <text>: what SecretText makes of it, in the log (the text isn't logged).
+            let started = Date()
+            let kind = SecretText.detect(rest)
+            let ms = Date().timeIntervalSince(started) * 1000
+            note("clip detect: \(kind ?? "not a secret") (\(rest.count) characters, \(String(format: "%.1f", ms)) ms, network \(SecretNet.shared == nil ? "missing" : "loaded"))")
+        case "notsecret":
+            let list = clips.filtered
+            if let index = Int(rest), list.indices.contains(index) { clips.markNotSecret(list[index]) }
         case "pin":
             let list = clips.filtered
             if let index = Int(rest), list.indices.contains(index) { clips.togglePin(list[index]) }

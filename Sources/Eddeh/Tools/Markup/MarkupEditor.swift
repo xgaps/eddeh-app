@@ -273,7 +273,7 @@ final class MarkupEditor {
         window.orderOut(nil)
         if returnsFocus, NSApp.isActive, let previousApp, !previousApp.isTerminated,
            previousApp != NSRunningApplication.current {
-            previousApp.activate(options: [])
+            previousApp.comeForward()
         }
     }
 

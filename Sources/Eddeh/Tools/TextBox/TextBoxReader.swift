@@ -44,11 +44,21 @@ enum TextBoxReader {
     /// What the box with the focus is, or nil when the focus isn't in a text
     /// box (or the app doesn't say: Chromium apps say nothing until they are
     /// asked, see TextBoxHelper.askChromium).
-    nonisolated static func read(pid: pid_t) -> FocusedTextBox? {
+    ///
+    /// `previous` is the box read last time: when the focus is still in it,
+    /// only its frame is asked again (two questions to the app in place of
+    /// about ten, four times a second; 2026-12-28).
+    nonisolated static func read(pid: pid_t, previous: FocusedTextBox? = nil) -> FocusedTextBox? {
         let app = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(app, 0.2)
         guard let focused: AXUIElement = element(app, kAXFocusedUIElementAttribute) else { return nil }
         AXUIElementSetMessagingTimeout(focused, 0.2)
+        if let previous, previous.pid == pid, CFEqual(previous.element, focused) {
+            guard let frame = frame(of: focused), frame.width >= 60, frame.height >= 14 else { return nil }
+            return FocusedTextBox(element: previous.element, pid: pid,
+                                  kind: kind(role: previous.role, subrole: previous.subrole, hints: previous.hints, frame: frame),
+                                  frame: frame, role: previous.role, subrole: previous.subrole, hints: previous.hints)
+        }
         let role: String = value(focused, kAXRoleAttribute) ?? ""
         let subrole: String = value(focused, kAXSubroleAttribute) ?? ""
         guard textRoles.contains(role) || subrole == "AXSecureTextField" else { return nil }

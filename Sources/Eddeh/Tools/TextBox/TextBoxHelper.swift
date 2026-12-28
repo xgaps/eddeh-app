@@ -112,8 +112,9 @@ final class TextBoxHelper: ObservableObject {
         let pid = app.processIdentifier
         askChromium(app)
         reading = true
+        let previous = box
         Task { @MainActor in
-            let found = await Task.detached { TextBoxReader.read(pid: pid) }.value
+            let found = await Task.detached { TextBoxReader.read(pid: pid, previous: previous) }.value
             reading = false
             update(found)
         }
@@ -297,6 +298,7 @@ final class TextBoxHelper: ObservableObject {
         let wanted: Entry.Look? = box.kind == .email ? .email : box.kind == .link ? .link : nil
         let all = clips.items
             .filter { box.kind == .message || $0.kind == .text }
+            .filter { $0.secret == nil }      // passwords and keys stay out of the list
             .sorted { $0.copiedAt > $1.copiedAt }
             .prefix(40)
             .map { Entry(item: $0, look: Self.look(of: $0)) }

@@ -60,6 +60,8 @@ final class MenuBarApps: ObservableObject {
 
     private let tidy: MenuBarTidy
     private var lastPixels: [String: Data] = [:]
+    /// Each icon's last picture, pixel for pixel (`bytes(of:)`).
+    private var lastBytes: [String: Data] = [:]
     private var lastWindowID: [String: CGWindowID] = [:]
     /// What a capture depends on besides the icon itself: menu bar height,
     /// pixel scale and light or dark menu bar. Captures taken in different
@@ -170,14 +172,21 @@ final class MenuBarApps: ObservableObject {
         let left = all.filter { isLeftOfDivider($0, divider) }
         let found = tidy.isOn ? left.filter { !hiddenIDs.contains($0.id) } : []
         if found != items { items = found }
-        canCapture = CGPreflightScreenCaptureAccess()
+        // A @Published value tells every view watching it on each assignment,
+        // even of the same value: assign only what changed (2026-12-28).
+        let can = CGPreflightScreenCaptureAccess()
+        if can != canCapture { canCapture = can }
         guard canCapture else { return }
         let toCapture = panelOpen ? all : found
         let ids = Set(toCapture.map(\.id))
         for (item, cg) in Self.images(of: toCapture) { record(cg, for: item) }
         // Forget icons that left.
-        images = images.filter { ids.contains($0.key) }
-        changed = changed.intersection(Set(found.map(\.id)))
+        if images.keys.contains(where: { !ids.contains($0) }) {
+            images = images.filter { ids.contains($0.key) }
+            lastBytes = lastBytes.filter { ids.contains($0.key) }
+        }
+        let stillHere = changed.intersection(Set(found.map(\.id)))
+        if stillHere != changed { changed = stillHere }
     }
 
     // MARK: Placement
@@ -267,7 +276,13 @@ final class MenuBarApps: ObservableObject {
         let pixels = Self.shape(of: cg)
         let previous = lastPixels[item.id]
         lastPixels[item.id] = pixels
-        images[item.id] = NSImage(cgImage: cg, size: item.frame.size)
+        // A new picture only when the icon looks different, so views showing
+        // the copies redraw only then.
+        let bytes = Self.bytes(of: cg)
+        if bytes == nil || bytes != lastBytes[item.id] || images[item.id] == nil {
+            lastBytes[item.id] = bytes
+            images[item.id] = NSImage(cgImage: cg, size: item.frame.size)
+        }
 
         let sameWindow = lastWindowID[item.id] == item.windowID
         lastWindowID[item.id] = item.windowID
@@ -298,6 +313,20 @@ final class MenuBarApps: ObservableObject {
             }
             changed.insert(item.id)
         }
+    }
+
+    /// Every pixel of the icon as drawn (RGBA), to tell whether its picture
+    /// changed at all. A cropped image shares its parent's data, so it is
+    /// drawn into its own small bitmap.
+    private static func bytes(of image: CGImage) -> Data? {
+        let width = image.width, height = image.height
+        guard width > 0, height > 0, width * height <= 1 << 20,
+              let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                                      bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue),
+              let base = context.data else { return nil }
+        context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+        return Data(bytes: base, count: width * height * 4)
     }
 
     /// The icon's shape: which pixels are drawn, from the alpha channel only.

@@ -23,6 +23,12 @@ final class AppModel: ObservableObject {
     @Published var route: Route = .home
     /// Set by StatusItemController.
     var popoverIsVisible = false
+    /// The panel's views exist only while it is open or closing
+    /// (PopoverRootView). A closed panel is only ordered out, and its views
+    /// went on redrawing for every reading they watch (the Resources rings
+    /// every 2 s, the hidden icons every 4 s): about 10% of a core with the
+    /// panel closed (measured 2026-12-28). Set by StatusItemController.
+    @Published var panelLive = false
     /// The panel is open out of the notch (black, 500 pt, no footer), not
     /// as the popover under the menu bar icon. Set by StatusItemController.
     @Published var inNotch = false
@@ -121,6 +127,7 @@ final class AppModel: ObservableObject {
         self.capture = capture
         self.tidy = tidy
         self.menuApps = menuApps
+        FrontApp.shared.start()
         web.onSaved = { [weak self] shot in self?.selectedID = shot.id }
         // macOS asks whether Eddeh may control the browser: the panel
         // stays open under the prompt and takes the focus back after.
@@ -620,8 +627,13 @@ final class AppModel: ObservableObject {
     private var previousApp: NSRunningApplication?
 
     func activateForTyping() {
-        guard !NSApp.isActive else { return }
-        previousApp = NSWorkspace.shared.frontmostApplication
+        guard !NSApp.isActive else {
+            // Eddeh was in front already (another tool made it so): the
+            // app to give the front back to is the last one before it.
+            if previousApp == nil { previousApp = FrontApp.shared.last }
+            return
+        }
+        previousApp = FrontApp.shared.target(preferring: NSWorkspace.shared.frontmostApplication)
         NSApp.activate(ignoringOtherApps: true)
         openPopover()  // keeps the panel key
     }
@@ -631,32 +643,76 @@ final class AppModel: ObservableObject {
     /// app has already made that app active, so nothing happens then.
     func returnFocus() {
         defer { previousApp = nil }
-        guard NSApp.isActive, let app = previousApp, !app.isTerminated else { return }
-        app.activate(options: [])
+        guard NSApp.isActive, NSWorkspace.shared.frontmostApplication == NSRunningApplication.current,
+              let app = previousApp, !app.isTerminated else { return }
+        app.comeForward()
     }
 
-    private func waitForFront(_ app: NSRunningApplication?) async {
-        guard let app else { return }
-        for _ in 0..<25 where NSWorkspace.shared.frontmostApplication != app {
+    /// Waits up to 1 s until no window of Eddeh's is key, so keys go to
+    /// the app in front; false if one still is.
+    static func waitForNoKeyWindow() async -> Bool {
+        for _ in 0..<50 {
+            if !NSApp.windows.contains(where: { $0.isKeyWindow && $0.isVisible }) { return true }
             try? await Task.sleep(nanoseconds: 20_000_000)
         }
+        return false
     }
 
-    /// Puts the item back on the clipboard and pastes it into the app in
-    /// front (the popover never takes that app's place). Without
-    /// Accessibility it only copies.
+    /// Waits up to about 0.7 s for `app` to be in front; false if it isn't.
+    private func waitForFront(_ app: NSRunningApplication) async -> Bool {
+        for step in 0..<35 {
+            if NSWorkspace.shared.frontmostApplication == app { return true }
+            // Not in front after a quarter second: the system didn't honor
+            // the request, so Accessibility makes it frontmost.
+            if step == 12 {
+                DebugHooks.note("clip paste: \(app.bundleIdentifier ?? "?") not in front yet, forcing it")
+                app.forceForward()
+            }
+            try? await Task.sleep(nanoseconds: 20_000_000)
+        }
+        return NSWorkspace.shared.frontmostApplication == app
+    }
+
+    /// Puts the item back on the clipboard and pastes it into the app the
+    /// person was in before the panel (the panel never takes that app's
+    /// place, but the Clipboard panel makes Eddeh active for its search).
+    /// Without Accessibility it only copies. ⌘V is never posted while
+    /// Eddeh itself is in front: it would paste nowhere.
     func pasteClip(_ item: ClipItem, plain: Bool) {
         clips.write(item, plain: plain)
-        let target = previousApp ?? NSWorkspace.shared.frontmostApplication
+        let target = FrontApp.shared.target(preferring: previousApp)
         closePopover()
         guard AXIsProcessTrusted() else {
+            DebugHooks.note("clip paste: no Accessibility, copied only")
+            HUD.shared.show("Copied", symbol: "doc.on.doc.fill")
+            return
+        }
+        guard let target else {
+            DebugHooks.note("clip paste: no app to paste into, copied only")
             HUD.shared.show("Copied", symbol: "doc.on.doc.fill")
             return
         }
         Task { @MainActor in
-            await waitForFront(target)
-            try? await Task.sleep(nanoseconds: 80_000_000)
+            if NSWorkspace.shared.frontmostApplication != target { target.comeForward() }
+            let started = Date()
+            guard await waitForFront(target) else {
+                DebugHooks.note("clip paste: \(target.bundleIdentifier ?? "?") didn't come to the front, "
+                    + "\(NSWorkspace.shared.frontmostApplication?.bundleIdentifier ?? "?") is; copied only")
+                HUD.shared.show("Copied · press ⌘V to paste", symbol: "doc.on.doc.fill", duration: 2.2)
+                return
+            }
+            // The panel is a non-activating panel: it stays the key window,
+            // and takes the keys, while it shrinks into the notch (0.32 s),
+            // even with the other app in front. A ⌘V then went to Eddeh,
+            // which had nothing to paste into and beeped (Ahmed,
+            // 2026-12-28: "it make ping sound"; Eddeh's own alert sound in
+            // the system log at the moment of the paste).
+            let keyGone = await Self.waitForNoKeyWindow()
+            try? await Task.sleep(nanoseconds: 60_000_000)
             ClipboardHistory.pasteIntoFrontApp()
+            DebugHooks.note("clip paste: into \(target.bundleIdentifier ?? "?") after "
+                + "\(Int(Date().timeIntervalSince(started) * 1000)) ms"
+                + (keyGone ? "" : ", an Eddeh window still key"))
         }
     }
 

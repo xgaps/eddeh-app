@@ -906,6 +906,7 @@ final class NotchBackdrop: NSView {
         morphing = true
         morphID += 1
         let id = morphID
+        let growing = end == bounds
         let to = Self.path(end, radius: endRadius)
         CATransaction.begin()
         CATransaction.setDisableActions(true)
@@ -915,6 +916,9 @@ final class NotchBackdrop: NSView {
                 // Also runs when the next morph replaces this one.
                 guard let self, self.morphID == id else { return }
                 self.morphing = false
+                // The window changed size while the mask grew (the content's
+                // height came late): layout() skipped it, so fit it now.
+                if growing, self.bounds != end { self.needsLayout = true }
                 completion()
             }
         }

@@ -52,7 +52,7 @@ final class AreaSelector {
         windows = []
         NSCursor.arrow.set()
         if NSApp.isActive, let previousApp, previousApp != NSRunningApplication.current {
-            previousApp.activate(options: [])
+            previousApp.comeForward()
         }
         continuation.resume(returning: rect.map(Self.globalTopLeft))
     }

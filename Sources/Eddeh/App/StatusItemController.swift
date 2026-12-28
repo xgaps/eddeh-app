@@ -17,6 +17,12 @@ final class StatusItemController: NSObject {
     private let notch: NotchController
     /// Open, or opening; false as soon as closing starts.
     private var isOpen = false
+    /// The panel's views were just made (AppModel.panelLive) and their
+    /// height isn't known yet: shows the panel once it is. On the first
+    /// open after a launch the window was placed at the old 320 pt guess,
+    /// the notch's mask grew to that, and the real height then cut the top
+    /// off below a gap (Ahmed's picture, 2026-12-28).
+    private var showOnceMeasured: (() -> Void)?
 
     init(model: AppModel, history: CaptureHistory) {
         self.model = model
@@ -184,6 +190,24 @@ final class StatusItemController: NSObject {
         }
         model.inNotch = inNotch
         panel.setNotchStyle(inNotch)
+        guard model.panelLive else {
+            // The views come with SwiftUI's next update, and with them their
+            // height (setContentHeight); a wait of a frame or two.
+            model.panelLive = true
+            showOnceMeasured = { [weak self] in self?.show(inNotch: inNotch) }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { [weak self] in
+                guard let self, let show = self.showOnceMeasured else { return }
+                self.showOnceMeasured = nil
+                DebugHooks.note("panel: no height after 0.25 s, shown at \(Int(self.contentHeight)) pt")
+                show()
+            }
+            return
+        }
+        show(inNotch: inNotch)
+    }
+
+    private func show(inNotch: Bool) {
+        guard isOpen else { return }
         // Lay out first: a route chosen while closed (⌃⌥V, a link from the
         // Eddeh bar) only reports its height during layout.
         panel.contentView?.layoutSubtreeIfNeeded()
@@ -201,6 +225,8 @@ final class StatusItemController: NSObject {
         }
         model.menuApps.setVisible(true)
         model.panelOpened()
+        DebugHooks.note("panel: shown \(Int(panel.frame.width))x\(Int(panel.frame.height)) at "
+            + "\(Int(panel.frame.minX)),\(Int(panel.frame.minY)), content \(Int(contentHeight)) pt")
         clickMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
             Task { @MainActor in
                 // A click on a permission prompt Eddeh asked for, or while
@@ -214,6 +240,13 @@ final class StatusItemController: NSObject {
     func close() {
         guard isOpen else { return }
         isOpen = false
+        if showOnceMeasured != nil {
+            // Closed before it showed: nothing is on screen yet.
+            showOnceMeasured = nil
+            model.panelLive = false
+            model.route = .home
+            return
+        }
         TipCenter.shared.hideAll()
         lastClosed = Date()
         model.popoverIsVisible = false
@@ -229,12 +262,14 @@ final class StatusItemController: NSObject {
             panel.hideIntoNotch(geometry.rect) { [weak self] in
                 guard let self, !self.isOpen else { return }
                 self.panel.orderOut(nil)
+                self.model.panelLive = false
                 // Next open starts on the home view.
                 self.model.route = .home
             }
         } else {
             notch.setPanelOpen(false)
             panel.orderOut(nil)
+            model.panelLive = false
             // Next open starts on the home view.
             model.route = .home
         }
@@ -256,6 +291,13 @@ final class StatusItemController: NSObject {
 
     private func setContentHeight(_ height: CGFloat) {
         guard height > 0 else { return }
+        if let show = showOnceMeasured {
+            showOnceMeasured = nil
+            contentHeight = height
+            // Not inside SwiftUI's update, which reports the height.
+            DispatchQueue.main.async { show() }
+            return
+        }
         guard abs(height - contentHeight) > 0.5 else { return }
         contentHeight = height
         if isOpen { position(animated: true) }

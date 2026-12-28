@@ -492,7 +492,7 @@ final class LiveDraw {
         for layer in layers { layer.window.orderOut(nil) }
         DebugHooks.note("draw: off, \(session.shapes.count) drawn")
         if returnsFocus, NSApp.isActive, let previousApp, !previousApp.isTerminated {
-            previousApp.activate(options: [])
+            previousApp.comeForward()
         }
     }
 

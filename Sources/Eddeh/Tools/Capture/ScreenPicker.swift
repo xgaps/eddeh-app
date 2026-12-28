@@ -79,7 +79,7 @@ final class ScreenPicker {
         // The app from before comes back in front, so its windows are
         // captured the way they looked.
         if NSApp.isActive, let previousApp, previousApp != NSRunningApplication.current {
-            previousApp.activate(options: [])
+            previousApp.comeForward()
         }
         continuation.resume(returning: display)
     }

@@ -114,7 +114,7 @@ private struct ClipRow: View {
         HStack(spacing: 9) {
             leading
             VStack(alignment: .leading, spacing: 1) {
-                Text(preview)
+                (Text(preview) + Text(item.secret == nil ? "" : "  ••••••••").foregroundColor(.secondary))
                     .font(.system(size: 13))
                     .lineLimit(item.kind == .text ? 2 : 1)
                     .truncationMode(.tail)
@@ -148,18 +148,32 @@ private struct ClipRow: View {
             model.pasteClip(item, plain: NSEvent.modifierFlags.contains(.option))
         }
         .contextMenu {
-            Button("Paste") { model.pasteClip(item, plain: false) }
-            Button("Paste as Plain Text") { model.pasteClip(item, plain: true) }
-            Button("Copy") { model.copyClip(item) }
-            Divider()
-            Button(item.pinned ? "Unpin" : "Pin") { clips.togglePin(item) }
-            Button("Delete") { clips.delete(item) }
+            if item.secret != nil {
+                // Kept in memory only, so it can't be pinned.
+                Button("Paste") { model.pasteClip(item, plain: true) }
+                Button("Copy") { model.copyClip(item) }
+                Divider()
+                Button("Not a Secret") { clips.markNotSecret(item) }
+                Button("Delete") { clips.delete(item) }
+            } else {
+                Button("Paste") { model.pasteClip(item, plain: false) }
+                Button("Paste as Plain Text") { model.pasteClip(item, plain: true) }
+                Button("Copy") { model.copyClip(item) }
+                Divider()
+                Button(item.pinned ? "Unpin" : "Pin") { clips.togglePin(item) }
+                Button("Delete") { clips.delete(item) }
+            }
         }
-        .tip(item.kind == .text ? "Click to paste · ⌥-click pastes plain text" : "Click to paste")
+        .tip(tip)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(item.title), \(item.appName ?? ""), \(Ago.short(item.copiedAt))")
         .accessibilityAddTraits(.isButton)
         .accessibilityAction { model.pasteClip(item, plain: false) }
+    }
+
+    private var tip: String {
+        if item.secret != nil { return "Hidden and never saved · gone 10 minutes after copying · click to paste" }
+        return item.kind == .text ? "Click to paste · ⌥-click pastes plain text" : "Click to paste"
     }
 
     private var isLink: Bool {
@@ -189,7 +203,7 @@ private struct ClipRow: View {
                 .frame(width: 26, height: 26)
                 .frame(width: 30)
         case .text:
-            RoundIcon(symbol: isLink ? "link" : "text.alignleft", isOn: selected)
+            RoundIcon(symbol: item.secret != nil ? "key.fill" : isLink ? "link" : "text.alignleft", isOn: selected)
         }
     }
 

@@ -60,6 +60,7 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN_DIR/Eddeh" "$APP/Contents/MacOS/Eddeh"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+cp Resources/SecretNet.bin Resources/THIRD-PARTY-NOTICES.txt "$APP/Contents/Resources/"
 
 codesign --force --options runtime --timestamp \
   --entitlements Resources/Eddeh.entitlements \
