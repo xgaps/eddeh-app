@@ -1,162 +1,162 @@
 {
  "": [
-  "81972ab1d565f6b3",
+  "cd36d18baea8a76f",
   "2027-01-01"
  ],
  "annotate-screenshot-mac/": [
-  "d8175c45fe830e71",
+  "3c23fc830ba9206a",
   "2027-01-01"
  ],
  "bartender-alternative/": [
-  "cda769d017e08e71",
-  "2026-12-28"
+  "b8cfd19a36555833",
+  "2027-01-01"
  ],
  "clear-system-data-mac/": [
-  "b63bae52f9c0559d",
-  "2026-12-28"
+  "d849cac54c137329",
+  "2027-01-01"
  ],
  "clipboard-history-mac/": [
-  "55f296e328bbd8a3",
-  "2026-12-28"
+  "bf79291771deee51",
+  "2027-01-01"
  ],
  "clipboard-manager/": [
-  "ec29d1126ccd3be1",
+  "c58970266970d98f",
   "2027-01-01"
  ],
  "color-picker/": [
-  "f56e740bf9c0ae49",
-  "2026-12-28"
+  "241fd6fb462771bf",
+  "2027-01-01"
  ],
  "compress-images-videos-mac/": [
-  "f6aad3697ffc4f52",
+  "73998cb88b69b466",
   "2027-01-01"
  ],
  "copy-text-from-screen/": [
-  "953f278ba2009c74",
-  "2026-12-28"
+  "2f5ca05dd2e83122",
+  "2027-01-01"
  ],
  "cpu-memory-monitor/": [
-  "213ee1d138b2e852",
-  "2026-12-28"
+  "7071b8eed2e06b3b",
+  "2027-01-01"
  ],
  "download/": [
-  "2730708a58e818cf",
-  "2026-12-28"
+  "83ae9a0eadd2eb16",
+  "2027-01-01"
  ],
  "draw-on-screen-mac/": [
-  "910e7524386c0e85",
-  "2026-12-28"
+  "8e2bf34d2026ca1f",
+  "2027-01-01"
  ],
  "external-monitor-brightness/": [
-  "f266c47dea583def",
-  "2026-12-28"
+  "07212522dcf6152e",
+  "2027-01-01"
  ],
  "full-page-screenshot/": [
-  "86d4b5ee62d37009",
-  "2026-12-28"
+  "be459cc033b87a7a",
+  "2027-01-01"
  ],
  "hide-menu-bar-icons/": [
-  "199ac6515914e995",
-  "2026-12-28"
+  "0fc7d71a28409a52",
+  "2027-01-01"
  ],
  "how-to-screenshot-on-mac/": [
-  "c1bdfa6ecaba8791",
-  "2026-12-28"
+  "062d742ee3ca1992",
+  "2027-01-01"
  ],
  "internet-speed-test/": [
-  "d8d53adc61dc11a9",
-  "2026-12-28"
+  "6f36c84cb080a524",
+  "2027-01-01"
  ],
  "keep-mac-awake/": [
-  "4d0bce5b36ba476d",
-  "2026-12-28"
+  "0a3282031ba6c442",
+  "2027-01-01"
  ],
  "lock-keyboard-to-clean-mac/": [
-  "dac3d0c57692a3df",
+  "d3904331862225e7",
   "2027-01-01"
  ],
  "mac-camera-mirror/": [
-  "053e5150f0eb04e2",
-  "2026-12-28"
+  "ae9d1dfeee6516c0",
+  "2027-01-01"
  ],
  "mac-ssd-battery-health/": [
-  "1fcd6dd82aa7a53e",
+  "92c695df2cf33287",
   "2027-01-01"
  ],
  "mac-utilities-in-one-app/": [
-  "d12a15da09b29e42",
-  "2026-12-28"
+  "349955e0a421b0df",
+  "2027-01-01"
  ],
  "mute-microphone-mac/": [
-  "ef4092ddafdf1cef",
-  "2026-12-28"
+  "6f496262f40a50b8",
+  "2027-01-01"
  ],
  "password-generator/": [
-  "b86e70adea94767a",
-  "2026-12-28"
+  "9ef39af82a82c85d",
+  "2027-01-01"
  ],
  "qr-code-scanner-mac/": [
-  "bd3d104e3cd9ddfd",
+  "5307ffade93806bd",
   "2027-01-01"
  ],
  "remove-tracking-from-links/": [
-  "62d80046ac24d404",
+  "a2847e28c6a58f75",
   "2027-01-01"
  ],
  "screen-recorder-mac/": [
-  "975c32cfb6587c6f",
+  "566b9f51002a2aa0",
   "2027-01-01"
  ],
  "screen-ruler/": [
-  "c32d484d40d5535d",
-  "2026-12-28"
+  "f5fb44f8962e8034",
+  "2027-01-01"
  ],
  "screenshot-app/": [
-  "544f4da2f851d53c",
-  "2026-12-28"
+  "1cf6d6ef7fa459f8",
+  "2027-01-01"
  ],
  "send-files/": [
-  "a3d0c623aa184865",
+  "7fa669261630ee24",
   "2027-01-01"
  ],
  "snipping-tool-for-mac/": [
-  "8926b553d6eda32d",
-  "2026-12-28"
+  "e1ebdf6045f988a4",
+  "2027-01-01"
  ],
  "task-manager-for-mac/": [
-  "feff1e65736badfb",
-  "2026-12-28"
+  "e975df94fd8044f3",
+  "2027-01-01"
  ],
  "text-box-helper/": [
-  "9cdac35f3600b2a7",
-  "2026-12-28"
+  "6df636d3618ff64f",
+  "2027-01-01"
  ],
  "translate-selected-text/": [
-  "1f087912152606f2",
-  "2026-12-28"
+  "bd9153a6cc0af25b",
+  "2027-01-01"
  ],
  "uninstall-apps-mac/": [
-  "32d097bc8edb538c",
+  "39dbcf40c0ccf9e7",
   "2027-01-01"
  ],
  "video-downloader/": [
-  "2e7d1754037887d3",
-  "2026-12-28"
+  "a7872d139fd08114",
+  "2027-01-01"
  ],
  "voice-typing/": [
-  "b83a6c0c24ffcad1",
-  "2026-12-28"
+  "93bbbfd4e000c975",
+  "2027-01-01"
  ],
  "window-manager-mac/": [
-  "fc7f7895d4d77a47",
-  "2026-12-28"
+  "64101dab749d4133",
+  "2027-01-01"
  ],
  "wispr-flow-alternative/": [
-  "47b74a5204390d70",
-  "2026-12-28"
+  "e761f6cafe1f7677",
+  "2027-01-01"
  ],
  "youtube-transcript/": [
-  "a38f963970a8668c",
-  "2026-12-28"
+  "fb6b3e86e4714d7f",
+  "2027-01-01"
  ]
 }

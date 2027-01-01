@@ -1,5 +1,23 @@
 [
  {
+  "version": "0.2.6",
+  "tag": "v0.2.6",
+  "day": "2027-01-01",
+  "file": "Eddeh.dmg",
+  "size": 4740627,
+  "sha256": "e61ecb823f815aab2c2f2c00563d76e0d05836ba3b95f1570d1a6585c487c5b9",
+  "url": "https://github.com/xgaps/eddeh-app/releases/download/v0.2.6/Eddeh.dmg",
+  "notes": "https://github.com/xgaps/eddeh-app/releases/tag/v0.2.6",
+  "new": [
+   "**Convert pictures and videos.** Make them smaller, change their format (JPEG, PNG, HEIC, TIFF; MP4, MOV or sound only) or turn a video into a GIF. Open Convert in Tools, or drag files onto the notch and drop them on Convert. A recording in Capture history has Make a GIF. Your original is always kept.",
+   "**QR codes.** Press ⌃⌥J to read every QR code on your screens: a link is copied (click to open it), a Wi-Fi code copies its password. Or make a code from a link, some text or your Wi-Fi network in QR in Tools.",
+   "**Clean links.** Press ⌃⌥L, or use Clean link in Tools, to take the tracking parts (utm, fbclid, ref and the like) out of the link you copied. Clipboard history's menu has Paste Clean Link and Copy Clean Link too.",
+   "**A background for screenshots.** In markup, Background (G) puts your capture on a gradient or your blurred desktop picture, with padding, a shadow, round corners and a shape (Auto, 16:9, 4:3, 1:1).",
+   "**Uninstall apps in Storage.** Right-click an app, or choose Uninstall an App…, to see everything it left on your Mac with its size. Pick what goes, and it all moves to the Trash, with Undo. macOS's own apps are never offered.",
+   "**Clean keys.** Clean keys in Tools darkens the screens and ignores every key for a minute, so you can wipe the keyboard. Click Unlock to end it sooner."
+  ]
+ },
+ {
   "version": "0.2.5",
   "tag": "v0.2.5",
   "day": "2026-12-28",

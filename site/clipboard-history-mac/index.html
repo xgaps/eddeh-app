@@ -40,13 +40,13 @@
       button_location: a.getAttribute('data-dl') || 'other',
       link_type: file ? 'file' : 'download_page',
       file_name: file ? new URL(a.href, location.href).pathname.split('/').pop() : '(download page)',
-      app_version: a.getAttribute('data-v') || '0.2.5',
+      app_version: a.getAttribute('data-v') || '0.2.6',
       link_url: a.href,
       transport_type: 'beacon'
     });
   }, true);
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to see your clipboard history on a Mac", "description": "See your clipboard history on a Mac: Spotlight's history on macOS Tahoe (⌘Space, ⌘4), Show Clipboard on older Macs, and an app that keeps 30 days of it.", "dateModified": "2026-12-28", "mainEntityOfPage": "https://eddeh.app/clipboard-history-mac/", "image": "https://eddeh.app/img/clipboard.png", "author": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}, "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to see your clipboard history on a Mac", "description": "See your clipboard history on a Mac: Spotlight's history on macOS Tahoe (⌘Space, ⌘4), Show Clipboard on older Macs, and an app that keeps 30 days of it.", "dateModified": "2027-01-01", "mainEntityOfPage": "https://eddeh.app/clipboard-history-mac/", "image": "https://eddeh.app/img/clipboard.png", "author": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}, "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does a Mac have clipboard history?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, since macOS Tahoe 26: press ⌘Space, then ⌘4. It keeps items for 8 hours by default, up to 7 days. Older versions keep only the last item."}}, {"@type": "Question", "name": "How do I see what is on my clipboard on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "In the Finder, choose Edit, Show Clipboard. On macOS Tahoe, ⌘Space then ⌘4 shows the recent history too."}}, {"@type": "Question", "name": "What is Win+V on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "On macOS Tahoe, ⌘Space then ⌘4 opens Spotlight's clipboard history. In Eddeh it is ⌃⌥V, on macOS 13 and later."}}, {"@type": "Question", "name": "How long does a Mac keep clipboard history?", "acceptedAnswer": {"@type": "Answer", "text": "Spotlight keeps items for 8 hours by default. On macOS 26.1 and later you can choose 30 minutes, 8 hours or 7 days in System Settings, Spotlight. Eddeh keeps 30 days."}}, {"@type": "Question", "name": "How do I clear clipboard history on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "On macOS 26.1 and later, click Clear Clipboard History in System Settings, Spotlight. In Eddeh, click Clear Unpinned Items in the clipboard panel."}}, {"@type": "Question", "name": "Does a clipboard manager see my passwords?", "acceptedAnswer": {"@type": "Answer", "text": "A good one skips items password managers mark as concealed. Eddeh skips them, records nothing while a password manager is in front, and hides other passwords and keys it recognizes, keeping them in memory for 10 minutes only."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "Clipboard history on a Mac", "item": "https://eddeh.app/clipboard-history-mac/"}]}</script>
 </head>
@@ -59,7 +59,7 @@
   </a>
   <nav class="nav" aria-label="Site">
     <a class="by" href="https://gapslabs.co/">by gaps labs</a>
-    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.5</span></a>
+    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.6</span></a>
   </nav>
 </header>
 
@@ -75,7 +75,7 @@
     <aside class="side">
       <div class="side-box">
         <p class="side-label">In Eddeh</p><p class="side-name"><a href="../clipboard-manager/">Clipboard history</a></p><p class="keys"><kbd>⌃⌥V</kbd></p><p class="side-card">Everything you copied, searchable. Pin what you use often. Passwords and keys stay hidden.</p>
-        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.5</span></a></p>
+        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.6</span></a></p>
         <p class="req">Free, always · macOS 13 or later, Apple silicon</p>
       </div>
       <nav class="toc" aria-label="On this page">
