@@ -1,5 +1,21 @@
 [
  {
+  "version": "0.2.5",
+  "tag": "v0.2.5",
+  "day": "2026-12-28",
+  "file": "Eddeh.dmg",
+  "size": 4221785,
+  "sha256": "2752a393ac4e0a92236a7ff2dea569261971035230025b867e69aae5e7bb1815",
+  "url": "https://github.com/xgaps/eddeh-app/releases/download/v0.2.5/Eddeh.dmg",
+  "notes": "https://github.com/xgaps/eddeh-app/releases/tag/v0.2.5",
+  "new": [
+   "**Passwords and keys stay out of Clipboard history.** When you copy a password, an API key, a token or a card number, Clipboard history shows only what kind it is, with dots in place of the text. It is kept in memory for 10 minutes, never written to disk, and left out of search and the text box list. Right-click it and choose Not a Secret if Eddeh got it wrong. It is checked on your Mac by rules and a small model, only when you copy.",
+   "**Much less CPU while idle.** With the panel closed Eddeh now uses about 1% of a core, down from about 10%.",
+   "**A click in Clipboard history pastes again.** It goes into the app you were in before you opened Eddeh.",
+   "**Resize and move a screen recording while it records.** Drag the bracket at the top left corner or the lines on the top and left sides to change its size, and the button at the top right to move it. The movie keeps the size it started with, so a new shape gets black bars."
+  ]
+ },
+ {
   "version": "0.2.4",
   "tag": "v0.2.4",
   "day": "2026-12-24",

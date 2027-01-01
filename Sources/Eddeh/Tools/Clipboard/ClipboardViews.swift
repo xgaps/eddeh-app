@@ -159,6 +159,11 @@ private struct ClipRow: View {
                 Button("Paste") { model.pasteClip(item, plain: false) }
                 Button("Paste as Plain Text") { model.pasteClip(item, plain: true) }
                 Button("Copy") { model.copyClip(item) }
+                if item.kind == .text, LinkCleaner.hasTracking(item.text ?? "") {
+                    Divider()
+                    Button("Paste Clean Link") { model.pasteCleanLink(item) }
+                    Button("Copy Clean Link") { model.copyCleanLink(item) }
+                }
                 Divider()
                 Button(item.pinned ? "Unpin" : "Pin") { clips.togglePin(item) }
                 Button("Delete") { clips.delete(item) }

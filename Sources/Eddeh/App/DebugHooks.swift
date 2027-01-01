@@ -115,7 +115,8 @@ enum DebugHooks {
                 "menuBar": .menuBar, "history": .history, "clipboard": .clipboard, "web": .web, "clock": .clock,
                 "activity": .activity, "colors": .colors, "awake": .awake, "download": .download,
                 "storage": .storage, "battery": .battery, "password": .password, "textActions": .textActions,
-                "permissions": .permissions, "about": .about, "send": .send, "windows": .windows,
+                "permissions": .permissions, "about": .about, "send": .send, "windows": .windows, "qr": .qr,
+                "convert": .convert, "drop": .drop,
             ]
             model.go(routes[arg] ?? .home)
             model.openPopover()
@@ -198,6 +199,10 @@ enum DebugHooks {
                 try? await Task.sleep(nanoseconds: UInt64(ms - (index == 0 ? 0 : [60, 140, 240][index - 1])) * 1_000_000)
                 shot(to: "\(words[0])-\(index + 1).png", region: words[1])
             }
+        case "uninstall":
+            // uninstall plan|open <app path>, state, tick <path>, close; run
+            // and undo only for a test app (AppUninstall.debug).
+            await AppUninstall.shared.debug(arg, arg2, model: model)
         case "storage", "battery":
             // storage scan|stop, storage open <item id>|off, storage show
             // <json path>|off (a sample result in place of this Mac's, for
@@ -344,6 +349,10 @@ enum DebugHooks {
             default:
                 if let minutes = Int(arg) { awake.start(minutes: minutes) }
             }
+        case "qr":
+            // qr scan [x,y,w,h] | qr area | qr file <png> | qr make <png path> <text>
+            //   | qr wifi | qr state <json path>: see QRDebug.
+            await QRDebug.run(arg, arg2, model: model)
         case "password":
             // password copy (the ⌃⌥G path), password new,
             // password mode characters|words, password length <n>,
@@ -824,6 +833,18 @@ enum DebugHooks {
             let tools: [String: ToolID] = ["area": .captureArea, "window": .captureWindow, "text": .captureText,
                                           "link": .shareLink]
             model.perform(tools[arg] ?? .captureScreen)
+        case "keys":
+            // keys lock [seconds] (as the button), keys unlock, keys more
+            // (1 more minute), keys test (posts F19, logs if held back),
+            // keys state.
+            let lock = KeyboardLock.shared
+            switch arg {
+            case "lock": model.startKeyboardLock(seconds: Double(arg2) ?? KeyboardLock.standard)
+            case "unlock": lock.unlock(reason: "hook")
+            case "more": lock.addTime()
+            case "test": lock.debugTest()
+            default: lock.debugState()
+            }
         case "ruler":
             // ruler: open or close. ruler x1,y1,x2,y2: open with a finished
             // line between two points in global top-left points. ruler close.
@@ -862,12 +883,18 @@ enum DebugHooks {
         case "clip":
             // clip store <folder>|default | clip state <json path> | clip paste <index> [plain] | clip pin <index>
             //   | clip detect <text> | clip notsecret <index>
+            //   | clip clean (as ⌃⌥L) | clip cleanlink <text> (logs the clean text) | clip cleanitem <index>
             //   | clip key down|up|return|esc | clip type <text> | clip cmd <key code>
             clipCommand(arg, arg2, model: model)
         case "color":
             // color pick [x,y] | color input <text> | color select <index> | color fav <index>
             //   | color format hex|rgb|hsl|p3 | color store <json path>|default | color state <json path>
             await colorCommand(arg, arg2, model: model)
+        case "convert":
+            // convert add <file or folder> | convert clear | convert run
+            //   <smaller|small|smallest|jpeg|png|heic|tiff|webp|mp4|mov|sound|gif-small|gif-medium|gif-large>
+            //   | convert cancel | convert state <json path> (FileConvert.debugCommand)
+            FileConvert.shared.debugCommand(arg, arg2)
         case "send":
             // send add <file or folder> | send clear | send link on|off | send look
             //   | send to <device name prefix> | send accept|decline|cancel
@@ -1032,6 +1059,8 @@ enum DebugHooks {
     /// markup add text <x,y> <words> (the picture's pixels from its top
     /// left; drawn with the color and size in use),
     /// markup crop <x,y,w,h>|off, markup undo|redo,
+    /// markup backdrop off|desktop|sky|dusk|mint|sand|graphite|light|clear,
+    /// markup backdrop padding|shadow <0-1>|round on|off|ratio auto|wide|classic|square,
     /// markup save <png path> (the picture as Copy would give it, written
     /// there: no history, no clipboard, no save panel),
     /// markup draw <png path> (the editor's own views drawn by Eddeh),
@@ -1091,6 +1120,26 @@ enum DebugHooks {
                 ? CGRect(x: numbers[0], y: numbers[1], width: numbers[2], height: numbers[3]) : nil)
         case "undo": session.undo()
         case "redo": session.redo()
+        case "backdrop":
+            // markup backdrop off|<style>, padding|shadow <0-1>, round on|off, ratio auto|wide|classic|square
+            var next = session.backdrop ?? .saved
+            let value = words.count > 1 ? words[1] : ""
+            switch words.first ?? "" {
+            case "off": session.backdrop = nil
+            case "padding": next.padding = CGFloat(Double(value) ?? 0.5); session.backdrop = next
+            case "shadow": next.shadow = CGFloat(Double(value) ?? 0.5); session.backdrop = next
+            case "round": next.rounded = value != "off"; session.backdrop = next
+            case "ratio":
+                guard let ratio = MarkupBackdropRatio(rawValue: value) else { return note("markup: no ratio \(value)") }
+                next.ratio = ratio
+                session.backdrop = next
+            default:
+                guard let style = MarkupBackdropStyle(rawValue: words.first ?? "") else {
+                    return note("markup: backdrop off|<style>|padding|shadow|round|ratio")
+                }
+                next.style = style
+                session.backdrop = next
+            }
         case "save":
             guard !rest.isEmpty, let image = editor.flattened() else { return note("markup: save failed") }
             let written = MarkupRenderer.writePNG(image, to: URL(fileURLWithPath: rest), unit: session.unit)
@@ -1336,6 +1385,17 @@ enum DebugHooks {
             let kind = SecretText.detect(rest)
             let ms = Date().timeIntervalSince(started) * 1000
             note("clip detect: \(kind ?? "not a secret") (\(rest.count) characters, \(String(format: "%.1f", ms)) ms, network \(SecretNet.shared == nil ? "missing" : "loaded"))")
+        case "clean":
+            model.cleanClipboardLink()
+        case "cleanlink":
+            // A test link given here, so it may be logged.
+            let started = Date()
+            let result = LinkCleaner.clean(text: rest)
+            let ms = Date().timeIntervalSince(started) * 1000
+            note("clip cleanlink: \(result.map { "\($0.removed) parts out: \($0.text)" } ?? "unchanged") (\(String(format: "%.2f", ms)) ms)")
+        case "cleanitem":
+            let list = clips.filtered
+            if let index = Int(rest), list.indices.contains(index) { model.copyCleanLink(list[index]) }
         case "notsecret":
             let list = clips.filtered
             if let index = Int(rest), list.indices.contains(index) { clips.markNotSecret(list[index]) }

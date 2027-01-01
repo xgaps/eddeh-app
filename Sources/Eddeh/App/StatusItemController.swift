@@ -61,8 +61,9 @@ final class StatusItemController: NSObject {
         model.openPopover = { [weak self] in self?.open() }
         notch.onClick = { [weak self] in self?.toggleFromNotch() }
         // Files dragged onto the notch: the panel opens on Send, so they
-        // can be dropped there (or on the notch itself).
-        notch.onFileDrag = { [weak self] in self?.openSend() }
+        // can be dropped there (or on the notch itself). With Convert on,
+        // it opens on the drop chooser: Send or Convert.
+        notch.onFileDrag = { [weak self] in self?.openForDrag() }
         notch.onFileDrop = { [weak self] urls in
             self?.model.send.add(urls)
             self?.openSend()
@@ -142,6 +143,18 @@ final class StatusItemController: NSObject {
             close()
         } else if Date().timeIntervalSince(lastClosed) > 0.5 {
             open()
+        }
+    }
+
+    private func openForDrag() {
+        guard ToolCatalog.isEnabled(ToolCatalog.convert) else { return openSend() }
+        // Already on Send or Convert: that is where the files go.
+        if isOpen && (model.route == .send || model.route == .convert) { return }
+        if isOpen {
+            model.go(.drop)
+        } else {
+            model.route = .drop
+            open(fromNotch: true)
         }
     }
 

@@ -44,7 +44,7 @@ from site_articles_guides import GUIDES  # noqa: E402  articles written for a se
 ALL = TOOLS + GUIDES
 BY_SLUG = {t["slug"]: t for t in ALL}
 
-ON_THE_WAY = "Paste as plain text, word count, a JSON formatter, an image converter and a presentation mode."
+ON_THE_WAY = "Paste as plain text, word count, a JSON formatter and a presentation mode."
 
 # The landing page lists every tool once, in this order, each with a
 # staged picture: site/img/kit/<slug>.webp, 1440 x 960, made by
@@ -53,6 +53,7 @@ ON_THE_WAY = "Paste as plain text, word count, a JSON formatter, an image conver
 # comes last, without a picture.
 LIST = [
     "screenshot-app",
+    "annotate-screenshot-mac",
     "full-page-screenshot",
     "copy-text-from-screen",
     "video-downloader",
@@ -61,12 +62,15 @@ LIST = [
     "voice-typing",
     "translate-selected-text",
     "color-picker",
+    "qr-code-scanner-mac",
     "screen-ruler",
     "password-generator",
     "hide-menu-bar-icons",
+    "window-manager-mac",
     "external-monitor-brightness",
     "mute-microphone-mac",
     "keep-mac-awake",
+    "lock-keyboard-to-clean-mac",
     "cpu-memory-monitor",
     "mac-ssd-battery-health",
     "internet-speed-test",
@@ -484,8 +488,8 @@ source=Notarized Developer ID</pre>
 
 def index_page():
     title = "Eddeh: a free kit of small tools for your Mac menu bar"
-    desc = ("Eddeh is a Mac menu bar app from gaps labs: screenshots, clipboard history, files sent to any phone, "
-            "hidden menu bar icons, brightness and sound and more, each one a hotkey away. Free, always.")
+    desc = ("Eddeh is a Mac menu bar app from gaps labs: screenshots and screen recording, clipboard history, "
+            "window snapping, files sent to any phone, hidden menu bar icons and more. Free, always.")
     out = head(title, desc, "", "")
     out += ld({
         "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Eddeh",
@@ -528,7 +532,16 @@ def index_page():
                 f'<p>{e(t["card"])}</p>' + (f'<p class="keys">{kbds}</p>' if kbds else "")
                 + f'<p class="how"><a href="{link}">How it works</a></p></div>{pic}\n    </li>')
 
-    rows = "\n".join(row(t) for t in sorted(TOOLS, key=lambda t: order.get(t["slug"], len(order))))
+    def card(t):
+        """A tool with no picture yet: a card in the row under the list."""
+        link = f'{t["slug"]}/'
+        kbds = "".join(f"<kbd>{e(k)}</kbd>" for k in t["keys"])
+        return (f'    <li><h3><a href="{link}">{e(t["name"])}</a></h3><p>{e(t["card"])}</p>'
+                + (f'<p class="keys">{kbds}</p>' if kbds else "")
+                + f'<p class="how"><a href="{link}">How it works</a></p></li>')
+
+    rows = "\n".join(row(t) for t in sorted((t for t in TOOLS if t["slug"] in order), key=lambda t: order[t["slug"]]))
+    cards = "\n".join(card(t) for t in TOOLS if t["slug"] not in order)
     guides = "\n".join(f'        <li><a href="{g["slug"]}/">{e(g["name"])}</a></li>' for g in GUIDES)
     out += f"""
 <section class="kit" id="kit" aria-label="The tools in Eddeh">
@@ -536,6 +549,9 @@ def index_page():
   <p class="sub">Every tool is free, always. Pick one to see how it works.</p>
   <ul class="list">
 {rows}
+  </ul>
+  <ul class="cards" aria-label="More tools">
+{cards}
   </ul>
   <div class="next">
     <h3>On the way</h3>
@@ -579,8 +595,11 @@ def md_block(b):
 
 
 SUMMARY = ("Eddeh is a Mac menu bar app from gaps labs with many small everyday tools behind one icon: "
-           "screenshots, text from screen, drawing on the screen, clipboard history, files sent to any phone or computer on the network, "
-           "voice typing, video and transcript downloads, a process list with quit and force quit, keep awake, "
+           "screenshots with markup, screen recording, text from screen, drawing on the screen, clipboard history "
+           "and a clipboard icon beside every text box, window snapping and layouts, files sent to any phone or computer on the network, "
+           "voice typing, video and transcript downloads, QR codes read from the screen or made from a link or Wi-Fi, "
+           "links cleaned of tracking, pictures and videos made smaller or into GIFs, apps uninstalled with their leftovers, "
+           "a keyboard lock for cleaning, a process list with quit and force quit, keep awake, "
            "display brightness, volume and microphone mute, menu bar cleanup and more. Its panel opens out of the "
            "MacBook's notch or under its menu bar arrow. Nearly every tool has a ⌃⌥ hotkey. It works on the Mac, "
            "with no account.")

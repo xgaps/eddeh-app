@@ -39,6 +39,9 @@ struct ShotThumb: View {
                         if ToolCatalog.isEnabled(ToolCatalog.markup) && !shot.isVideo {
                             ThumbAction(symbol: "pencil.tip", label: "Mark Up") { model.markUp(shot) }
                         }
+                        if ToolCatalog.isEnabled(ToolCatalog.convert) && shot.isVideo {
+                            ThumbAction(symbol: "photo.stack", label: "Make a GIF") { model.convert(shot, gif: true) }
+                        }
                         if ToolCatalog.isEnabled(ToolCatalog.share) {
                             ThumbAction(symbol: "link", label: "Copy Link") { model.shareShot(shot) }
                         }
@@ -55,6 +58,12 @@ struct ShotThumb: View {
                 Button("Copy") { model.copy(shot) }
                 if ToolCatalog.isEnabled(ToolCatalog.markup) && !shot.isVideo {
                     Button("Mark Up") { model.markUp(shot) }
+                }
+                if ToolCatalog.isEnabled(ToolCatalog.convert) {
+                    if shot.isVideo {
+                        Button("Make a GIF") { model.convert(shot, gif: true) }
+                    }
+                    Button("Compress or Convert…") { model.convert(shot) }
                 }
                 if ToolCatalog.isEnabled(ToolCatalog.share) {
                     Button("Copy Link") { model.shareShot(shot) }

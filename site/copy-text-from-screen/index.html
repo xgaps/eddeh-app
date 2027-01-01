@@ -40,13 +40,13 @@
       button_location: a.getAttribute('data-dl') || 'other',
       link_type: file ? 'file' : 'download_page',
       file_name: file ? new URL(a.href, location.href).pathname.split('/').pop() : '(download page)',
-      app_version: a.getAttribute('data-v') || '0.2.4',
+      app_version: a.getAttribute('data-v') || '0.2.5',
       link_url: a.href,
       transport_type: 'beacon'
     });
   }, true);
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Copy text from anywhere on your screen", "description": "Copy text from images, videos, PDFs and apps that won't let you select it. Drag over any area on your Mac and Eddeh copies the words, with headings and lists.", "dateModified": "2026-12-25", "mainEntityOfPage": "https://eddeh.app/copy-text-from-screen/", "image": "https://eddeh.app/hero.jpg", "author": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}, "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Copy text from anywhere on your screen", "description": "Copy text from images, videos, PDFs and apps that won't let you select it. Drag over any area on your Mac and Eddeh copies the words, with headings and lists.", "dateModified": "2026-12-28", "mainEntityOfPage": "https://eddeh.app/copy-text-from-screen/", "image": "https://eddeh.app/hero.jpg", "author": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}, "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I copy text from an image on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Press ⌃⌥T in Eddeh and drag over it. Or open the image in Preview and select the text with Live Text."}}, {"@type": "Question", "name": "Can it copy text from a video?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pause the video, press ⌃⌥T and drag over the frame."}}, {"@type": "Question", "name": "What is the best OCR for Mac?", "acceptedAnswer": {"@type": "Answer", "text": "For pictures you open, Live Text works well. For anything on screen, Eddeh reads it with ⌃⌥T and keeps headings, lists and tables."}}, {"@type": "Question", "name": "Is my text uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is recognized on your Mac."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "Text from the screen", "item": "https://eddeh.app/copy-text-from-screen/"}]}</script>
 </head>
@@ -59,7 +59,7 @@
   </a>
   <nav class="nav" aria-label="Site">
     <a class="by" href="https://gapslabs.co/">by gaps labs</a>
-    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.4</span></a>
+    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.5</span></a>
   </nav>
 </header>
 
@@ -75,7 +75,7 @@
     <aside class="side">
       <div class="side-box">
         <p class="side-label">In Eddeh</p><p class="side-name">Text from the screen</p><p class="keys"><kbd>⌃⌥T</kbd></p><p class="side-card">Drag over anything on screen and copy its text, with headings, lists and tables kept.</p>
-        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.4</span></a></p>
+        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.5</span></a></p>
         <p class="req">Free, always · macOS 13 or later, Apple silicon</p>
       </div>
       <nav class="toc" aria-label="On this page">
@@ -93,7 +93,7 @@
 
     <article class="body">
     <h2 id="how-to-copy-text-from-the-screen">How to copy text from the screen</h2>
-    <ol><li>Press ⌃⌥T, or rest the pointer on the panel&#x27;s Screenshot tile and click Text.</li><li>Drag a rectangle over the text. Press Esc to cancel.</li><li>Paste. A note tells you how many lines were copied.</li></ol>
+    <ol><li>Press ⌃⌥T, or click Text in the Screenshot tile of Eddeh&#x27;s panel.</li><li>Drag a rectangle over the text. Press Esc to cancel.</li><li>Paste. A note tells you how many lines were copied.</li></ol>
     <h2 id="structure-not-just-words">Structure, not just words</h2>
     <p>Plain text recognition gives you a stream of lines. Eddeh looks at where each line sits and rebuilds the layout:</p>
     <ul><li>Headings: larger text becomes a heading.</li><li>Lists: bullets, dashes and numbers become a list, with indents kept.</li><li>Tables: lines in the same columns become a table.</li><li>Columns: two columns are read left then right, not across.</li><li>Paragraphs: wrapped lines are joined, and hyphens at line ends removed.</li></ul>
@@ -122,7 +122,7 @@
       <li><a href="../screenshot-app/"><b>Screenshots</b><span>Capture an area, a window or the whole screen. Every shot is copied and kept in a history.</span></a></li>
       <li><a href="../translate-selected-text/"><b>Text actions</b><span>Select text in any app and a small bar offers Copy and Translate.</span></a></li>
       <li><a href="../youtube-transcript/"><b>YouTube transcript</b><span>Get the transcript of a YouTube video: the Show transcript button on YouTube, how to copy it without timestamps, and how to save it as a clean text file.</span></a></li>
-      <li><a href="../clipboard-manager/"><b>Clipboard history</b><span>Everything you copied, searchable. Pin what you use often. Passwords are skipped.</span></a></li>
+      <li><a href="../clipboard-manager/"><b>Clipboard history</b><span>Everything you copied, searchable. Pin what you use often. Passwords and keys stay hidden.</span></a></li>
     </ul>
   </section>
 </main>

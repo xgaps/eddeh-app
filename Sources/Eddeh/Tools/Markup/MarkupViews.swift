@@ -17,8 +17,8 @@ enum MarkupBarLook {
     static let fill = Color(white: 40.0 / 255)
 }
 
-/// The one bar of tools under the picture: close, the eight tools, six
-/// colors, three sizes, undo, keep on screen, save, and Copy. Dark
+/// The one bar of tools under the picture: close, the eight tools, the
+/// background (MarkupBackdrop), six colors, three sizes, undo, keep on screen, save, and Copy. Dark
 /// whatever the system's mode, like the panel out of the notch. Its empty
 /// places move the window. On the live screen (LiveDraw): the six tools
 /// that need no picture, colors, sizes, undo, Clear, Fade and Done.
@@ -37,6 +37,10 @@ struct MarkupBar: View {
                                 isOn: session.tool == tool) {
                     session.tool = tool
                 }
+            }
+            if !session.isLive {
+                divider
+                MarkupBackdropButton(session: session)
             }
             divider
             HStack(spacing: 0) {

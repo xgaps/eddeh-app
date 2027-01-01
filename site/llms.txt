@@ -1,28 +1,37 @@
 # Eddeh
 
-> Eddeh is a Mac menu bar app from gaps labs with many small everyday tools behind one icon: screenshots, text from screen, drawing on the screen, clipboard history, files sent to any phone or computer on the network, voice typing, video and transcript downloads, a process list with quit and force quit, keep awake, display brightness, volume and microphone mute, menu bar cleanup and more. Its panel opens out of the MacBook's notch or under its menu bar arrow. Nearly every tool has a ⌃⌥ hotkey. It works on the Mac, with no account.
+> Eddeh is a Mac menu bar app from gaps labs with many small everyday tools behind one icon: screenshots with markup, screen recording, text from screen, drawing on the screen, clipboard history and a clipboard icon beside every text box, window snapping and layouts, files sent to any phone or computer on the network, voice typing, video and transcript downloads, QR codes read from the screen or made from a link or Wi-Fi, links cleaned of tracking, pictures and videos made smaller or into GIFs, apps uninstalled with their leftovers, a keyboard lock for cleaning, a process list with quit and force quit, keep awake, display brightness, volume and microphone mute, menu bar cleanup and more. Its panel opens out of the MacBook's notch or under its menu bar arrow. Nearly every tool has a ⌃⌥ hotkey. It works on the Mac, with no account.
 
-Eddeh is free, always, with every tool included. It is for macOS 13 and later on Apple silicon Macs. Download it at https://github.com/xgaps/eddeh-app/releases/latest/download/Eddeh.dmg (the newest release, now 0.2.4; versions, checksums and the code at https://eddeh.app/download/). The name is Levantine Arabic عدّة (eddeh): a kit of tools. Each page below is an article with steps, tables and common questions. The full text of every page is in [llms-full.txt](https://eddeh.app/llms-full.txt).
+Eddeh is free, always, with every tool included. It is for macOS 13 and later on Apple silicon Macs. Download it at https://github.com/xgaps/eddeh-app/releases/latest/download/Eddeh.dmg (the newest release, now 0.2.5; versions, checksums and the code at https://eddeh.app/download/). The name is Levantine Arabic عدّة (eddeh): a kit of tools. Each page below is an article with steps, tables and common questions. The full text of every page is in [llms-full.txt](https://eddeh.app/llms-full.txt).
 
 ## Tools
 
 - [Screenshots](https://eddeh.app/screenshot-app/): Capture an area, a window or the whole screen. Every shot is copied and kept in a history.
+- [Screenshot markup](https://eddeh.app/annotate-screenshot-mac/): Click a capture to mark it up: arrows, boxes, circles, a pen, text, a highlighter, blur and crop. Put it on a background with a shadow, then copy it.
+- [Screen recording](https://eddeh.app/screen-recorder-mac/): Drag over an area and record it as an MP4 with the pointer. Resize or move it while it records. Copied and kept with your captures.
 - [Whole web page](https://eddeh.app/full-page-screenshot/): Save a whole scrolling web page as one image, at desktop, tablet or phone width.
 - [Text from the screen](https://eddeh.app/copy-text-from-screen/): Drag over anything on screen and copy its text, with headings, lists and tables kept.
-- [Clipboard history](https://eddeh.app/clipboard-manager/): Everything you copied, searchable. Pin what you use often. Passwords are skipped.
+- [Clipboard history](https://eddeh.app/clipboard-manager/): Everything you copied, searchable. Pin what you use often. Passwords and keys stay hidden.
+- [Clean link](https://eddeh.app/remove-tracking-from-links/): Take the tracking parts out of a link you copied, such as utm_source and fbclid, before you share it.
+- [Eddeh at text boxes](https://eddeh.app/text-box-helper/): A small icon beside the text box you're typing in: your clipboard sorted to fit it, voice typing, or a strong password.
 - [Send files](https://eddeh.app/send-files/): Send files to any phone or computer on your network. They scan a code and download; no app needed.
+- [Compress and convert](https://eddeh.app/compress-images-videos-mac/): Drop pictures or videos to make them smaller, save them in another format, or turn a recording into a GIF.
 - [Type with your voice](https://eddeh.app/voice-typing/): Hold fn, speak, let go. Your words are typed where the cursor is. Recognized on your Mac.
 - [Text actions](https://eddeh.app/translate-selected-text/): Select text in any app and a small bar offers Copy and Translate.
 - [Color picker](https://eddeh.app/color-picker/): Pick any color on screen and copy it as HEX, RGB, HSL or Display P3.
+- [QR codes](https://eddeh.app/qr-code-scanner-mac/): Read a QR code on your screen with one key, or make one from a link, some text or your Wi-Fi.
 - [Draw on the screen](https://eddeh.app/draw-on-screen-mac/): Draw on the live screen with a pen, arrows, boxes and text, over any app and every screen, while you present.
 - [Screen ruler](https://eddeh.app/screen-ruler/): Click two points to measure the distance between them, in points and pixels.
 - [Password generator](https://eddeh.app/password-generator/): A strong password or passphrase on your clipboard with one hotkey, cleared after a minute.
 - [Hidden menu bar icons](https://eddeh.app/hide-menu-bar-icons/): Hide the icons you rarely use and see them as live copies in Eddeh.
+- [Windows](https://eddeh.app/window-manager-mac/): Snap windows to halves, thirds and quarters with the keyboard or by dragging. Save layouts, and get them back when a screen reconnects.
 - [Display brightness](https://eddeh.app/external-monitor-brightness/): One slider for every screen, external monitors included, and the brightness keys can follow your pointer.
 - [Volume and microphone](https://eddeh.app/mute-microphone-mac/): A slider for the volume and one for the microphone, each with a mute button.
 - [Keep awake](https://eddeh.app/keep-mac-awake/): Keep your Mac from sleeping for a while, while an app runs, or on a schedule.
+- [Clean keys](https://eddeh.app/lock-keyboard-to-clean-mac/): Lock the keyboard for a minute while you wipe it. Nothing you press types. The pointer unlocks it.
 - [Activity](https://eddeh.app/cpu-memory-monitor/): CPU, memory, disk, battery and internet at a glance, and every app and process with Quit and Force Quit.
-- [Storage and battery health](https://eddeh.app/mac-ssd-battery-health/): SSD wear, what takes the space app by app, and battery capacity and cycles.
+- [Storage and battery health](https://eddeh.app/mac-ssd-battery-health/): SSD wear, what takes the space app by app, uninstalling an app with its leftovers, and battery capacity and cycles.
+- [Uninstall apps](https://eddeh.app/uninstall-apps-mac/): Remove an app with what it left behind: caches, settings and support files, shown first, all to the Trash.
 - [Internet speed](https://eddeh.app/internet-speed-test/): Download, upload and ping from the menu bar, measured with Apple's own test.
 - [Video and audio download](https://eddeh.app/video-downloader/): Paste a link and save the video, its audio as MP3 or M4A, or a transcript.
 

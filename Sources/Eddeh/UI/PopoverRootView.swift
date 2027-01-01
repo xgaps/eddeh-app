@@ -125,8 +125,14 @@ struct PopoverRootView: View {
                 DownloadPanel(download: model.download).measured("download").transition(.panelSwap)
             case .send:
                 SendPanel(send: model.send).measured("send").transition(.panelSwap)
+            case .convert:
+                ConvertPanel(convert: FileConvert.shared).measured("convert").transition(.panelSwap)
+            case .drop:
+                DropChooserPanel().measured("drop").transition(.panelSwap)
             case .windows:
                 WindowsPanel().measured("windows").transition(.panelSwap)
+            case .qr:
+                QRPanel().measured("qr").transition(.panelSwap)
             case .password:
                 PasswordPanel().measured("password").transition(.panelSwap)
             case .textActions:
@@ -206,7 +212,10 @@ extension AppModel.Route {
         case .awake: return "awake"
         case .download: return "download"
         case .send: return "send"
+        case .convert: return "convert"
+        case .drop: return "drop"
         case .windows: return "windows"
+        case .qr: return "qr"
         case .password: return "password"
         case .textActions: return "textActions"
         case .permissions: return "permissions"

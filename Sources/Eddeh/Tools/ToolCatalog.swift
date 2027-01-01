@@ -16,6 +16,7 @@ enum ToolID: String, CaseIterable {
     case menuBarTidy
     case externalBrightness
     case clipboardHistory
+    case cleanLink
     case passwordGenerator
     case worldClock
     case systemActivity
@@ -27,9 +28,12 @@ enum ToolID: String, CaseIterable {
     case textActions
     case dictation
     case sendFiles
+    case convert
     case windows
     case markup
     case textBoxes
+    case keyboardLock
+    case qr
 }
 
 /// The four color groups from the prototype.
@@ -161,6 +165,14 @@ enum ToolCatalog {
         symbol: "list.clipboard", hotkey: Hotkey(keyCode: UInt32(kVK_ANSI_V), key: "V"),
         modules: [.toolButton])
 
+    /// The link on the clipboard without its tracking parts (utm_source,
+    /// fbclid, si...), put back on the clipboard (CleanLink, LinkCleaner).
+    /// Only when asked, never by itself.
+    static let cleanLink = ToolDescriptor(
+        id: .cleanLink, name: "Clean a copied link", short: "Clean link", group: .text,
+        symbol: "link", hotkey: Hotkey(keyCode: UInt32(kVK_ANSI_L), key: "L"),
+        modules: [.toolButton])
+
     static let ruler = ToolDescriptor(
         id: .screenRuler, name: "Screen ruler", short: "Ruler", group: .measure,
         symbol: "ruler", hotkey: Hotkey(keyCode: UInt32(kVK_ANSI_R), key: "R"),
@@ -225,6 +237,16 @@ enum ToolCatalog {
         symbol: "paperplane", hotkey: Hotkey(keyCode: UInt32(kVK_ANSI_S), key: "S"),
         modules: [.toolButton])
 
+    /// Pictures and videos made smaller, saved in another format, or a
+    /// video made into a GIF; the original is kept (Tools/Convert,
+    /// 2026-12-28). No letter of its own: files come in by a drop (on the
+    /// notch, where it sits beside Send, or on the panel), Choose Files…,
+    /// or a capture's Convert.
+    static let convert = ToolDescriptor(
+        id: .convert, name: "Compress and convert files", short: "Convert", group: .capture,
+        symbol: "arrow.triangle.swap", hotkey: nil,
+        modules: [.toolButton])
+
     /// Windows on halves, thirds and quarters, and their arrangement saved
     /// and put back (Tools/Windows). No letter of its own: its keys are
     /// ⌃⌥ with the arrows, Return and the digits, registered by
@@ -243,9 +265,27 @@ enum ToolCatalog {
         symbol: "text.cursor", hotkey: nil,
         modules: [.switchCard])
 
-    static let all: [ToolDescriptor] = [area, window, screen, web, text, record, share, history, tidy, awake, textActions, dictation, textBoxes, brightness, clipboard,
-                                        color, ruler, password, worldClock, activity, speed, download, sendFiles, windows,
-                                        markup]
+    /// Locks the keyboard while you wipe it; the pointer unlocks it and it
+    /// unlocks by itself after a minute (Tools/KeyboardLock, 2026-12-28).
+    /// No letter of its own: a key press would be the first thing a wipe
+    /// sends, and the button is the way in.
+    static let keyboardLock = ToolDescriptor(
+        id: .keyboardLock, name: "Lock the keyboard to clean it", short: "Clean keys", group: .system,
+        symbol: "keyboard", hotkey: nil,
+        modules: [.toolButton])
+
+    /// QR codes (Tools/QR, 2026-12-28, item 1 of the Toolbox for Mac list
+    /// Ahmed took whole: "all 6"). ⌃⌥J reads every code on the screens at
+    /// once; the Tools button opens the panel, which also makes codes from
+    /// a link, text or a Wi-Fi network. J was free, nothing in QR is.
+    static let qr = ToolDescriptor(
+        id: .qr, name: "QR codes", short: "QR", group: .measure,
+        symbol: "qrcode.viewfinder", hotkey: Hotkey(keyCode: UInt32(kVK_ANSI_J), key: "J"),
+        modules: [.toolButton])
+
+    static let all: [ToolDescriptor] = [area, window, screen, web, text, record, share, history, tidy, awake, textActions, dictation, textBoxes, brightness, clipboard, cleanLink,
+                                        color, ruler, password, worldClock, activity, speed, download, sendFiles, convert, windows,
+                                        markup, qr, keyboardLock]
 
     /// The tools this build shows and registers hotkeys for. Leave a tool
     /// out to hide its tile, hotkey and links while keeping its code.

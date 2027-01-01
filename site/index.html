@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eddeh: a free kit of small tools for your Mac menu bar</title>
-<meta name="description" content="Eddeh is a Mac menu bar app from gaps labs: screenshots, clipboard history, files sent to any phone, hidden menu bar icons, brightness and sound and more, each one a hotkey away. Free, always.">
+<meta name="description" content="Eddeh is a Mac menu bar app from gaps labs: screenshots and screen recording, clipboard history, window snapping, files sent to any phone, hidden menu bar icons and more. Free, always.">
 <link rel="canonical" href="https://eddeh.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Eddeh">
 <meta property="og:title" content="Eddeh: a free kit of small tools for your Mac menu bar">
-<meta property="og:description" content="Eddeh is a Mac menu bar app from gaps labs: screenshots, clipboard history, files sent to any phone, hidden menu bar icons, brightness and sound and more, each one a hotkey away. Free, always.">
+<meta property="og:description" content="Eddeh is a Mac menu bar app from gaps labs: screenshots and screen recording, clipboard history, window snapping, files sent to any phone, hidden menu bar icons and more. Free, always.">
 <meta property="og:url" content="https://eddeh.app/">
 <meta property="og:image" content="https://eddeh.app/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -40,13 +40,13 @@
       button_location: a.getAttribute('data-dl') || 'other',
       link_type: file ? 'file' : 'download_page',
       file_name: file ? new URL(a.href, location.href).pathname.split('/').pop() : '(download page)',
-      app_version: a.getAttribute('data-v') || '0.2.4',
+      app_version: a.getAttribute('data-v') || '0.2.5',
       link_url: a.href,
       transport_type: 'beacon'
     });
   }, true);
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Eddeh", "operatingSystem": "macOS 13 or later", "applicationCategory": "UtilitiesApplication", "description": "Eddeh is a Mac menu bar app from gaps labs: screenshots, clipboard history, files sent to any phone, hidden menu bar icons, brightness and sound and more, each one a hotkey away. Free, always.", "url": "https://eddeh.app/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://github.com/xgaps/eddeh-app/releases/latest/download/Eddeh.dmg", "softwareVersion": "0.2.4", "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}, "featureList": ["Screenshots", "Whole web page", "Text from the screen", "Clipboard history", "Send files", "Type with your voice", "Text actions", "Color picker", "Draw on the screen", "Screen ruler", "Password generator", "Hidden menu bar icons", "Display brightness", "Volume and microphone", "Keep awake", "Activity", "Storage and battery health", "Internet speed", "Video and audio download"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Eddeh", "operatingSystem": "macOS 13 or later", "applicationCategory": "UtilitiesApplication", "description": "Eddeh is a Mac menu bar app from gaps labs: screenshots and screen recording, clipboard history, window snapping, files sent to any phone, hidden menu bar icons and more. Free, always.", "url": "https://eddeh.app/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://github.com/xgaps/eddeh-app/releases/latest/download/Eddeh.dmg", "softwareVersion": "0.2.5", "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}, "featureList": ["Screenshots", "Screenshot markup", "Screen recording", "Whole web page", "Text from the screen", "Clipboard history", "Clean link", "Eddeh at text boxes", "Send files", "Compress and convert", "Type with your voice", "Text actions", "Color picker", "QR codes", "Draw on the screen", "Screen ruler", "Password generator", "Hidden menu bar icons", "Windows", "Display brightness", "Volume and microphone", "Keep awake", "Clean keys", "Activity", "Storage and battery health", "Uninstall apps", "Internet speed", "Video and audio download"]}</script>
 </head>
 <body class="home">
 
@@ -58,8 +58,9 @@
       Eddeh
     </a>
     <nav class="nav" aria-label="Site">
+      <a class="by gh-link" href="https://github.com/xgaps/eddeh-app" aria-label="Eddeh on GitHub"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
       <a class="by" href="https://gapslabs.co/">by gaps labs</a>
-      <a class="pill dark" href="download/" data-dl="hero_top_bar">Download <span class="v">0.2.4</span></a>
+      <a class="pill dark" href="download/" data-dl="hero_top_bar">Download <span class="v">0.2.5</span></a>
     </nav>
   </header>
 
@@ -69,10 +70,10 @@
       <h1>Every small tool, <em>one icon.</em></h1>
       <p class="lede">Eddeh lives in your Mac menu bar. Screenshots, clipboard history, a tidy menu bar and a dozen more tools, each one a hotkey away.</p>
       <div class="cta">
-        <a class="pill sky" href="download/" data-dl="hero">Download for Mac <span class="v">0.2.4</span></a>
-        <a class="pill light" href="#kit">See the tools</a>
+        <a class="pill sky" href="download/" data-dl="hero">Download for Mac <span class="v">0.2.5</span></a>
+        <a class="pill light" href="https://github.com/xgaps/eddeh-app"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Open source on GitHub</a>
       </div>
-      <p class="trust"><b>Free, always.</b> Every tool, no account.</p>
+      <p class="trust"><b>Free and open source.</b> MIT license, every tool, no account.</p>
     </div>
   </div>
   <div class="shot" role="img" aria-label="A person working on a laptop at a wooden desk by a window. Beside the laptop sits a small fluffy sky blue creature holding out a pair of scissors, next to an open black toolbox."></div>
@@ -85,7 +86,7 @@
     </a>
     <nav class="nav">
       <a class="by" href="https://gapslabs.co/" tabindex="-1">by gaps labs</a>
-      <a class="pill dark" href="download/" data-dl="sticky_bar" tabindex="-1">Download free <span class="v">0.2.4</span></a>
+      <a class="pill dark" href="download/" data-dl="sticky_bar" tabindex="-1">Download free <span class="v">0.2.5</span></a>
     </nav>
   </div>
 </div>
@@ -97,6 +98,10 @@
     <li>
       <div class="txt"><h3><a href="screenshot-app/">Screenshots</a></h3><p>Capture an area, a window or the whole screen. Every shot is copied and kept in a history.</p><p class="keys"><kbd>⌃⌥A</kbd><kbd>⌃⌥W</kbd><kbd>⌃⌥F</kbd></p><p class="how"><a href="screenshot-app/">How it works</a></p></div>
       <a class="pic" href="screenshot-app/" tabindex="-1" aria-hidden="true"><img src="img/kit/screenshot-app.webp" alt="" width="720" height="480" loading="lazy"></a>
+    </li>
+    <li>
+      <div class="txt"><h3><a href="annotate-screenshot-mac/">Screenshot markup</a></h3><p>Click a capture to mark it up: arrows, boxes, circles, a pen, text, a highlighter, blur and crop. Put it on a background with a shadow, then copy it.</p><p class="how"><a href="annotate-screenshot-mac/">How it works</a></p></div>
+      <a class="pic" href="annotate-screenshot-mac/" tabindex="-1" aria-hidden="true"><img src="img/kit/annotate-screenshot-mac.webp" alt="" width="720" height="480" loading="lazy"></a>
     </li>
     <li>
       <div class="txt"><h3><a href="full-page-screenshot/">Whole web page</a></h3><p>Save a whole scrolling web page as one image, at desktop, tablet or phone width.</p><p class="keys"><kbd>⌃⌥U</kbd></p><p class="how"><a href="full-page-screenshot/">How it works</a></p></div>
@@ -111,7 +116,7 @@
       <a class="pic" href="video-downloader/" tabindex="-1" aria-hidden="true"><img src="img/kit/video-downloader.webp" alt="" width="720" height="480" loading="lazy"></a>
     </li>
     <li>
-      <div class="txt"><h3><a href="clipboard-manager/">Clipboard history</a></h3><p>Everything you copied, searchable. Pin what you use often. Passwords are skipped.</p><p class="keys"><kbd>⌃⌥V</kbd></p><p class="how"><a href="clipboard-manager/">How it works</a></p></div>
+      <div class="txt"><h3><a href="clipboard-manager/">Clipboard history</a></h3><p>Everything you copied, searchable. Pin what you use often. Passwords and keys stay hidden.</p><p class="keys"><kbd>⌃⌥V</kbd></p><p class="how"><a href="clipboard-manager/">How it works</a></p></div>
       <a class="pic" href="clipboard-manager/" tabindex="-1" aria-hidden="true"><img src="img/kit/clipboard-manager.webp" alt="" width="720" height="480" loading="lazy"></a>
     </li>
     <li>
@@ -131,6 +136,10 @@
       <a class="pic" href="color-picker/" tabindex="-1" aria-hidden="true"><img src="img/kit/color-picker.webp" alt="" width="720" height="480" loading="lazy"></a>
     </li>
     <li>
+      <div class="txt"><h3><a href="qr-code-scanner-mac/">QR codes</a></h3><p>Read a QR code on your screen with one key, or make one from a link, some text or your Wi-Fi.</p><p class="keys"><kbd>⌃⌥J</kbd></p><p class="how"><a href="qr-code-scanner-mac/">How it works</a></p></div>
+      <a class="pic" href="qr-code-scanner-mac/" tabindex="-1" aria-hidden="true"><img src="img/kit/qr-code-scanner-mac.webp" alt="" width="720" height="480" loading="lazy"></a>
+    </li>
+    <li>
       <div class="txt"><h3><a href="screen-ruler/">Screen ruler</a></h3><p>Click two points to measure the distance between them, in points and pixels.</p><p class="keys"><kbd>⌃⌥R</kbd></p><p class="how"><a href="screen-ruler/">How it works</a></p></div>
       <a class="pic" href="screen-ruler/" tabindex="-1" aria-hidden="true"><img src="img/kit/screen-ruler.webp" alt="" width="720" height="480" loading="lazy"></a>
     </li>
@@ -141,6 +150,10 @@
     <li>
       <div class="txt"><h3><a href="hide-menu-bar-icons/">Hidden menu bar icons</a></h3><p>Hide the icons you rarely use and see them as live copies in Eddeh.</p><p class="keys"><kbd>⌃⌥D</kbd></p><p class="how"><a href="hide-menu-bar-icons/">How it works</a></p></div>
       <a class="pic" href="hide-menu-bar-icons/" tabindex="-1" aria-hidden="true"><img src="img/kit/hide-menu-bar-icons.webp" alt="" width="720" height="480" loading="lazy"></a>
+    </li>
+    <li>
+      <div class="txt"><h3><a href="window-manager-mac/">Windows</a></h3><p>Snap windows to halves, thirds and quarters with the keyboard or by dragging. Save layouts, and get them back when a screen reconnects.</p><p class="keys"><kbd>⌃⌥←</kbd><kbd>⌃⌥→</kbd><kbd>⌃⌥↩</kbd></p><p class="how"><a href="window-manager-mac/">How it works</a></p></div>
+      <a class="pic" href="window-manager-mac/" tabindex="-1" aria-hidden="true"><img src="img/kit/window-manager-mac.webp" alt="" width="720" height="480" loading="lazy"></a>
     </li>
     <li>
       <div class="txt"><h3><a href="external-monitor-brightness/">Display brightness</a></h3><p>One slider for every screen, external monitors included, and the brightness keys can follow your pointer.</p><p class="keys"><kbd>⌃⌥B</kbd></p><p class="how"><a href="external-monitor-brightness/">How it works</a></p></div>
@@ -155,24 +168,33 @@
       <a class="pic" href="keep-mac-awake/" tabindex="-1" aria-hidden="true"><img src="img/kit/keep-mac-awake.webp" alt="" width="720" height="480" loading="lazy"></a>
     </li>
     <li>
+      <div class="txt"><h3><a href="lock-keyboard-to-clean-mac/">Clean keys</a></h3><p>Lock the keyboard for a minute while you wipe it. Nothing you press types. The pointer unlocks it.</p><p class="how"><a href="lock-keyboard-to-clean-mac/">How it works</a></p></div>
+      <a class="pic" href="lock-keyboard-to-clean-mac/" tabindex="-1" aria-hidden="true"><img src="img/kit/lock-keyboard-to-clean-mac.webp" alt="" width="720" height="480" loading="lazy"></a>
+    </li>
+    <li>
       <div class="txt"><h3><a href="cpu-memory-monitor/">Activity</a></h3><p>CPU, memory, disk, battery and internet at a glance, and every app and process with Quit and Force Quit.</p><p class="keys"><kbd>⌃⌥M</kbd></p><p class="how"><a href="cpu-memory-monitor/">How it works</a></p></div>
       <a class="pic" href="cpu-memory-monitor/" tabindex="-1" aria-hidden="true"><img src="img/kit/cpu-memory-monitor.webp" alt="" width="720" height="480" loading="lazy"></a>
     </li>
     <li>
-      <div class="txt"><h3><a href="mac-ssd-battery-health/">Storage and battery health</a></h3><p>SSD wear, what takes the space app by app, and battery capacity and cycles.</p><p class="keys"><kbd>⌃⌥M</kbd></p><p class="how"><a href="mac-ssd-battery-health/">How it works</a></p></div>
+      <div class="txt"><h3><a href="mac-ssd-battery-health/">Storage and battery health</a></h3><p>SSD wear, what takes the space app by app, uninstalling an app with its leftovers, and battery capacity and cycles.</p><p class="keys"><kbd>⌃⌥M</kbd></p><p class="how"><a href="mac-ssd-battery-health/">How it works</a></p></div>
       <a class="pic" href="mac-ssd-battery-health/" tabindex="-1" aria-hidden="true"><img src="img/kit/mac-ssd-battery-health.webp" alt="" width="720" height="480" loading="lazy"></a>
     </li>
     <li>
       <div class="txt"><h3><a href="internet-speed-test/">Internet speed</a></h3><p>Download, upload and ping from the menu bar, measured with Apple&#x27;s own test.</p><p class="keys"><kbd>⌃⌥K</kbd></p><p class="how"><a href="internet-speed-test/">How it works</a></p></div>
       <a class="pic" href="internet-speed-test/" tabindex="-1" aria-hidden="true"><img src="img/kit/internet-speed-test.webp" alt="" width="720" height="480" loading="lazy"></a>
     </li>
-    <li>
-      <div class="txt"><h3><a href="draw-on-screen-mac/">Draw on the screen</a></h3><p>Draw on the live screen with a pen, arrows, boxes and text, over any app and every screen, while you present.</p><p class="keys"><kbd>⌃⌥Q</kbd></p><p class="how"><a href="draw-on-screen-mac/">How it works</a></p></div>
-    </li>
+  </ul>
+  <ul class="cards" aria-label="More tools">
+    <li><h3><a href="screen-recorder-mac/">Screen recording</a></h3><p>Drag over an area and record it as an MP4 with the pointer. Resize or move it while it records. Copied and kept with your captures.</p><p class="keys"><kbd>⌃⌥⇧A</kbd></p><p class="how"><a href="screen-recorder-mac/">How it works</a></p></li>
+    <li><h3><a href="remove-tracking-from-links/">Clean link</a></h3><p>Take the tracking parts out of a link you copied, such as utm_source and fbclid, before you share it.</p><p class="keys"><kbd>⌃⌥L</kbd></p><p class="how"><a href="remove-tracking-from-links/">How it works</a></p></li>
+    <li><h3><a href="text-box-helper/">Eddeh at text boxes</a></h3><p>A small icon beside the text box you&#x27;re typing in: your clipboard sorted to fit it, voice typing, or a strong password.</p><p class="how"><a href="text-box-helper/">How it works</a></p></li>
+    <li><h3><a href="compress-images-videos-mac/">Compress and convert</a></h3><p>Drop pictures or videos to make them smaller, save them in another format, or turn a recording into a GIF.</p><p class="how"><a href="compress-images-videos-mac/">How it works</a></p></li>
+    <li><h3><a href="draw-on-screen-mac/">Draw on the screen</a></h3><p>Draw on the live screen with a pen, arrows, boxes and text, over any app and every screen, while you present.</p><p class="keys"><kbd>⌃⌥Q</kbd></p><p class="how"><a href="draw-on-screen-mac/">How it works</a></p></li>
+    <li><h3><a href="uninstall-apps-mac/">Uninstall apps</a></h3><p>Remove an app with what it left behind: caches, settings and support files, shown first, all to the Trash.</p><p class="how"><a href="uninstall-apps-mac/">How it works</a></p></li>
   </ul>
   <div class="next">
     <h3>On the way</h3>
-    <p>Paste as plain text, word count, a JSON formatter, an image converter and a presentation mode.</p>
+    <p>Paste as plain text, word count, a JSON formatter and a presentation mode.</p>
   </div>
   <div class="next">
     <h3>Guides</h3>

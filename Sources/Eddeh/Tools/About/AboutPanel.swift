@@ -60,6 +60,7 @@ struct AboutContent: View {
                 PanelActionRow("Website…") { open("https://eddeh.app") }
                 PanelActionRow("What's New…") { open("https://github.com/xgaps/eddeh-app/releases") }
                 PanelActionRow("Source Code…") { open("https://github.com/xgaps/eddeh-app") }
+                PanelActionRow("Gaps Labs…") { open("https://gapslabs.co") }
             }
         }
     }

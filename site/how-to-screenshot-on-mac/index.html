@@ -40,13 +40,13 @@
       button_location: a.getAttribute('data-dl') || 'other',
       link_type: file ? 'file' : 'download_page',
       file_name: file ? new URL(a.href, location.href).pathname.split('/').pop() : '(download page)',
-      app_version: a.getAttribute('data-v') || '0.2.4',
+      app_version: a.getAttribute('data-v') || '0.2.5',
       link_url: a.href,
       transport_type: 'beacon'
     });
   }, true);
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to take a screenshot on a Mac", "description": "Every way to take a screenshot on a Mac: ⌘⇧3, ⌘⇧4, ⌘⇧5, a window, the clipboard, where files go, how to change the format, and what to add for more.", "dateModified": "2026-12-25", "mainEntityOfPage": "https://eddeh.app/how-to-screenshot-on-mac/", "image": "https://eddeh.app/img/panel.png", "author": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}, "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to take a screenshot on a Mac", "description": "Every way to take a screenshot on a Mac: ⌘⇧3, ⌘⇧4, ⌘⇧5, a window, the clipboard, where files go, how to change the format, and what to add for more.", "dateModified": "2026-12-28", "mainEntityOfPage": "https://eddeh.app/how-to-screenshot-on-mac/", "image": "https://eddeh.app/img/panel.png", "author": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}, "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the shortcut for a screenshot on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "⌘⇧3 captures the whole screen, ⌘⇧4 an area, ⌘⇧4 then Space a window, and ⌘⇧5 opens the screenshot toolbar."}}, {"@type": "Question", "name": "How do I copy a screenshot instead of saving it?", "acceptedAnswer": {"@type": "Answer", "text": "Hold Control with the shortcut: ⌃⌘⇧4 copies an area to the clipboard, ready to paste with ⌘V."}}, {"@type": "Question", "name": "Where do screenshots go on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "To the Desktop by default. Change it in ⌘⇧5, Options, Save to."}}, {"@type": "Question", "name": "How do I take a screenshot of a whole web page on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "macOS can't do it on its own. Firefox has a built-in full page screenshot, and Eddeh's web page capture works for any address."}}, {"@type": "Question", "name": "How do I screenshot on a Mac without the keyboard?", "acceptedAnswer": {"@type": "Answer", "text": "Open Screenshot from Launchpad or Spotlight. It opens the same toolbar as ⌘⇧5."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "How to screenshot on a Mac", "item": "https://eddeh.app/how-to-screenshot-on-mac/"}]}</script>
 </head>
@@ -59,7 +59,7 @@
   </a>
   <nav class="nav" aria-label="Site">
     <a class="by" href="https://gapslabs.co/">by gaps labs</a>
-    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.4</span></a>
+    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.5</span></a>
   </nav>
 </header>
 
@@ -75,7 +75,7 @@
     <aside class="side">
       <div class="side-box">
         <p class="side-label">In Eddeh</p><p class="side-name"><a href="../screenshot-app/">Screenshots</a></p><p class="keys"><kbd>⌃⌥A</kbd><kbd>⌃⌥W</kbd><kbd>⌃⌥F</kbd></p><p class="side-card">Capture an area, a window or the whole screen. Every shot is copied and kept in a history.</p>
-        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.4</span></a></p>
+        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.5</span></a></p>
         <p class="req">Free, always · macOS 13 or later, Apple silicon</p>
       </div>
       <nav class="toc" aria-label="On this page">
@@ -114,7 +114,7 @@
     <h2 id="when-the-built-in-screenshots-aren-t-enough">When the built-in screenshots aren&#x27;t enough</h2>
     <p>macOS has no history of your screenshots, so last week&#x27;s capture is wherever you left it. It can&#x27;t capture a whole web page that scrolls, and it can&#x27;t copy the text inside a screenshot. Those are the three reasons people add a screenshot tool.</p>
     <p>Eddeh adds all three behind one menu bar icon. <a href="../screenshot-app/">Its screenshot tool</a> has ⌃⌥A for an area, ⌃⌥W for a window and ⌃⌥F for the screen under your pointer, copies every capture to the clipboard and keeps a 30 day history.</p>
-    <figure class="shot-app"><img src="../img/panel.png" alt="Eddeh&#x27;s panel with six tiles: Screenshot, Tools, Hidden icons, Enable, Resources, and Brightness and sound" width="500" height="337" loading="lazy"><figcaption>Area, Window and Screen at the top left of Eddeh&#x27;s panel.</figcaption></figure>
+    <figure class="shot-app"><img src="../img/panel.png" alt="Eddeh&#x27;s panel with six tiles: Tools, Hidden icons, Brightness and sound, Enable, Screenshot and Resources" width="500" height="555" loading="lazy"><figcaption>Area, Window, Screen, Web page, Text and Record in the Screenshot tile of Eddeh&#x27;s panel.</figcaption></figure>
     <p>For long pages, <a href="../full-page-screenshot/">whole web page capture</a> saves a page as one tall image with sticky headers shown once. To copy words instead of a picture of them, <a href="../copy-text-from-screen/">text from the screen</a> reads any area you drag over and puts the text on the clipboard.</p>
     <h2 id="if-a-screenshot-doesn-t-work">If a screenshot doesn&#x27;t work</h2>
     <ul><li>Nothing happens: open System Settings, Keyboard, Keyboard Shortcuts, Screenshots, and check that the shortcuts are turned on and not taken by another app.</li><li>You get a black rectangle: some apps, such as video players and streaming sites, block screenshots of their content.</li><li>A third-party app can&#x27;t see other windows: it needs Screen Recording permission in System Settings, Privacy &amp; Security. Reopen the app after allowing it.</li><li>The thumbnail is in the way: turn off Show Floating Thumbnail in the ⌘⇧5 Options menu, and files are saved at once.</li></ul>

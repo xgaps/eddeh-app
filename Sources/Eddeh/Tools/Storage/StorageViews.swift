@@ -7,12 +7,14 @@ import SwiftUI
 /// pick, 2026-12-13): the disk's bar by group, how much is safe to clear,
 /// then every app, tool and folder with all of its scattered places added
 /// up. A row opens in place to its parts (cache, models, website data),
-/// each saying what it is and whether it is safe to clear. It only shows:
-/// nothing here deletes anything.
+/// each saying what it is and whether it is safe to clear. Nothing here
+/// deletes anything; Uninstall (2026-12-28) moves an app and what it left
+/// to the Trash, after showing it all and a click.
 struct StoragePanel: View {
     @EnvironmentObject private var model: AppModel
     @ObservedObject private var disk = DiskHealth.shared
     @ObservedObject private var scan = StorageScan.shared
+    @ObservedObject private var uninstall = AppUninstall.shared
     @State private var showsDrive = false
 
     var body: some View {
@@ -21,14 +23,17 @@ struct StoragePanel: View {
             summary
 
             PanelSeparator()
-            if disk.folderStack.isEmpty {
+            if uninstall.isShowing {
+                // Uninstall: what an app would take with it, asked first.
+                UninstallSection()
+            } else if disk.folderStack.isEmpty {
                 StorageList()
             } else {
                 // Look Inside: a folder's own contents, with the way back up.
                 LargeFilesSection()
             }
 
-            if disk.folderStack.isEmpty, let result = scan.result, !scan.scanning,
+            if !uninstall.isShowing, disk.folderStack.isEmpty, let result = scan.result, !scan.scanning,
                !result.fullAccess, !result.leftOut.isEmpty {
                 PanelSeparator()
                 StorageLeftOut(result: result,
@@ -37,6 +42,12 @@ struct StoragePanel: View {
 
             PanelSeparator()
             drive
+
+            if !uninstall.isShowing {
+                PanelSeparator()
+                PanelActionRow("Uninstall an App…") { uninstall.choose(model: model) }
+                    .tip("Removes an app with what it left on this Mac. Eddeh shows what goes first, and it all goes to the Trash.")
+            }
 
             PanelSeparator()
             PanelActionRow("Storage Settings…") {
@@ -48,7 +59,10 @@ struct StoragePanel: View {
             disk.panelOpened()
             scan.panelOpened()
         }
-        .onDisappear { disk.panelClosed() }
+        .onDisappear {
+            disk.panelClosed()
+            uninstall.close()
+        }
     }
 
     // MARK: The disk
@@ -399,6 +413,10 @@ private struct StorageItemRow: View {
                 }
                 Button("Copy Path") { StorageText.copy(path) }
             }
+            if let app = item.app, AppUninstall.canOffer(app) {
+                Divider()
+                Button("Uninstall \(item.name)…") { AppUninstall.shared.begin(app: app) }
+            }
         }
     }
 }
@@ -451,6 +469,15 @@ private struct StorageParts: View {
                     .foregroundColor(.secondary)
                     .padding(.leading, StorageLook.indent)
                     .padding(.vertical, 3)
+            }
+            if let app = item.app, AppUninstall.canOffer(app) {
+                HStack {
+                    SmallButton("Uninstall \(item.name)…", height: 20) { AppUninstall.shared.begin(app: app) }
+                        .tip("Shows what removing it takes, with what it left on this Mac. Nothing moves until you say so, and it all goes to the Trash.")
+                    Spacer(minLength: 0)
+                }
+                .padding(.leading, StorageLook.indent)
+                .padding(.top, 3)
             }
         }
         .padding(.bottom, 5)

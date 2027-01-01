@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paste from clipboard history into any text box on Mac | Eddeh</title>
+<meta name="description" content="Eddeh puts a small icon beside the text box you&#x27;re in, in any Mac app: your last copies sorted to fit it, voice typing, or a strong password. Free.">
+<link rel="canonical" href="https://eddeh.app/text-box-helper/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eddeh">
+<meta property="og:title" content="Paste from clipboard history into any text box on Mac | Eddeh">
+<meta property="og:description" content="Eddeh puts a small icon beside the text box you&#x27;re in, in any Mac app: your last copies sorted to fit it, voice typing, or a strong password. Free.">
+<meta property="og:url" content="https://eddeh.app/text-box-helper/">
+<meta property="og:image" content="https://eddeh.app/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script id="counterscale-script" data-site-id="eddeh" src="https://analytics.gapsinc.xyz/tracker.js" defer></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YEZ688CTXP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YEZ688CTXP');
+  // download_click: every click on a Download button. link_type "file" is
+  // the DMG itself (the download page's button and its table of releases),
+  // "download_page" a click through to eddeh.app/download/.
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var file = /\.dmg([?#]|$)/i.test(href);
+    if (!file && !/(^|\/)download\/?([?#]|$)/.test(href)) return;
+    gtag('event', 'download_click', {
+      button_location: a.getAttribute('data-dl') || 'other',
+      link_type: file ? 'file' : 'download_page',
+      file_name: file ? new URL(a.href, location.href).pathname.split('/').pop() : '(download page)',
+      app_version: a.getAttribute('data-v') || '0.2.5',
+      link_url: a.href,
+      transport_type: 'beacon'
+    });
+  }, true);
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Your clipboard, beside every text box", "description": "Eddeh puts a small icon beside the text box you're in, in any Mac app: your last copies sorted to fit it, voice typing, or a strong password. Free.", "dateModified": "2026-12-28", "mainEntityOfPage": "https://eddeh.app/text-box-helper/", "image": "https://eddeh.app/hero.jpg", "author": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}, "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I paste something I copied earlier on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Open a clipboard history: in Eddeh, ⌃⌥V, or click the icon beside the text box you're in for your last five copies."}}, {"@type": "Question", "name": "Does Eddeh read what I type?", "acceptedAnswer": {"@type": "Answer", "text": "No. It looks at the kind of box and where it is on screen, to place the icon and sort the list."}}, {"@type": "Question", "name": "Can I turn the icon off?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for one app by right-clicking the icon, or everywhere with the Text boxes switch in Eddeh's Enable tile."}}, {"@type": "Question", "name": "Is the strong password saved anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is pasted into the box and your clipboard is put back right after, so it isn't left in the clipboard history."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "Eddeh at text boxes", "item": "https://eddeh.app/text-box-helper/"}]}</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="Eddeh home">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" width="7" height="7" rx="1.8" fill="#33a6ff"/><rect y="9" width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" y="9" width="7" height="7" rx="1.8" fill="currentColor"/></svg>
+    Eddeh
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a class="by" href="https://gapslabs.co/">by gaps labs</a>
+    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.5</span></a>
+  </nav>
+</header>
+
+<main class="tool article">
+  <header>
+    <ol class="crumbs"><li><a href="../">Eddeh</a></li><li>Eddeh at text boxes</li></ol>
+    <h1>Your clipboard, beside every text box</h1>
+    <p class="lede">When you click into a text box in any app, Eddeh puts a small icon beside it. Click the icon for your last five copies, with what fits the box first: emails in an email box, links in a website box. Click one and it is pasted.</p>
+    <p class="lede">In a password box the icon offers a strong password instead, pasted without ever being left on your clipboard. And wherever you type, the list starts with <a href="../voice-typing/">Type with your voice</a>.</p>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="side-box">
+        <p class="side-label">In Eddeh</p><p class="side-name">Eddeh at text boxes</p><p class="side-card">A small icon beside the text box you&#x27;re typing in: your clipboard sorted to fit it, voice typing, or a strong password.</p>
+        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.5</span></a></p>
+        <p class="req">Free, always · macOS 13 or later, Apple silicon</p>
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <p class="side-label">On this page</p>
+        <ol>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#sorted-to-fit-the-box">Sorted to fit the box</a></li>
+        <li><a href="#plain-text-by-default">Plain text by default</a></li>
+        <li><a href="#strong-passwords-in-password-boxes">Strong passwords in password boxes</a></li>
+        <li><a href="#where-it-stays-out-of-the-way">Where it stays out of the way</a></li>
+        <li><a href="#permission">Permission</a></li>
+        <li><a href="#questions">Common questions</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <article class="body">
+    <h2 id="how-it-works">How it works</h2>
+    <ol><li>Click into a text box, in a browser, a chat app or a form.</li><li>A small Eddeh icon appears just outside the box, where it won&#x27;t cover the app&#x27;s own buttons.</li><li>Click the icon. A short list opens under the box.</li><li>Click an item to paste it. Esc, a click elsewhere or a scroll closes the list.</li></ol>
+    <h2 id="sorted-to-fit-the-box">Sorted to fit the box</h2>
+    <div class="table"><table><thead><tr><th>Box</th><th>What comes first</th></tr></thead><tbody><tr><td>Email</td><td>Email addresses you copied</td></tr><tr><td>Website or address</td><td>Links you copied</td></tr><tr><td>Message</td><td>Your newest copies, pictures and files included</td></tr><tr><td>Password</td><td>Only a strong password, with buttons to make a new one or copy it</td></tr><tr><td>Anything else</td><td>Your newest copies</td></tr></tbody></table></div>
+    <p>Each row shows the first line, the app it was copied from and how long ago. The list comes from Eddeh&#x27;s <a href="../clipboard-manager/">clipboard history</a>, so passwords and keys you copied are left out of it.</p>
+    <h2 id="plain-text-by-default">Plain text by default</h2>
+    <p>A click pastes plain text, so a copy from a web page doesn&#x27;t bring its fonts and colors into your email. Hold ⌥ while you click, or turn on Keep formatting for the next paste, to keep them.</p>
+    <h2 id="strong-passwords-in-password-boxes">Strong passwords in password boxes</h2>
+    <p>In a password box the list holds one strong password, made on your Mac with the same rules as Eddeh&#x27;s <a href="../password-generator/">password generator</a>. Click it to paste it, or make a new one first. Eddeh puts your clipboard back right after the paste, so the password is never left on the clipboard or in the history. Length and characters are set in Eddeh&#x27;s Password panel. After you send the form, your browser may offer to save it.</p>
+    <h2 id="where-it-stays-out-of-the-way">Where it stays out of the way</h2>
+    <ul><li>No icon in terminals and code editors, or in big document areas such as a page in Pages.</li><li>Right-click the icon and choose Don&#x27;t Show in this app to turn it off there.</li><li>Turn it off everywhere with the Text boxes switch in the Enable tile.</li><li>The icon never takes the focus: you keep typing where you were.</li></ul>
+    <h2 id="permission">Permission</h2>
+    <p>Eddeh needs Accessibility to see which text box you&#x27;re in. It reads only the box&#x27;s kind and place, not what you type.</p>
+
+    <h2 id="questions">Common questions</h2>
+    <div class="faq">
+      <div><h3>How do I paste something I copied earlier on a Mac?</h3><p>Open a clipboard history: in Eddeh, ⌃⌥V, or click the icon beside the text box you&#x27;re in for your last five copies.</p></div>
+      <div><h3>Does Eddeh read what I type?</h3><p>No. It looks at the kind of box and where it is on screen, to place the icon and sort the list.</p></div>
+      <div><h3>Can I turn the icon off?</h3><p>Yes, for one app by right-clicking the icon, or everywhere with the Text boxes switch in Eddeh&#x27;s Enable tile.</p></div>
+      <div><h3>Is the strong password saved anywhere?</h3><p>No. It is pasted into the box and your clipboard is put back right after, so it isn&#x27;t left in the clipboard history.</p></div>
+    </div>
+    </article>
+  </div>
+
+  <section class="keep">
+    <h2>Keep reading</h2>
+    <ul class="cards">
+      <li><a href="../clipboard-manager/"><b>Clipboard history</b><span>Everything you copied, searchable. Pin what you use often. Passwords and keys stay hidden.</span></a></li>
+      <li><a href="../password-generator/"><b>Password generator</b><span>A strong password or passphrase on your clipboard with one hotkey, cleared after a minute.</span></a></li>
+      <li><a href="../voice-typing/"><b>Type with your voice</b><span>Hold fn, speak, let go. Your words are typed where the cursor is. Recognized on your Mac.</span></a></li>
+      <li><a href="../clipboard-history-mac/"><b>Clipboard history on a Mac</b><span>See your clipboard history on a Mac: Spotlight&#x27;s history on macOS Tahoe (⌘Space, ⌘4), Show Clipboard on older Macs, and an app that keeps 30 days of it.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="../">eddeh.app</a>
+  <span>© 2026 gaps labs</span>
+</footer>
+
+</body>
+</html>

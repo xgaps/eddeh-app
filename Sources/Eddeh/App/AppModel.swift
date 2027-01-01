@@ -1,5 +1,6 @@
 import AppKit
 import SwiftUI
+import UniformTypeIdentifiers
 
 /// State the popover shows, and the actions its buttons and the hotkeys run.
 @MainActor
@@ -7,7 +8,11 @@ final class AppModel: ObservableObject {
     enum Route {
         case home, history, menuBar, clipboard, web, clock, activity, storage, battery, colors, awake, download, password, textActions
         case send
+        case convert
+        /// Files dragged onto the notch: Send or Convert (DropChooserPanel).
+        case drop
         case windows
+        case qr
         case permissions
         case about
 
@@ -75,6 +80,8 @@ final class AppModel: ObservableObject {
         // A view in a hidden window may not hear that it disappeared.
         send.panelClosed()
         WindowSnapper.shared.resetPick()
+        // The drop chooser is only for a drag that is going on.
+        if route == .drop { route = .home }
     }
 
     /// The panel stays open although another window has the focus: the
@@ -176,6 +183,61 @@ final class AppModel: ObservableObject {
         // Another device wants to send files: show its request.
         send.onIncoming = { [weak self] in self?.showSend() }
         send.isPanelVisible = { [weak self] in self?.popoverIsVisible == true && self?.route == .send }
+        FileConvert.shared.isPanelVisible = { [weak self] in self?.popoverIsVisible == true && self?.route == .convert }
+        FileConvert.shared.showPanel = { [weak self] in self?.showConvert() }
+    }
+
+    // MARK: Convert
+
+    /// Opens the panel on Convert, or turns to it.
+    func showConvert() {
+        closeEddehBar()
+        if popoverIsVisible { go(.convert) } else { route = .convert }
+        openPopover()
+    }
+
+    /// A capture in the Convert panel; a recording made into a GIF at once.
+    func convert(_ shot: Shot, gif: Bool = false) {
+        let convert = FileConvert.shared
+        guard convert.running == nil else { return showConvert() }
+        convert.add([history.url(for: shot)])
+        showConvert()
+        if gif && shot.isVideo {
+            // Only this recording, not what was in the list before.
+            let url = history.url(for: shot).standardizedFileURL.path
+            for file in convert.files where file.url.standardizedFileURL.path != url { convert.remove(file) }
+            convert.run(.gif(.medium))
+        }
+    }
+
+    /// Results handed to Send.
+    func sendConverted(_ urls: [URL]) {
+        guard !urls.isEmpty else { return }
+        send.add(urls)
+        go(.send)
+    }
+
+    /// The system's file chooser, for Convert. The panel stays open under it.
+    func chooseFilesToConvert() {
+        guard !holdsPanelOpen else { return }
+        activateForTyping()
+        holdsPanelOpen = true
+        let chooser = NSOpenPanel()
+        chooser.canChooseFiles = true
+        chooser.canChooseDirectories = true
+        chooser.allowsMultipleSelection = true
+        chooser.allowedContentTypes = [.image, .movie]
+        chooser.prompt = "Add"
+        chooser.message = "Choose pictures or videos"
+        chooser.level = NSWindow.Level(rawValue: NSWindow.Level.statusBar.rawValue + 1)
+        chooser.begin { [weak self] response in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.holdsPanelOpen = false
+                if response == .OK { FileConvert.shared.add(chooser.urls) }
+                if self.popoverIsVisible { self.openPopover() }
+            }
+        }
     }
 
     // MARK: Send
@@ -272,6 +334,8 @@ final class AppModel: ObservableObject {
         case .clipboardHistory:
             route = .clipboard
             openPopover()
+        case .cleanLink:
+            cleanClipboardLink()
         case .worldClock:
             route = .clock
             openPopover()
@@ -292,6 +356,8 @@ final class AppModel: ObservableObject {
             openPopover()
         case .sendFiles:
             showSend()
+        case .convert:
+            showConvert()
         case .windows:
             route = .windows
             openPopover()
@@ -308,6 +374,10 @@ final class AppModel: ObservableObject {
             // that listens until the next one.
             closePopover()
             Dictation.shared.toggle()
+        case .qr:
+            showQR()
+        case .keyboardLock:
+            startKeyboardLock()
         case .textBoxes:
             let helper = TextBoxHelper.shared
             helper.isOn.toggle()
@@ -360,6 +430,7 @@ final class AppModel: ObservableObject {
         switch id {
         case .passwordGenerator: copyNewPassword()
         case .captureScreen: startCapture(.screen)
+        case .qr: scanQR()
         default: perform(id)
         }
     }
@@ -501,6 +572,23 @@ final class AppModel: ObservableObject {
     }
 
     /// Opens the screen ruler over every screen (⌃⌥R closes it again).
+    /// Clean keys: the keyboard locked for a minute, the screens dark with
+    /// Unlock (KeyboardLock). The tap needs Accessibility.
+    func startKeyboardLock(seconds: TimeInterval = KeyboardLock.standard) {
+        let lock = KeyboardLock.shared
+        guard !lock.isLocked else { return }
+        guard needs([.accessibility], reason: "Eddeh needs your OK to hold back key presses while you clean the keyboard.")
+        else { return }
+        closePopover()
+        Task { @MainActor in
+            // Let the popover fade out first.
+            try? await Task.sleep(nanoseconds: 180_000_000)
+            if !lock.lock(for: seconds) {
+                HUD.shared.show("Couldn't lock the keyboard", symbol: "exclamationmark.triangle")
+            }
+        }
+    }
+
     func startRuler() {
         guard !ScreenRuler.isOpen else { return ScreenRuler.toggle() }
         closePopover()

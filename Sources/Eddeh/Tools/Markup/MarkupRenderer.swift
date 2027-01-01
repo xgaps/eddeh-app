@@ -167,7 +167,7 @@ enum MarkupRenderer {
 
     // MARK: Pictures
 
-    private static func bitmap(width: Int, height: Int, like image: CGImage) -> CGContext? {
+    static func bitmap(width: Int, height: Int, like image: CGImage) -> CGContext? {
         let info = CGImageAlphaInfo.premultipliedLast.rawValue
         // The capture's own color space (the screen's), when a bitmap can
         // be made in it; sRGB else.
@@ -203,23 +203,33 @@ enum MarkupRenderer {
         return ctx.makeImage()
     }
 
-    /// The picture with everything drawn on it, cut to the crop: what
-    /// Copy, Save and the pin give.
+    /// The picture with everything drawn on it, cut to the crop, and on
+    /// its background if it has one (MarkupBackdrop): what Copy, Save and
+    /// the pin give.
     static func flatten(_ session: MarkupSession) -> CGImage? {
         let full = session.bounds
         let area = (session.crop ?? full).intersection(full).integral
-        guard area.width >= 1, area.height >= 1,
-              let ctx = bitmap(width: Int(area.width), height: Int(area.height), like: session.image)
+        guard area.width >= 1, area.height >= 1 else { return nil }
+        if let backdrop = session.backdrop {
+            return MarkupBackdropRenderer.flatten(session, area: area, backdrop: backdrop)
+        }
+        guard let ctx = bitmap(width: Int(area.width), height: Int(area.height), like: session.image)
         else { return nil }
         // y down, with the crop's corner at the origin.
         ctx.translateBy(x: 0, y: area.height)
         ctx.scaleBy(x: 1, y: -1)
         ctx.translateBy(x: -area.minX, y: -area.minY)
-        drawImage(session.image, in: full, ctx)
+        drawMarked(session, in: ctx)
+        return ctx.makeImage()
+    }
+
+    /// The whole picture and every shape on it, its top left at the
+    /// context's origin (y down).
+    static func drawMarked(_ session: MarkupSession, in ctx: CGContext) {
+        drawImage(session.image, in: session.bounds, ctx)
         for shape in session.shapes {
             draw(shape, in: ctx, session: session)
         }
-        return ctx.makeImage()
     }
 
     /// A PNG that says how many pixels make a point, as macOS's own

@@ -119,6 +119,36 @@ final class StorageScan: ObservableObject {
         partial = nil
     }
 
+    // MARK: After an uninstall
+
+    /// Takes the row of an app that went to the Trash out of the last
+    /// result, and its size out of the totals. Returns the result before,
+    /// for Undo. What the app left unticked shows again with the next scan.
+    func forget(app: String) -> StorageResult? {
+        guard !isSample, let before = result, before.items.contains(where: { $0.app == app }) else { return nil }
+        let gone = before.items.filter { $0.app == app }
+        let bytes = gone.reduce(Int64(0)) { $0 + $1.bytes }
+        let safe = gone.reduce(Int64(0)) { $0 + $1.safe }
+        let after = StorageResult(date: before.date, fullAccess: before.fullAccess, folders: before.folders,
+                                  leftOut: before.leftOut, containersLeftOut: before.containersLeftOut,
+                                  files: before.files, denied: before.denied, seconds: before.seconds,
+                                  units: before.units, counted: max(before.counted - bytes, 0),
+                                  safe: max(before.safe - safe, 0), clones: before.clones,
+                                  items: before.items.filter { $0.app != app },
+                                  volumes: before.volumes, snapshots: before.snapshots)
+        if openItem.map({ id in gone.contains { $0.id == id } }) == true { openItem = nil }
+        result = after
+        Self.save(after)
+        return before
+    }
+
+    /// Undo of an uninstall: the result as it was.
+    func putBack(_ before: StorageResult) {
+        guard !isSample, !scanning else { return }
+        result = before
+        Self.save(before)
+    }
+
     // MARK: The bar
 
     /// Free space as Finder says it, what macOS could free of it, and

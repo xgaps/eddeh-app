@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annotate a screenshot on Mac: arrows, text, blur, crop | Eddeh</title>
+<meta name="description" content="Mark up a Mac screenshot right after you take it: arrows, boxes, circles, a pen, text, highlight, blur and crop, then copy, save or pin it. Free.">
+<link rel="canonical" href="https://eddeh.app/annotate-screenshot-mac/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eddeh">
+<meta property="og:title" content="Annotate a screenshot on Mac: arrows, text, blur, crop | Eddeh">
+<meta property="og:description" content="Mark up a Mac screenshot right after you take it: arrows, boxes, circles, a pen, text, highlight, blur and crop, then copy, save or pin it. Free.">
+<meta property="og:url" content="https://eddeh.app/annotate-screenshot-mac/">
+<meta property="og:image" content="https://eddeh.app/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script id="counterscale-script" data-site-id="eddeh" src="https://analytics.gapsinc.xyz/tracker.js" defer></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YEZ688CTXP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YEZ688CTXP');
+  // download_click: every click on a Download button. link_type "file" is
+  // the DMG itself (the download page's button and its table of releases),
+  // "download_page" a click through to eddeh.app/download/.
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var file = /\.dmg([?#]|$)/i.test(href);
+    if (!file && !/(^|\/)download\/?([?#]|$)/.test(href)) return;
+    gtag('event', 'download_click', {
+      button_location: a.getAttribute('data-dl') || 'other',
+      link_type: file ? 'file' : 'download_page',
+      file_name: file ? new URL(a.href, location.href).pathname.split('/').pop() : '(download page)',
+      app_version: a.getAttribute('data-v') || '0.2.5',
+      link_url: a.href,
+      transport_type: 'beacon'
+    });
+  }, true);
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Mark up a screenshot on your Mac", "description": "Mark up a Mac screenshot right after you take it: arrows, boxes, circles, a pen, text, highlight, blur and crop, then copy, save or pin it. Free.", "dateModified": "2027-01-01", "mainEntityOfPage": "https://eddeh.app/annotate-screenshot-mac/", "image": "https://eddeh.app/img/markup.png", "author": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}, "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I annotate a screenshot on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "With macOS, click the thumbnail after ⌘⇧4 to open Markup. With Eddeh, take a capture with ⌃⌥A and click its confirmation: arrows, text, blur and crop are on one bar."}}, {"@type": "Question", "name": "How do I blur part of a screenshot on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Open the capture in Eddeh's markup, choose Blur (B) and drag over the part to hide. Copy, and the blurred picture is on the clipboard."}}, {"@type": "Question", "name": "Does marking up change the original screenshot?", "acceptedAnswer": {"@type": "Answer", "text": "No. Eddeh adds the marked-up picture as a new capture and keeps the original."}}, {"@type": "Question", "name": "How do I add a background and a shadow to a screenshot on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Open the capture in Eddeh's markup and click Background (G). Pick a color or your desktop picture, set the padding and shadow, and copy it."}}, {"@type": "Question", "name": "Can I keep a screenshot floating on top of other windows?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Click Keep on screen in the markup bar, and the picture stays above other windows until you close it."}}, {"@type": "Question", "name": "Can I mark up a picture that wasn't taken with Eddeh?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. Markup opens Eddeh's own captures. For other pictures, use Markup in Preview."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "Screenshot markup", "item": "https://eddeh.app/annotate-screenshot-mac/"}]}</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="Eddeh home">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" width="7" height="7" rx="1.8" fill="#33a6ff"/><rect y="9" width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" y="9" width="7" height="7" rx="1.8" fill="currentColor"/></svg>
+    Eddeh
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a class="by" href="https://gapslabs.co/">by gaps labs</a>
+    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.5</span></a>
+  </nav>
+</header>
+
+<main class="tool article">
+  <header>
+    <ol class="crumbs"><li><a href="../">Eddeh</a></li><li>Screenshot markup</li></ol>
+    <h1>Mark up a screenshot on your Mac</h1>
+    <p class="lede">Take a screenshot with Eddeh and its confirmation says &quot;Copied · click to mark up&quot;. Click it, and the capture opens with one bar of tools under it: arrow, box, circle, pen, text, highlighter, blur and crop. Draw, press Return, and the marked-up picture is on your clipboard.</p>
+    <p class="lede">Your capture itself is never changed. The marked-up picture is added to the capture history as a new one, so you can always go back to the original.</p>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="side-box">
+        <p class="side-label">In Eddeh</p><p class="side-name">Screenshot markup</p><p class="side-card">Click a capture to mark it up: arrows, boxes, circles, a pen, text, a highlighter, blur and crop. Put it on a background with a shadow, then copy it.</p>
+        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.5</span></a></p>
+        <p class="req">Free, always · macOS 13 or later, Apple silicon</p>
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <p class="side-label">On this page</p>
+        <ol>
+        <li><a href="#how-to-mark-up-a-screenshot">How to mark up a screenshot</a></li>
+        <li><a href="#the-tools-and-their-keys">The tools and their keys</a></li>
+        <li><a href="#blur-that-can-t-be-undone">Blur that can&#x27;t be undone</a></li>
+        <li><a href="#put-it-on-a-background">Put it on a background</a></li>
+        <li><a href="#keep-a-picture-on-the-screen">Keep a picture on the screen</a></li>
+        <li><a href="#where-the-result-goes">Where the result goes</a></li>
+        <li><a href="#compared-with-macos-s-markup">Compared with macOS&#x27;s Markup</a></li>
+        <li><a href="#questions">Common questions</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <article class="body">
+    <h2 id="how-to-mark-up-a-screenshot">How to mark up a screenshot</h2>
+    <ol><li>Take a capture with ⌃⌥A (an area), ⌃⌥W (a window) or ⌃⌥F (the screen).</li><li>Click the confirmation at the top of the screen while it says &quot;Copied · click to mark up&quot;. It stays while your pointer is on it.</li><li>Pick a tool on the bar and drag on the picture.</li><li>Click Copy or press Return. The picture with your marks is on the clipboard, ready to paste.</li></ol>
+    <figure class="shot-app"><img src="../img/markup.png" alt="Eddeh&#x27;s markup editor on a sample page, with an arrow, a circle, a pen line, a highlight, text and a blurred box, and the bar of tools under it" width="800" height="508" loading="lazy"><figcaption>A sample page marked up with every tool. The bar holds the tools, six colors, three sizes, undo, keep on screen, save and copy.</figcaption></figure>
+    <p>Markup never opens by itself: it only opens when you click. To mark up an older capture, open the capture history (⌃⌥H) and choose Mark Up on its picture, by its button or with a right-click.</p>
+    <h2 id="the-tools-and-their-keys">The tools and their keys</h2>
+    <div class="table"><table><thead><tr><th>Tool</th><th>Key</th><th>For</th></tr></thead><tbody><tr><td>Arrow</td><td>A</td><td>Pointing at one thing</td></tr><tr><td>Box</td><td>R</td><td>Framing an area</td></tr><tr><td>Circle</td><td>O</td><td>Ringing a number or a word. Hold Shift for a round one.</td></tr><tr><td>Pen</td><td>P</td><td>Free lines. Hold Shift for a straight one.</td></tr><tr><td>Text</td><td>T</td><td>A note. Click where it goes and type.</td></tr><tr><td>Highlighter</td><td>H</td><td>Marking a line. Black text stays black under it.</td></tr><tr><td>Blur</td><td>B</td><td>Hiding a name, an email or a number</td></tr><tr><td>Crop</td><td>C</td><td>Keeping only part of the picture</td></tr></tbody></table></div>
+    <p>Six colors (red, yellow, green, blue, white and black) and three sizes are on the bar. Eddeh remembers the last tool, color and size you used.</p>
+    <div class="table"><table><thead><tr><th>Key</th><th>Does</th></tr></thead><tbody><tr><td>Return or ⌘C</td><td>Copies the picture and closes</td></tr><tr><td>⌘S</td><td>Saves it where you choose</td></tr><tr><td>⌘Z or Delete</td><td>Undoes the last mark</td></tr><tr><td>⇧⌘Z</td><td>Redoes</td></tr><tr><td>G</td><td>Puts the capture on a background, or takes it off</td></tr><tr><td>Esc or ⌘W</td><td>Closes without copying</td></tr></tbody></table></div>
+    <h2 id="blur-that-can-t-be-undone">Blur that can&#x27;t be undone</h2>
+    <p>The blur tool shrinks the area and enlarges it again, so what was under it can&#x27;t be read back from the picture you share. Use it on names, emails, account numbers and faces before you paste a screenshot into a chat or a bug report.</p>
+    <h2 id="put-it-on-a-background">Put it on a background</h2>
+    <p>A plain screenshot of a window looks cut out. Click Background on the bar, after Crop, or press G, and the capture sits on a background with space around it, a soft shadow and round corners, ready for a slide, a post or a README.</p>
+    <div class="table"><table><thead><tr><th>Choice</th><th>Options</th></tr></thead><tbody><tr><td>Background</td><td>Your desktop picture, blurred; Sky, Dusk, Mint, Sand, Graphite or Light; or Clear, a see-through PNG with only the shadow</td></tr><tr><td>Padding</td><td>A slider from none to wide</td></tr><tr><td>Shadow</td><td>A slider from none to deep</td></tr><tr><td>Corners</td><td>Round, like a Mac window, or square</td></tr><tr><td>Shape</td><td>Auto, 16:9, 4:3 or 1:1, so it fits a slide or a post</td></tr></tbody></table></div>
+    <p>Every capture opens without a background; Eddeh only remembers the one you picked last, so G puts it back. Your marks and a crop are kept, and the background goes around what you cropped. Keep on screen pins the picture with its background.</p>
+    <h2 id="keep-a-picture-on-the-screen">Keep a picture on the screen</h2>
+    <p>Keep on screen, the pin on the bar, leaves the picture floating above your other windows and on every Space, without the bar. Drag it to move it. Right-click it to copy it, mark it up again, show it in the Finder or close it. It&#x27;s handy for keeping a reference in view while you work in another app. Pinned pictures close when Eddeh quits.</p>
+    <h2 id="where-the-result-goes">Where the result goes</h2>
+    <ul><li>Copy puts it on the clipboard and closes.</li><li>Save opens the save panel, with the capture&#x27;s name and &quot;marked up&quot;.</li><li>Either way, the marked-up picture joins the capture history, and the original stays as it was.</li><li>With nothing drawn or cropped, the result is simply the capture.</li></ul>
+    <p>Very long captures, such as a <a href="../full-page-screenshot/">whole web page</a>, are too tall to mark up.</p>
+    <h2 id="compared-with-macos-s-markup">Compared with macOS&#x27;s Markup</h2>
+    <p>macOS opens Markup when you click the thumbnail after ⌘⇧4. It has shapes, text and a signature tool, but no blur or highlighter, and the result is saved as a file. Eddeh&#x27;s markup copies straight to the clipboard, blurs, and keeps every version in the history. To draw on the live screen instead of a picture, use <a href="../draw-on-screen-mac/">Draw on the screen</a>.</p>
+
+    <h2 id="questions">Common questions</h2>
+    <div class="faq">
+      <div><h3>How do I annotate a screenshot on a Mac?</h3><p>With macOS, click the thumbnail after ⌘⇧4 to open Markup. With Eddeh, take a capture with ⌃⌥A and click its confirmation: arrows, text, blur and crop are on one bar.</p></div>
+      <div><h3>How do I blur part of a screenshot on a Mac?</h3><p>Open the capture in Eddeh&#x27;s markup, choose Blur (B) and drag over the part to hide. Copy, and the blurred picture is on the clipboard.</p></div>
+      <div><h3>Does marking up change the original screenshot?</h3><p>No. Eddeh adds the marked-up picture as a new capture and keeps the original.</p></div>
+      <div><h3>How do I add a background and a shadow to a screenshot on a Mac?</h3><p>Open the capture in Eddeh&#x27;s markup and click Background (G). Pick a color or your desktop picture, set the padding and shadow, and copy it.</p></div>
+      <div><h3>Can I keep a screenshot floating on top of other windows?</h3><p>Yes. Click Keep on screen in the markup bar, and the picture stays above other windows until you close it.</p></div>
+      <div><h3>Can I mark up a picture that wasn&#x27;t taken with Eddeh?</h3><p>Not yet. Markup opens Eddeh&#x27;s own captures. For other pictures, use Markup in Preview.</p></div>
+    </div>
+    </article>
+  </div>
+
+  <section class="keep">
+    <h2>Keep reading</h2>
+    <ul class="cards">
+      <li><a href="../screenshot-app/"><b>Screenshots</b><span>Capture an area, a window or the whole screen. Every shot is copied and kept in a history.</span></a></li>
+      <li><a href="../draw-on-screen-mac/"><b>Draw on the screen</b><span>Draw on the live screen with a pen, arrows, boxes and text, over any app and every screen, while you present.</span></a></li>
+      <li><a href="../how-to-screenshot-on-mac/"><b>How to screenshot on a Mac</b><span>Every way to take a screenshot on a Mac: ⌘⇧3, ⌘⇧4, ⌘⇧5, a window, the clipboard, where files go, how to change the format, and what to add for more.</span></a></li>
+      <li><a href="../snipping-tool-for-mac/"><b>Snipping Tool for Mac</b><span>There is no Snipping Tool on a Mac, but every Snipping Tool habit has a Mac shortcut. Here is the Mac version of Win+Shift+S, delays, markup and history.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="../">eddeh.app</a>
+  <span>© 2026 gaps labs</span>
+</footer>
+
+</body>
+</html>

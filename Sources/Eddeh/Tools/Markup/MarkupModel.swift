@@ -185,6 +185,21 @@ final class MarkupSession: ObservableObject {
         }
     }
 
+    /// The background the picture stands on (MarkupBackdrop), nil for
+    /// none. Every editor opens without one. Not part of undo: None takes
+    /// it away.
+    @Published var backdrop: MarkupBackdrop? = nil {
+        didSet {
+            guard backdrop != oldValue else { return }
+            backdrop?.save()
+            onLayout()
+            onChange()
+        }
+    }
+    /// The editor lays its window out again on this (a background changes
+    /// the picture's size).
+    var onLayout: () -> Void = {}
+
     @Published private(set) var shapes: [MarkupShape] = []
     /// What is kept of the picture, in its pixels; nil keeps all of it.
     @Published private(set) var crop: CGRect?
@@ -273,8 +288,9 @@ final class MarkupSession: ObservableObject {
     }
 
     var bounds: CGRect { CGRect(origin: .zero, size: size) }
-    /// Something was drawn or cut: the result is no longer the capture.
-    var isChanged: Bool { !shapes.isEmpty || crop != nil }
+    /// Something was drawn, cut or put on a background: the result is no
+    /// longer the capture.
+    var isChanged: Bool { !shapes.isEmpty || crop != nil || backdrop != nil }
 
     /// The picture with its detail taken out, for the blur: made once,
     /// when a blur is first drawn.

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove tracking from links on Mac (utm, fbclid, si) | Eddeh</title>
+<meta name="description" content="Press ⌃⌥L to take utm_ tags, fbclid, gclid, YouTube&#x27;s si and other tracking out of the link you copied, and open Google and Facebook redirects. Free.">
+<link rel="canonical" href="https://eddeh.app/remove-tracking-from-links/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eddeh">
+<meta property="og:title" content="Remove tracking from links on Mac (utm, fbclid, si) | Eddeh">
+<meta property="og:description" content="Press ⌃⌥L to take utm_ tags, fbclid, gclid, YouTube&#x27;s si and other tracking out of the link you copied, and open Google and Facebook redirects. Free.">
+<meta property="og:url" content="https://eddeh.app/remove-tracking-from-links/">
+<meta property="og:image" content="https://eddeh.app/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script id="counterscale-script" data-site-id="eddeh" src="https://analytics.gapsinc.xyz/tracker.js" defer></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YEZ688CTXP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YEZ688CTXP');
+  // download_click: every click on a Download button. link_type "file" is
+  // the DMG itself (the download page's button and its table of releases),
+  // "download_page" a click through to eddeh.app/download/.
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var file = /\.dmg([?#]|$)/i.test(href);
+    if (!file && !/(^|\/)download\/?([?#]|$)/.test(href)) return;
+    gtag('event', 'download_click', {
+      button_location: a.getAttribute('data-dl') || 'other',
+      link_type: file ? 'file' : 'download_page',
+      file_name: file ? new URL(a.href, location.href).pathname.split('/').pop() : '(download page)',
+      app_version: a.getAttribute('data-v') || '0.2.5',
+      link_url: a.href,
+      transport_type: 'beacon'
+    });
+  }, true);
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Remove the tracking from a link you copied", "description": "Press ⌃⌥L to take utm_ tags, fbclid, gclid, YouTube's si and other tracking out of the link you copied, and open Google and Facebook redirects. Free.", "dateModified": "2027-01-01", "mainEntityOfPage": "https://eddeh.app/remove-tracking-from-links/", "image": "https://eddeh.app/hero.jpg", "author": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}, "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I remove tracking from a link?", "acceptedAnswer": {"@type": "Answer", "text": "Delete everything after the ? that starts with utm_, fbclid or gclid. Or copy the link and press ⌃⌥L in Eddeh, which knows each site's tracking parts."}}, {"@type": "Question", "name": "What is utm_source in a link?", "acceptedAnswer": {"@type": "Answer", "text": "A campaign tag that tells the site where the visit came from, such as a newsletter. The page opens the same without it."}}, {"@type": "Question", "name": "What is si= in a YouTube or Spotify link?", "acceptedAnswer": {"@type": "Answer", "text": "A sharing ID that ties the link to the person who shared it. Removing it doesn't change the video or song."}}, {"@type": "Question", "name": "Will a clean link still work?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Only the parts used for tracking go; the parts that pick the page, such as a video's v= or a product number, stay."}}, {"@type": "Question", "name": "Does Eddeh clean every link I copy?", "acceptedAnswer": {"@type": "Answer", "text": "No, only when you press ⌃⌥L or choose Clean Link in the clipboard history."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "Clean link", "item": "https://eddeh.app/remove-tracking-from-links/"}]}</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="Eddeh home">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" width="7" height="7" rx="1.8" fill="#33a6ff"/><rect y="9" width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" y="9" width="7" height="7" rx="1.8" fill="currentColor"/></svg>
+    Eddeh
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a class="by" href="https://gapslabs.co/">by gaps labs</a>
+    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.5</span></a>
+  </nav>
+</header>
+
+<main class="tool article">
+  <header>
+    <ol class="crumbs"><li><a href="../">Eddeh</a></li><li>Clean link</li></ol>
+    <h1>Remove the tracking from a link you copied</h1>
+    <p class="lede">Links you copy carry extra parts that tell a site where you came from: ?utm_source=newsletter, &amp;fbclid=…, YouTube&#x27;s ?si=…, Amazon&#x27;s /ref=…. They make a link long, and when you share it they tell the site who shared it with whom.</p>
+    <p class="lede">Copy the link, press ⌃⌥L, and Eddeh puts the clean link back on the clipboard. Paste as usual. Only the tracking goes: the page the link opens stays the same.</p>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="side-box">
+        <p class="side-label">In Eddeh</p><p class="side-name">Clean link</p><p class="keys"><kbd>⌃⌥L</kbd></p><p class="side-card">Take the tracking parts out of a link you copied, such as utm_source and fbclid, before you share it.</p>
+        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.5</span></a></p>
+        <p class="req">Free, always · macOS 13 or later, Apple silicon</p>
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <p class="side-label">On this page</p>
+        <ol>
+        <li><a href="#how-to-clean-a-link">How to clean a link</a></li>
+        <li><a href="#for-example">For example</a></li>
+        <li><a href="#what-it-takes-out">What it takes out</a></li>
+        <li><a href="#from-the-clipboard-history">From the clipboard history</a></li>
+        <li><a href="#only-when-you-ask">Only when you ask</a></li>
+        <li><a href="#questions">Common questions</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <article class="body">
+    <h2 id="how-to-clean-a-link">How to clean a link</h2>
+    <ol><li>Copy a link, or some text with links in it.</li><li>Press ⌃⌥L, or click Clean link in the Tools tile of Eddeh&#x27;s panel.</li><li>The confirmation says what happened, such as &quot;Link cleaned · 3 tracking parts removed&quot; or &quot;This link has no tracking&quot;.</li><li>Paste. The clean link is what you get.</li></ol>
+    <p>Every link in the copied text is cleaned, and so is the formatted copy, so a link pasted into Mail or Notes as rich text is clean too.</p>
+    <h2 id="for-example">For example</h2>
+    <div class="table"><table><thead><tr><th>Copied</th><th>Clean</th></tr></thead><tbody><tr><td>example.com/article?utm_source=newsletter&amp;utm_medium=email&amp;id=42</td><td>example.com/article?id=42</td></tr><tr><td>youtube.com/watch?v=dQw4w9WgXcQ&amp;si=AbC123xyz</td><td>youtube.com/watch?v=dQw4w9WgXcQ</td></tr><tr><td>amazon.com/Some-Book/dp/0123456789/ref=sr_1_1?qid=17000&amp;sr=8-1</td><td>amazon.com/Some-Book/dp/0123456789</td></tr><tr><td>google.com/url?q=https://example.com/page&amp;sa=D&amp;ust=…</td><td>example.com/page</td></tr></tbody></table></div>
+    <h2 id="what-it-takes-out">What it takes out</h2>
+    <ul><li>Campaign tags on every site: utm_source, utm_medium, utm_campaign and the rest of utm_.</li><li>Click IDs from ads and social apps: fbclid, gclid, msclkid, ttclid, igshid, mibextid and others.</li><li>Newsletter tags such as mc_cid and _hsenc.</li><li>Each site&#x27;s own sharing tags: YouTube&#x27;s si and feature, Spotify&#x27;s si, X&#x27;s s and t, Amazon&#x27;s ref and qid, and parts from eBay, Etsy, TikTok, LinkedIn, Reddit, Facebook, AliExpress and Google and Bing searches.</li></ul>
+    <p>Names that mean something real on other sites, such as ref, source or t, are only taken out on the sites where they are known to be tracking. Everything else in the link stays as it was, in the same order.</p>
+    <h3>Redirects opened</h3>
+    <p>Some links don&#x27;t go to the page at all, but to a redirect that records the click first: links from Google results, Facebook and Instagram, YouTube descriptions, Outlook&#x27;s safe links, LinkedIn, Slack and DuckDuckGo. Eddeh replaces them with the address they lead to.</p>
+    <h2 id="from-the-clipboard-history">From the clipboard history</h2>
+    <p>In <a href="../clipboard-manager/">Clipboard history</a> (⌃⌥V), right-click an item with tracking for Paste Clean Link or Copy Clean Link. The item itself becomes the clean link, so the tracked copy doesn&#x27;t stay in your history. After ⌃⌥L the history keeps only the clean copy too.</p>
+    <h2 id="only-when-you-ask">Only when you ask</h2>
+    <p>Eddeh never changes what you copy by itself. A link is cleaned only when you press ⌃⌥L or choose Clean Link. Passwords and other items marked concealed, and copied files, are never touched. It all runs on your Mac, with nothing sent anywhere.</p>
+
+    <h2 id="questions">Common questions</h2>
+    <div class="faq">
+      <div><h3>How do I remove tracking from a link?</h3><p>Delete everything after the ? that starts with utm_, fbclid or gclid. Or copy the link and press ⌃⌥L in Eddeh, which knows each site&#x27;s tracking parts.</p></div>
+      <div><h3>What is utm_source in a link?</h3><p>A campaign tag that tells the site where the visit came from, such as a newsletter. The page opens the same without it.</p></div>
+      <div><h3>What is si= in a YouTube or Spotify link?</h3><p>A sharing ID that ties the link to the person who shared it. Removing it doesn&#x27;t change the video or song.</p></div>
+      <div><h3>Will a clean link still work?</h3><p>Yes. Only the parts used for tracking go; the parts that pick the page, such as a video&#x27;s v= or a product number, stay.</p></div>
+      <div><h3>Does Eddeh clean every link I copy?</h3><p>No, only when you press ⌃⌥L or choose Clean Link in the clipboard history.</p></div>
+    </div>
+    </article>
+  </div>
+
+  <section class="keep">
+    <h2>Keep reading</h2>
+    <ul class="cards">
+      <li><a href="../clipboard-manager/"><b>Clipboard history</b><span>Everything you copied, searchable. Pin what you use often. Passwords and keys stay hidden.</span></a></li>
+      <li><a href="../clipboard-history-mac/"><b>Clipboard history on a Mac</b><span>See your clipboard history on a Mac: Spotlight&#x27;s history on macOS Tahoe (⌘Space, ⌘4), Show Clipboard on older Macs, and an app that keeps 30 days of it.</span></a></li>
+      <li><a href="../qr-code-scanner-mac/"><b>QR codes</b><span>Read a QR code on your screen with one key, or make one from a link, some text or your Wi-Fi.</span></a></li>
+      <li><a href="../send-files/"><b>Send files</b><span>Send files to any phone or computer on your network. They scan a code and download; no app needed.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="../">eddeh.app</a>
+  <span>© 2026 gaps labs</span>
+</footer>
+
+</body>
+</html>

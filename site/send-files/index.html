@@ -40,13 +40,13 @@
       button_location: a.getAttribute('data-dl') || 'other',
       link_type: file ? 'file' : 'download_page',
       file_name: file ? new URL(a.href, location.href).pathname.split('/').pop() : '(download page)',
-      app_version: a.getAttribute('data-v') || '0.2.4',
+      app_version: a.getAttribute('data-v') || '0.2.5',
       link_url: a.href,
       transport_type: 'beacon'
     });
   }, true);
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Send files from your Mac to any phone or computer", "description": "Send files from your Mac to an Android phone, an iPhone or a Windows PC on the same Wi-Fi: they scan a QR code and see the files in a browser. No app, no cloud.", "dateModified": "2026-12-25", "mainEntityOfPage": "https://eddeh.app/send-files/", "image": "https://eddeh.app/img/send.png", "author": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}, "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Send files from your Mac to any phone or computer", "description": "Send files from your Mac to an Android phone, an iPhone or a Windows PC on the same Wi-Fi: they scan a QR code and see the files in a browser. No app, no cloud.", "dateModified": "2027-01-01", "mainEntityOfPage": "https://eddeh.app/send-files/", "image": "https://eddeh.app/img/send.png", "author": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}, "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I send files from a Mac to an Android phone?", "acceptedAnswer": {"@type": "Answer", "text": "Put both on the same Wi-Fi. In Eddeh press ⌃⌥S, add the files and click Show QR Code, then scan the code with the phone's camera. The files open in the phone's browser."}}, {"@type": "Question", "name": "Does the other device need an app?", "acceptedAnswer": {"@type": "Answer", "text": "No. The QR link opens in any browser. To send files back to the Mac, the other device needs Eddeh or LocalSend, since Eddeh uses the open LocalSend protocol."}}, {"@type": "Question", "name": "Do my files go through the internet?", "acceptedAnswer": {"@type": "Answer", "text": "No. They go from your Mac to the other device over your own network."}}, {"@type": "Question", "name": "Is there an AirDrop for Windows or Android?", "acceptedAnswer": {"@type": "Answer", "text": "AirDrop reaches Apple devices and some newer Android phones. For everything else, a link on your own network does the same job: Eddeh's Send gives you one as a QR code."}}, {"@type": "Question", "name": "How large can a file be?", "acceptedAnswer": {"@type": "Answer", "text": "There is no set limit. The file is sent straight from your Mac, at the speed of your own network."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "Send files", "item": "https://eddeh.app/send-files/"}]}</script>
 </head>
@@ -59,7 +59,7 @@
   </a>
   <nav class="nav" aria-label="Site">
     <a class="by" href="https://gapslabs.co/">by gaps labs</a>
-    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.4</span></a>
+    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.5</span></a>
   </nav>
 </header>
 
@@ -75,7 +75,7 @@
     <aside class="side">
       <div class="side-box">
         <p class="side-label">In Eddeh</p><p class="side-name">Send files</p><p class="keys"><kbd>⌃⌥S</kbd></p><p class="side-card">Send files to any phone or computer on your network. They scan a code and download; no app needed.</p>
-        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.4</span></a></p>
+        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.5</span></a></p>
         <p class="req">Free, always · macOS 13 or later, Apple silicon</p>
       </div>
       <nav class="toc" aria-label="On this page">
@@ -94,9 +94,9 @@
 
     <article class="body">
     <h2 id="how-to-send-files">How to send files</h2>
-    <ol><li>Press ⌃⌥S, or rest the pointer on the Tools tile of Eddeh&#x27;s panel and click Send.</li><li>Add files: drop them on the panel or click Choose Files. Files you copied in the Finder can be added with one click. A folder adds everything inside it.</li><li>Click Show QR Code.</li><li>On the phone, open the camera and point it at the code. On a computer, type the address shown beside the code into a browser.</li></ol>
+    <ol><li>Press ⌃⌥S, or click Send in the Tools tile of Eddeh&#x27;s panel.</li><li>Add files: drop them on the panel or click Choose Files. Files you copied in the Finder can be added with one click. A folder adds everything inside it.</li><li>Click Show QR Code.</li><li>On the phone, open the camera and point it at the code. On a computer, type the address shown beside the code into a browser.</li></ol>
     <figure class="shot-app"><img src="../img/send.png" alt="Eddeh&#x27;s Send panel with five files, a QR code and the link&#x27;s address" width="500" height="481" loading="lazy"><figcaption>The files, the code to scan, and the same link as an address.</figcaption></figure>
-    <p>On a MacBook with a notch you can also drag files from the Finder onto the notch: the panel opens on Send, and dropping them there adds them.</p>
+    <p>On a MacBook with a notch you can also drag files from the Finder onto the notch: two drop places open, Send and <a href="../compress-images-videos-mac/">Convert</a>. Drop them on Send, or on the notch itself, and they are added.</p>
     <h2 id="what-the-other-person-sees">What the other person sees</h2>
     <p>A page that shows the files before anything is downloaded. Up to four files come as large cards; more come as a grid.</p>
     <ul><li>Photos show as photos. On an iPhone, hold a photo to save it to Photos.</li><li>Videos and sound play in the browser, when it is a format the browser knows.</li><li>Documents show their first page, and text files their first lines.</li><li>Every file has a Download button. A tap on a file opens it large, and a swipe goes to the next one.</li></ul>
@@ -128,7 +128,7 @@
   <section class="keep">
     <h2>Keep reading</h2>
     <ul class="cards">
-      <li><a href="../clipboard-manager/"><b>Clipboard history</b><span>Everything you copied, searchable. Pin what you use often. Passwords are skipped.</span></a></li>
+      <li><a href="../clipboard-manager/"><b>Clipboard history</b><span>Everything you copied, searchable. Pin what you use often. Passwords and keys stay hidden.</span></a></li>
       <li><a href="../video-downloader/"><b>Video and audio download</b><span>Paste a link and save the video, its audio as MP3 or M4A, or a transcript.</span></a></li>
       <li><a href="../screenshot-app/"><b>Screenshots</b><span>Capture an area, a window or the whole screen. Every shot is copied and kept in a history.</span></a></li>
       <li><a href="../mac-utilities-in-one-app/"><b>Mac utilities in one app</b><span>The small Mac utilities people install one by one, and how one menu bar app keeps screenshots, clipboard history, a color picker and more together.</span></a></li>

@@ -1,6 +1,6 @@
 # Eddeh
 
-> Eddeh is a Mac menu bar app from gaps labs with many small everyday tools behind one icon: screenshots, text from screen, drawing on the screen, clipboard history, files sent to any phone or computer on the network, voice typing, video and transcript downloads, a process list with quit and force quit, keep awake, display brightness, volume and microphone mute, menu bar cleanup and more. Its panel opens out of the MacBook's notch or under its menu bar arrow. Nearly every tool has a ⌃⌥ hotkey. It works on the Mac, with no account.
+> Eddeh is a Mac menu bar app from gaps labs with many small everyday tools behind one icon: screenshots with markup, screen recording, text from screen, drawing on the screen, clipboard history and a clipboard icon beside every text box, window snapping and layouts, files sent to any phone or computer on the network, voice typing, video and transcript downloads, QR codes read from the screen or made from a link or Wi-Fi, links cleaned of tracking, pictures and videos made smaller or into GIFs, apps uninstalled with their leftovers, a keyboard lock for cleaning, a process list with quit and force quit, keep awake, display brightness, volume and microphone mute, menu bar cleanup and more. Its panel opens out of the MacBook's notch or under its menu bar arrow. Nearly every tool has a ⌃⌥ hotkey. It works on the Mac, with no account.
 
 
 ---
@@ -26,9 +26,9 @@ It uses the same selection as macOS's ⌘⇧4, so there is nothing new to learn.
 
 You can also click Area, Window or Screen in the Screenshot tile of Eddeh's panel. Press Esc to cancel a capture.
 
-![Eddeh's panel with six tiles: Screenshot, Tools, Hidden icons, Enable, Resources, and Brightness and sound](https://eddeh.app/img/panel.png)
+![Eddeh's panel with six tiles: Tools, Hidden icons, Brightness and sound, Enable, Screenshot and Resources](https://eddeh.app/img/panel.png)
 
-Area, Window and Screen in the Screenshot tile. Rest the pointer on the tile for Web page and Text.
+The Screenshot tile, on the right: Area, Window, Screen, Web page, Text and Record.
 
 ## Copied and kept
 
@@ -81,6 +81,189 @@ No, both keep working. Eddeh's hotkeys use the same selection and add the clipbo
 
 ---
 
+# Mark up a screenshot on your Mac
+
+Source: https://eddeh.app/annotate-screenshot-mac/
+
+Take a screenshot with Eddeh and its confirmation says "Copied · click to mark up". Click it, and the capture opens with one bar of tools under it: arrow, box, circle, pen, text, highlighter, blur and crop. Draw, press Return, and the marked-up picture is on your clipboard.
+
+Your capture itself is never changed. The marked-up picture is added to the capture history as a new one, so you can always go back to the original.
+
+## How to mark up a screenshot
+
+1. Take a capture with ⌃⌥A (an area), ⌃⌥W (a window) or ⌃⌥F (the screen).
+2. Click the confirmation at the top of the screen while it says "Copied · click to mark up". It stays while your pointer is on it.
+3. Pick a tool on the bar and drag on the picture.
+4. Click Copy or press Return. The picture with your marks is on the clipboard, ready to paste.
+
+![Eddeh's markup editor on a sample page, with an arrow, a circle, a pen line, a highlight, text and a blurred box, and the bar of tools under it](https://eddeh.app/img/markup.png)
+
+A sample page marked up with every tool. The bar holds the tools, six colors, three sizes, undo, keep on screen, save and copy.
+
+Markup never opens by itself: it only opens when you click. To mark up an older capture, open the capture history (⌃⌥H) and choose Mark Up on its picture, by its button or with a right-click.
+
+## The tools and their keys
+
+| Tool | Key | For |
+| --- | --- | --- |
+| Arrow | A | Pointing at one thing |
+| Box | R | Framing an area |
+| Circle | O | Ringing a number or a word. Hold Shift for a round one. |
+| Pen | P | Free lines. Hold Shift for a straight one. |
+| Text | T | A note. Click where it goes and type. |
+| Highlighter | H | Marking a line. Black text stays black under it. |
+| Blur | B | Hiding a name, an email or a number |
+| Crop | C | Keeping only part of the picture |
+
+Six colors (red, yellow, green, blue, white and black) and three sizes are on the bar. Eddeh remembers the last tool, color and size you used.
+
+| Key | Does |
+| --- | --- |
+| Return or ⌘C | Copies the picture and closes |
+| ⌘S | Saves it where you choose |
+| ⌘Z or Delete | Undoes the last mark |
+| ⇧⌘Z | Redoes |
+| G | Puts the capture on a background, or takes it off |
+| Esc or ⌘W | Closes without copying |
+
+## Blur that can't be undone
+
+The blur tool shrinks the area and enlarges it again, so what was under it can't be read back from the picture you share. Use it on names, emails, account numbers and faces before you paste a screenshot into a chat or a bug report.
+
+## Put it on a background
+
+A plain screenshot of a window looks cut out. Click Background on the bar, after Crop, or press G, and the capture sits on a background with space around it, a soft shadow and round corners, ready for a slide, a post or a README.
+
+| Choice | Options |
+| --- | --- |
+| Background | Your desktop picture, blurred; Sky, Dusk, Mint, Sand, Graphite or Light; or Clear, a see-through PNG with only the shadow |
+| Padding | A slider from none to wide |
+| Shadow | A slider from none to deep |
+| Corners | Round, like a Mac window, or square |
+| Shape | Auto, 16:9, 4:3 or 1:1, so it fits a slide or a post |
+
+Every capture opens without a background; Eddeh only remembers the one you picked last, so G puts it back. Your marks and a crop are kept, and the background goes around what you cropped. Keep on screen pins the picture with its background.
+
+## Keep a picture on the screen
+
+Keep on screen, the pin on the bar, leaves the picture floating above your other windows and on every Space, without the bar. Drag it to move it. Right-click it to copy it, mark it up again, show it in the Finder or close it. It's handy for keeping a reference in view while you work in another app. Pinned pictures close when Eddeh quits.
+
+## Where the result goes
+
+- Copy puts it on the clipboard and closes.
+- Save opens the save panel, with the capture's name and "marked up".
+- Either way, the marked-up picture joins the capture history, and the original stays as it was.
+- With nothing drawn or cropped, the result is simply the capture.
+
+Very long captures, such as a [whole web page](https://eddeh.app/full-page-screenshot/), are too tall to mark up.
+
+## Compared with macOS's Markup
+
+macOS opens Markup when you click the thumbnail after ⌘⇧4. It has shapes, text and a signature tool, but no blur or highlighter, and the result is saved as a file. Eddeh's markup copies straight to the clipboard, blurs, and keeps every version in the history. To draw on the live screen instead of a picture, use [Draw on the screen](https://eddeh.app/draw-on-screen-mac/).
+
+## Common questions
+
+### How do I annotate a screenshot on a Mac?
+
+With macOS, click the thumbnail after ⌘⇧4 to open Markup. With Eddeh, take a capture with ⌃⌥A and click its confirmation: arrows, text, blur and crop are on one bar.
+
+### How do I blur part of a screenshot on a Mac?
+
+Open the capture in Eddeh's markup, choose Blur (B) and drag over the part to hide. Copy, and the blurred picture is on the clipboard.
+
+### Does marking up change the original screenshot?
+
+No. Eddeh adds the marked-up picture as a new capture and keeps the original.
+
+### How do I add a background and a shadow to a screenshot on a Mac?
+
+Open the capture in Eddeh's markup and click Background (G). Pick a color or your desktop picture, set the padding and shadow, and copy it.
+
+### Can I keep a screenshot floating on top of other windows?
+
+Yes. Click Keep on screen in the markup bar, and the picture stays above other windows until you close it.
+
+### Can I mark up a picture that wasn't taken with Eddeh?
+
+Not yet. Markup opens Eddeh's own captures. For other pictures, use Markup in Preview.
+
+
+---
+
+# Record an area of your Mac screen
+
+Source: https://eddeh.app/screen-recorder-mac/
+
+Hotkey: ⌃⌥⇧A
+
+Press ⌃⌥⇧A, drag over the part of the screen you want, and Eddeh records it. Press ⌃⌥⇧A again, or the stop button, and the movie is copied as a file, ready to drop into Slack, mail or the Finder.
+
+It works like Eddeh's [area screenshot](https://eddeh.app/screenshot-app/), with the same crosshair. The result is an MP4 that plays everywhere, not a .mov, and it is kept in the capture history beside your screenshots.
+
+## How to record part of the screen
+
+1. Press ⌃⌥⇧A, or click Record in the Screenshot tile of Eddeh's panel.
+2. Drag a rectangle over what you want to record. Press Esc to cancel before you start.
+3. Recording starts at once. A white line shows the area, and a small pill under it shows the time with a red stop button.
+4. Press ⌃⌥⇧A again or click stop. The confirmation says "Copied · click to play".
+
+Esc doesn't stop a recording, so you can still use Esc in the app you are recording. The line and the pill are never in the movie.
+
+## Resize or move it while it records
+
+The area can change while you record. Drag the bracket on its top left corner to change both sides, or the short lines in the middle of the top and left sides to change one. The round button above the top right corner moves the whole area at the same size.
+
+Tip: The movie keeps the size it started with. If you make the area a different shape, the picture is fitted inside with black bars around it.
+
+## What you get
+
+|  | Eddeh's recording |
+| --- | --- |
+| File | MP4 (H.264), named with the date and time |
+| Sharpness | The screen's own pixels, up to 4096 x 2304 |
+| Frames | Up to 60 a second, only when something on screen changes |
+| Pointer | Shown |
+| Sound | None |
+| Where | Eddeh's Captures folder and the capture history, for 30 days |
+| Clipboard | The file itself, so a paste in Slack, mail or the Finder attaches it |
+
+To share it as a GIF, hover the recording in the capture history and click Make a GIF. [Convert](https://eddeh.app/compress-images-videos-mac/) also makes it smaller as an MP4.
+
+Click the confirmation, or the movie in the history, to play it in your default player. An area across two screens records only the part on the screen with most of it.
+
+## Compared with ⌘⇧5
+
+macOS's own recorder, ⌘⇧5, records the whole screen or a part, can add the microphone, and saves a .mov to the Desktop. Eddeh records an area without sound, saves an MP4, copies it, and keeps it in the history with your screenshots. Use ⌘⇧5 when you need your voice in the recording.
+
+## Permission
+
+Recording needs Screen Recording permission, the same one screenshots use. Eddeh explains it before macOS asks. Allow Eddeh in System Settings, Privacy & Security, then reopen it once.
+
+## Common questions
+
+### How do I record part of my screen on a Mac?
+
+With macOS, press ⌘⇧5 and choose Record Selected Portion. With Eddeh, press ⌃⌥⇧A and drag over the area.
+
+### Does Eddeh record sound?
+
+No. It records the picture only. For your voice, use macOS's ⌘⇧5 with the microphone on.
+
+### Where are the recordings saved?
+
+In Eddeh's Captures folder, and in the capture history for 30 days. Each one is also copied to the clipboard as a file.
+
+### Can I change the size while recording?
+
+Yes. Drag the top left bracket or the lines on the top and left sides, or move the area with the button at its top right.
+
+### Is there a time limit?
+
+No. It records until you stop it.
+
+
+---
+
 # Full page screenshots of any website
 
 Source: https://eddeh.app/full-page-screenshot/
@@ -93,7 +276,7 @@ Unlike stitching screenshots by hand, Eddeh loads images that only appear as you
 
 ## How to capture a whole page
 
-1. Press ⌃⌥U, or rest the pointer on the panel's Screenshot tile and click Web page. A web address on your clipboard is filled in.
+1. Press ⌃⌥U, or click Web page in the Screenshot tile of Eddeh's panel. A web address on your clipboard is filled in.
 2. Choose a width: Desktop (1440), Tablet (1024) or Phone (390).
 3. Click Capture Whole Page. You can close the panel; Eddeh tells you when it's done.
 
@@ -154,7 +337,7 @@ The text is read on your Mac with Apple's own recognition. Nothing is uploaded, 
 
 ## How to copy text from the screen
 
-1. Press ⌃⌥T, or rest the pointer on the panel's Screenshot tile and click Text.
+1. Press ⌃⌥T, or click Text in the Screenshot tile of Eddeh's panel.
 2. Drag a rectangle over the text. Press Esc to cancel.
 3. Paste. A note tells you how many lines were copied.
 
@@ -217,7 +400,7 @@ Hotkey: ⌃⌥V
 
 Press ⌃⌥V and Eddeh shows everything you copied: text, links, images and files. Type to search, press Return, and it's pasted where you were.
 
-It keeps up to 200 items for 30 days, lets you pin the ones you use often, and skips passwords. Everything stays on your Mac.
+It keeps up to 200 items for 30 days and lets you pin the ones you use often. Passwords, API keys and tokens you copy are recognized and hidden, and they are never saved. Everything stays on your Mac.
 
 ## How to use it
 
@@ -226,9 +409,9 @@ It keeps up to 200 items for 30 days, lets you pin the ones you use often, and s
 3. Type a few letters to search, or use the arrow keys.
 4. Press Return to paste, or hold Option and press Return to paste as plain text.
 
-![Eddeh's clipboard history with a pinned line of text, then a link, a color, code, a PDF and an image](https://eddeh.app/img/clipboard.png)
+![Eddeh's clipboard history with a pinned line of text, then a link, a GitHub token and a password shown only as dots, a PDF, a shopping list and an image](https://eddeh.app/img/clipboard.png)
 
-Pinned items first, then everything you copied, newest first.
+Pinned items first, then everything you copied, newest first. The GitHub token and the password show only as dots.
 
 ## What it keeps
 
@@ -241,6 +424,10 @@ Pinned items first, then everything you copied, newest first.
 
 Each item shows the app it came from and how long ago. Copying the same thing again moves it to the top rather than adding it twice.
 
+## Clean links
+
+Right-click a link with tracking in it, such as utm_source or fbclid, and choose Paste Clean Link or Copy Clean Link. Or press ⌃⌥L to clean the link you just copied. See [Clean link](https://eddeh.app/remove-tracking-from-links/).
+
 ## Pin what you paste often
 
 Right-click an item and choose Pin. Pinned items sit at the top and are never removed, however old: an address, a sign-off, a command you type every day. Clear Unpinned Items empties the rest.
@@ -249,9 +436,22 @@ Right-click an item and choose Pin. Pinned items sit at the top and are never re
 
 Up to 200 unpinned items, none older than 30 days, and images up to 300 MB together. The oldest go first.
 
-## Passwords are skipped
+## Passwords and keys stay hidden
 
-- Items marked concealed or temporary, as 1Password and other password managers mark them, are never kept.
+Not every password comes from a password manager. A key pasted from a dashboard, a token from a terminal or a password in a chat is plain text to macOS. Eddeh looks at each text you copy and recognizes the ones that look like secrets.
+
+- A recognized secret shows only its kind and dots, such as "API key" or "Token · GitHub", never the text.
+- It is kept in memory only and never written to disk, and it disappears 10 minutes after you copied it.
+- Search never finds it, so it can't show up while you look for something else.
+- You can still paste it in those 10 minutes. If Eddeh guessed wrong, right-click the item and choose Not a Secret.
+
+It knows the shapes of keys from Anthropic, OpenAI, GitHub, AWS, Google, Stripe, Slack and many more, private key blocks, card numbers, a password in a link or a line like PASSWORD=…, and it uses a small model, built into the app, for passwords that follow no pattern. All of it runs on your Mac; nothing you copy is sent anywhere.
+
+It doesn't catch everything. A password made of ordinary words, a wallet's recovery phrase or a short code can look like any other text, so don't rely on it alone.
+
+### Password managers
+
+- Items marked concealed or temporary, as 1Password and other password managers mark them, are never kept, not even as dots.
 - Nothing is recorded while a password manager is the app in front: 1Password, Bitwarden, Keychain Access, Passwords, LastPass, Dashlane and Enpass.
 - Eddeh's own [password generator](https://eddeh.app/password-generator/) marks its copies so they stay out too.
 
@@ -273,11 +473,152 @@ In Eddeh's history, hold Option when you paste. In many apps, ⌥⇧⌘V also pa
 
 ### Does it keep passwords?
 
-No. Items from password managers are skipped.
+No. Items from password managers are skipped. Other passwords, keys and tokens Eddeh recognizes show as dots for 10 minutes and are never saved to disk.
 
 ### Is my clipboard history uploaded?
 
 No. It stays on your Mac.
+
+
+---
+
+# Remove the tracking from a link you copied
+
+Source: https://eddeh.app/remove-tracking-from-links/
+
+Hotkey: ⌃⌥L
+
+Links you copy carry extra parts that tell a site where you came from: ?utm_source=newsletter, &fbclid=…, YouTube's ?si=…, Amazon's /ref=…. They make a link long, and when you share it they tell the site who shared it with whom.
+
+Copy the link, press ⌃⌥L, and Eddeh puts the clean link back on the clipboard. Paste as usual. Only the tracking goes: the page the link opens stays the same.
+
+## How to clean a link
+
+1. Copy a link, or some text with links in it.
+2. Press ⌃⌥L, or click Clean link in the Tools tile of Eddeh's panel.
+3. The confirmation says what happened, such as "Link cleaned · 3 tracking parts removed" or "This link has no tracking".
+4. Paste. The clean link is what you get.
+
+Every link in the copied text is cleaned, and so is the formatted copy, so a link pasted into Mail or Notes as rich text is clean too.
+
+## For example
+
+| Copied | Clean |
+| --- | --- |
+| example.com/article?utm_source=newsletter&utm_medium=email&id=42 | example.com/article?id=42 |
+| youtube.com/watch?v=dQw4w9WgXcQ&si=AbC123xyz | youtube.com/watch?v=dQw4w9WgXcQ |
+| amazon.com/Some-Book/dp/0123456789/ref=sr_1_1?qid=17000&sr=8-1 | amazon.com/Some-Book/dp/0123456789 |
+| google.com/url?q=https://example.com/page&sa=D&ust=… | example.com/page |
+
+## What it takes out
+
+- Campaign tags on every site: utm_source, utm_medium, utm_campaign and the rest of utm_.
+- Click IDs from ads and social apps: fbclid, gclid, msclkid, ttclid, igshid, mibextid and others.
+- Newsletter tags such as mc_cid and _hsenc.
+- Each site's own sharing tags: YouTube's si and feature, Spotify's si, X's s and t, Amazon's ref and qid, and parts from eBay, Etsy, TikTok, LinkedIn, Reddit, Facebook, AliExpress and Google and Bing searches.
+
+Names that mean something real on other sites, such as ref, source or t, are only taken out on the sites where they are known to be tracking. Everything else in the link stays as it was, in the same order.
+
+### Redirects opened
+
+Some links don't go to the page at all, but to a redirect that records the click first: links from Google results, Facebook and Instagram, YouTube descriptions, Outlook's safe links, LinkedIn, Slack and DuckDuckGo. Eddeh replaces them with the address they lead to.
+
+## From the clipboard history
+
+In [Clipboard history](https://eddeh.app/clipboard-manager/) (⌃⌥V), right-click an item with tracking for Paste Clean Link or Copy Clean Link. The item itself becomes the clean link, so the tracked copy doesn't stay in your history. After ⌃⌥L the history keeps only the clean copy too.
+
+## Only when you ask
+
+Eddeh never changes what you copy by itself. A link is cleaned only when you press ⌃⌥L or choose Clean Link. Passwords and other items marked concealed, and copied files, are never touched. It all runs on your Mac, with nothing sent anywhere.
+
+## Common questions
+
+### How do I remove tracking from a link?
+
+Delete everything after the ? that starts with utm_, fbclid or gclid. Or copy the link and press ⌃⌥L in Eddeh, which knows each site's tracking parts.
+
+### What is utm_source in a link?
+
+A campaign tag that tells the site where the visit came from, such as a newsletter. The page opens the same without it.
+
+### What is si= in a YouTube or Spotify link?
+
+A sharing ID that ties the link to the person who shared it. Removing it doesn't change the video or song.
+
+### Will a clean link still work?
+
+Yes. Only the parts used for tracking go; the parts that pick the page, such as a video's v= or a product number, stay.
+
+### Does Eddeh clean every link I copy?
+
+No, only when you press ⌃⌥L or choose Clean Link in the clipboard history.
+
+
+---
+
+# Your clipboard, beside every text box
+
+Source: https://eddeh.app/text-box-helper/
+
+When you click into a text box in any app, Eddeh puts a small icon beside it. Click the icon for your last five copies, with what fits the box first: emails in an email box, links in a website box. Click one and it is pasted.
+
+In a password box the icon offers a strong password instead, pasted without ever being left on your clipboard. And wherever you type, the list starts with [Type with your voice](https://eddeh.app/voice-typing/).
+
+## How it works
+
+1. Click into a text box, in a browser, a chat app or a form.
+2. A small Eddeh icon appears just outside the box, where it won't cover the app's own buttons.
+3. Click the icon. A short list opens under the box.
+4. Click an item to paste it. Esc, a click elsewhere or a scroll closes the list.
+
+## Sorted to fit the box
+
+| Box | What comes first |
+| --- | --- |
+| Email | Email addresses you copied |
+| Website or address | Links you copied |
+| Message | Your newest copies, pictures and files included |
+| Password | Only a strong password, with buttons to make a new one or copy it |
+| Anything else | Your newest copies |
+
+Each row shows the first line, the app it was copied from and how long ago. The list comes from Eddeh's [clipboard history](https://eddeh.app/clipboard-manager/), so passwords and keys you copied are left out of it.
+
+## Plain text by default
+
+A click pastes plain text, so a copy from a web page doesn't bring its fonts and colors into your email. Hold ⌥ while you click, or turn on Keep formatting for the next paste, to keep them.
+
+## Strong passwords in password boxes
+
+In a password box the list holds one strong password, made on your Mac with the same rules as Eddeh's [password generator](https://eddeh.app/password-generator/). Click it to paste it, or make a new one first. Eddeh puts your clipboard back right after the paste, so the password is never left on the clipboard or in the history. Length and characters are set in Eddeh's Password panel. After you send the form, your browser may offer to save it.
+
+## Where it stays out of the way
+
+- No icon in terminals and code editors, or in big document areas such as a page in Pages.
+- Right-click the icon and choose Don't Show in this app to turn it off there.
+- Turn it off everywhere with the Text boxes switch in the Enable tile.
+- The icon never takes the focus: you keep typing where you were.
+
+## Permission
+
+Eddeh needs Accessibility to see which text box you're in. It reads only the box's kind and place, not what you type.
+
+## Common questions
+
+### How do I paste something I copied earlier on a Mac?
+
+Open a clipboard history: in Eddeh, ⌃⌥V, or click the icon beside the text box you're in for your last five copies.
+
+### Does Eddeh read what I type?
+
+No. It looks at the kind of box and where it is on screen, to place the icon and sort the list.
+
+### Can I turn the icon off?
+
+Yes, for one app by right-clicking the icon, or everywhere with the Text boxes switch in Eddeh's Enable tile.
+
+### Is the strong password saved anywhere?
+
+No. It is pasted into the box and your clipboard is put back right after, so it isn't left in the clipboard history.
 
 
 ---
@@ -294,7 +635,7 @@ It works with Android phones, iPhones, Windows PCs and anything else with a brow
 
 ## How to send files
 
-1. Press ⌃⌥S, or rest the pointer on the Tools tile of Eddeh's panel and click Send.
+1. Press ⌃⌥S, or click Send in the Tools tile of Eddeh's panel.
 2. Add files: drop them on the panel or click Choose Files. Files you copied in the Finder can be added with one click. A folder adds everything inside it.
 3. Click Show QR Code.
 4. On the phone, open the camera and point it at the code. On a computer, type the address shown beside the code into a browser.
@@ -303,7 +644,7 @@ It works with Android phones, iPhones, Windows PCs and anything else with a brow
 
 The files, the code to scan, and the same link as an address.
 
-On a MacBook with a notch you can also drag files from the Finder onto the notch: the panel opens on Send, and dropping them there adds them.
+On a MacBook with a notch you can also drag files from the Finder onto the notch: two drop places open, Send and [Convert](https://eddeh.app/compress-images-videos-mac/). Drop them on Send, or on the notch itself, and they are added.
 
 ## What the other person sees
 
@@ -375,6 +716,87 @@ AirDrop reaches Apple devices and some newer Android phones. For everything else
 ### How large can a file be?
 
 There is no set limit. The file is sent straight from your Mac, at the speed of your own network.
+
+
+---
+
+# Make pictures and videos smaller, or turn them into a GIF
+
+Source: https://eddeh.app/compress-images-videos-mac/
+
+Drop pictures or videos on Eddeh's Convert panel and click what you want: smaller, another format, or a GIF. A HEIC photo becomes a JPEG for a website, a 200 MB screen recording becomes an MP4 small enough for mail, and a recording becomes a GIF for a bug report.
+
+Your original is never changed. The result is saved beside it with a new name, and it all happens on your Mac with Apple's own frameworks, so nothing is uploaded.
+
+## How to convert a file
+
+1. Click Convert in the Tools tile of Eddeh's panel.
+2. Drop pictures or videos on the panel, click Choose Files, or click Add Copied Files for files you copied in the Finder.
+3. Click a button: Smaller, Small or Smallest, a format, or a GIF size. Each button works on every file it fits.
+4. Each result shows its size before and after. Hover it to copy it, show it in the Finder or send it to a phone with [Send files](https://eddeh.app/send-files/), or drag it into any app.
+
+On a MacBook with a notch, drag files from the Finder onto the notch: two drop places open, Send and Convert. Drop on Convert and the panel opens with your files.
+
+## Make it smaller
+
+| Button | Pictures | Videos (MP4) |
+| --- | --- | --- |
+| Smaller | Same size, high quality | 1080p, HEVC (Apple devices and recent PCs) |
+| Small | Up to 2560 px on the long side | 720p, H.264 (plays everywhere) |
+| Smallest | Up to 1600 px on the long side | 540p, H.264 |
+
+A JPEG stays a JPEG and a HEIC stays a HEIC. A PNG with see-through parts stays a PNG; other PNG, TIFF and BMP pictures become JPEGs, which is usually where most of the space goes. If a result isn't at least a little smaller, Eddeh throws it away and says "Already small".
+
+On a sample 1080p screen recording, Smaller saved 30%, Small 49% and Smallest 67%. A 12 megapixel photo came out 13%, 59% and 84% smaller.
+
+## Change the format
+
+|  | Formats |
+| --- | --- |
+| Pictures | JPEG, PNG, HEIC, TIFF, and WebP where macOS can write it |
+| Videos | MP4, MOV, or the sound alone as M4A |
+
+Changing a video between MP4 and MOV copies the picture and sound as they are when it can, so it takes seconds and loses nothing. Photos keep their orientation and their camera, place and caption details.
+
+## Turn a video into a GIF
+
+| Size | Width | Frames a second |
+| --- | --- | --- |
+| Small | 480 px | 10 |
+| Medium | 640 px | 12 |
+| Large | 960 px | 15 |
+
+GIFs loop and play anywhere a picture shows: a bug report, a pull request, a chat without video previews. Clips up to a minute long work; a longer clip gets fewer frames a second.
+
+Your own recordings are one click away: in the capture history, hover a [screen recording](https://eddeh.app/screen-recorder-mac/) and click Make a GIF, or right-click any capture and choose Compress or Convert.
+
+## Where results go
+
+- Beside the original, as "name (smaller).jpg", "name.png" or "name.gif". A name that is taken gets a number.
+- Results of Eddeh's own captures, and files in folders Eddeh can't write to, go to Downloads.
+- Nothing is ever overwritten, and the original is never deleted.
+
+## Common questions
+
+### How do I make a video smaller on a Mac?
+
+Drop it on Eddeh's Convert panel and click Smaller, Small or Smallest. Or in QuickTime Player, choose File, Export As and a lower resolution.
+
+### How do I convert HEIC to JPEG on a Mac?
+
+Drop the photos on Convert and click JPEG. Preview can also do it one photo at a time with File, Export.
+
+### How do I turn a screen recording into a GIF?
+
+Drop it on Convert and pick a GIF size, or click Make a GIF on the recording in Eddeh's capture history.
+
+### Does converting change my original file?
+
+No. The result is a new file beside it; the original stays as it was.
+
+### Are my files uploaded?
+
+No. Eddeh converts on your Mac with Apple's own frameworks.
 
 
 ---
@@ -576,6 +998,87 @@ Yes, on any screen.
 ### What is Display P3?
 
 The wider color range of Mac screens. Some colors in it can't be written exactly as HEX.
+
+
+---
+
+# Read and make QR codes on your Mac
+
+Source: https://eddeh.app/qr-code-scanner-mac/
+
+Hotkey: ⌃⌥J
+
+Press ⌃⌥J and Eddeh reads every QR code on your screens: in a PDF, a web page, a video call or a picture someone sent you. A link is copied, a Wi-Fi code gives you its password, and anything else is copied as text. You don't need to hold your phone up to your own screen.
+
+The same panel makes codes: type a link or some text, or pick your Wi-Fi network, and you get a QR code to copy, save or drag into a slide. Everything happens on your Mac.
+
+## How to scan a QR code on your screen
+
+1. Make sure the code is visible on any of your screens.
+2. Press ⌃⌥J, or click QR in the Tools tile of Eddeh's panel and then Scan the Screen.
+3. If there is one code, it is used at once. The confirmation at the top of the screen says what was copied.
+4. If there are several, the panel opens with each one, with Copy and Open.
+
+![Eddeh's QR panel with Scan the Screen and Scan an Area, and a QR code made from the link eddeh.app with Copy and Save](https://eddeh.app/img/qr.png)
+
+The QR panel: scan the screen or an area, or make a code. Here, the code for eddeh.app.
+
+If the code is very small or half hidden, click Scan an Area and drag a rectangle around it, as for a screenshot.
+
+## What happens with what it reads
+
+| The code holds | Eddeh |
+| --- | --- |
+| A link | Copies it. It never opens a link by itself: click the confirmation to open it. |
+| A Wi-Fi network | Copies the password, kept out of the clipboard history and cleared after a minute. |
+| An email address or a phone number | Copies the address or the number. |
+| Anything else | Copies the text. |
+
+QR codes, micro QR codes and Aztec codes are all read. The last codes you read are listed in the panel under Read Lately, kept in memory only and gone when Eddeh quits, since a Wi-Fi code holds a password.
+
+Tip: A link from a QR code can go anywhere. Eddeh shows you the address before you open it, so look at it first.
+
+## How to make a QR code
+
+1. Click QR in the Tools tile.
+2. Under Make a QR Code, choose Link or Text and type or paste. A link you just copied is filled in for you.
+3. The code appears as you type. Click Copy to put it on the clipboard as a picture, or Save to put a PNG in Downloads, or drag it straight into a document, a slide or a chat.
+
+Codes are black on white with a clear margin, so phones read them easily, even printed. A text too long for one code (about 2,900 characters) is refused, with a note.
+
+## A QR code for your Wi-Fi
+
+Choose Wi-Fi to make a code that guests scan to join your network without typing the password. The network your Mac is on is filled in, and your other saved networks are in the menu beside it.
+
+- Type the password, or click Fill In Saved to use the one your Mac remembers. macOS asks for your Mac's password before it hands it over.
+- Pick the security (WPA, WEP or none) and whether the network is hidden.
+- Print it, or keep it on a tablet by the door.
+
+## Private by design
+
+The screen is read with Apple's Vision framework on your Mac. Nothing is uploaded, and the codes you read are never written to disk. Reading the screen needs Screen Recording permission, the same as screenshots; making codes needs none.
+
+## Common questions
+
+### How do I scan a QR code on my Mac screen?
+
+Press ⌃⌥J in Eddeh. It reads every QR code on your screens and copies what it holds.
+
+### Is anything uploaded?
+
+No. Eddeh reads the screen with Apple's Vision framework on your Mac, and the codes it reads are never saved to disk.
+
+### How do I make a QR code on a Mac?
+
+Open QR in Eddeh's Tools tile, type a link or text, and copy or save the code. For Wi-Fi, choose Wi-Fi and the network is filled in.
+
+### How do I share my Wi-Fi password with a QR code?
+
+In Eddeh's QR panel choose Wi-Fi, click Fill In Saved, and let guests scan the code with their phone's camera.
+
+### Does Eddeh open the link in a QR code?
+
+Not by itself. It copies the link and shows it; you click to open it.
 
 
 ---
@@ -869,9 +1372,9 @@ Hidden icons as live copies. The eye shows them all for ten seconds.
 
 A timer keeps counting and a VPN shows whether it's connected. Opening the strip never shows the real icons; they stay hidden.
 
-The same copies appear in Eddeh's panel, each with its app's name under it. The first three always show; rest the pointer on the tile to see the rest, and Edit to change where each one goes.
+The same copies appear in Eddeh's panel, each with its app's name under it. Click Edit to change where each one goes.
 
-![Eddeh's panel with a Hidden icons tile showing three hidden menu bar icons and their names](https://eddeh.app/img/panel.png)
+![Eddeh's panel with a Hidden icons tile showing five hidden menu bar icons and their names](https://eddeh.app/img/panel.png)
 
 Hidden icons in the panel, with their names. Tidy icons, in the Enable tile, is the same switch as the arrow.
 
@@ -914,6 +1417,93 @@ Yes. Only their icons are hidden.
 
 ---
 
+# Snap and arrange windows on your Mac
+
+Source: https://eddeh.app/window-manager-mac/
+
+Hotkey: ⌃⌥← · ⌃⌥→ · ⌃⌥↩
+
+Press ⌃⌥← or ⌃⌥→ and the front window takes that half of the screen. Press again for two thirds, again for one third. Add ⌃⌥↑ or ⌃⌥↓ for the top or bottom, and you have quarters.
+
+Eddeh also remembers where your windows were for each set of screens. Unplug a monitor and plug it back in, and every window goes back where it was.
+
+## Snap with the keyboard
+
+| Keys | The front window |
+| --- | --- |
+| ⌃⌥← or ⌃⌥→ | Left or right half. Again: two thirds, then one third. |
+| ⌃⌥↑ or ⌃⌥↓ | Top or bottom half, keeping the side: left then up is the top left quarter |
+| ⌃⌥↩ | Fills the screen. Again: back to its size before. |
+| ⌃⌥⌘← or ⌃⌥⌘→ | Moves to the other screen, at the same place |
+| ⌃⌥⌘↓ | Stacks the app's windows one over the other. Again: puts them back. |
+| ⌃⌥1 to ⌃⌥9 | Puts a saved layout back |
+
+Down on a window at the bottom gives it back the size and place it had before Eddeh first moved it. Halves meet exactly, with no gap between them.
+
+## Snap by dragging
+
+Drag a window by its title bar to an edge of the screen and a frosted outline shows where it will go. Let go and it snaps there.
+
+- Left or right edge: that half. Near a corner: a quarter.
+- Top edge: the whole screen. Near its corners: the top quarters.
+- Bottom edge: the third under the pointer.
+
+Only outer edges snap: where one screen meets another, the window carries on across. Dragging is off by default on macOS 15 and later, which snaps windows by itself; turn it on in the Windows panel if you prefer Eddeh's.
+
+## The Windows panel
+
+Click Windows in the Tools tile of Eddeh's panel for a button for every place, with the front window's app named at the top. The panel stays open so you can try a few. It also has Center, which gives the window 70% of the screen in its middle, a row to stack the app's windows, and the switches for keys, dragging and putting windows back.
+
+![Eddeh's Windows panel with buttons for halves, thirds, quarters and the other screen, switches for keyboard moves and edge snapping, layouts, and putting windows back when screens change](https://eddeh.app/img/windows.png)
+
+The Windows panel: a button per place, the switches and your layouts.
+
+## Save a layout
+
+Set your windows up the way you like them, then click Save the Windows as They Are Now in the Windows panel. Your first nine layouts get ⌃⌥1 to ⌃⌥9. Putting one back moves each window to the same part of the same screen, or of the main screen when that one isn't connected, and opens the layout's apps that aren't running. Point at a layout to take the windows as they are now or delete it, and right-click it to rename it.
+
+## Windows back when a screen reconnects
+
+With a laptop and a monitor, macOS piles every window onto the laptop when you unplug, and leaves them there when you plug back in. Eddeh keeps the windows' places for each set of screens, such as "MacBook alone" and "MacBook with the monitor", and when the set changes it puts every open window back where it was the last time, then says "Windows back in place". Turn it off in the Windows panel.
+
+## What it can't move
+
+- Windows on another Space, minimized windows and full screen windows.
+- Windows too small to fit a place keep their own size and are kept on the screen.
+
+## Compared with macOS and other apps
+
+Since macOS 15, you can drag a window to a screen's edge to tile it, or use Move & Resize in the Window menu. It has no thirds, no layouts and no memory per set of screens. Rectangle (free, open source) and Magnet are window managers on their own. Eddeh does the everyday part of what they do, alongside the rest of its tools.
+
+## Permission
+
+Moving other apps' windows needs Accessibility. Allow Eddeh in System Settings, Privacy & Security, Accessibility. Window titles that Eddeh keeps for its layouts stay on your Mac.
+
+## Common questions
+
+### How do I snap windows side by side on a Mac?
+
+Press ⌃⌥← on one window and ⌃⌥→ on the other in Eddeh. On macOS 15 and later you can also drag them to the screen's left and right edges.
+
+### How do I split my Mac screen into thirds?
+
+Press ⌃⌥← or ⌃⌥→ twice for two thirds, three times for one third.
+
+### Why are my windows all on the laptop after I reconnect a monitor?
+
+macOS moves them when the screen goes away and doesn't move them back. Eddeh puts them back where they were by itself.
+
+### Does it work with two monitors?
+
+Yes. Every key works on the screen the window is on, and ⌃⌥⌘← or ⌃⌥⌘→ moves it to the other one.
+
+### Is it a Rectangle or Magnet alternative?
+
+For halves, thirds, quarters and layouts, yes, and it's free. Rectangle has more places and shortcuts you can change; Eddeh's keys are fixed.
+
+
+---
+
 # Change an external monitor's brightness from your Mac
 
 Source: https://eddeh.app/external-monitor-brightness/
@@ -927,10 +1517,10 @@ It talks to the monitor directly over DDC, the standard most monitors support, s
 ## How to use it
 
 1. Press ⌃⌥B, or right-click Eddeh's arrow in the menu bar.
-2. Drag the slider beside the screen glyph in the Brightness and sound tile. With two screens, rest the pointer on the tile for the second one. Each slider's tooltip names its screen.
+2. Drag the slider beside the screen glyph in the Brightness and sound tile. With two screens, each has its own slider. Each slider's tooltip names its screen.
 3. Optional: right-click the tile and turn on the brightness keys for external displays.
 
-![Eddeh's panel with the Brightness and sound tile open: a slider for each of two screens, the volume and the microphone](https://eddeh.app/img/tiles-levels.png)
+![Eddeh's panel with the Brightness and sound tile at the bottom left: a slider for each of two screens, the volume and the microphone](https://eddeh.app/img/panel.png)
 
 A slider for each screen in the Brightness and sound tile, here with the volume and the microphone.
 
@@ -1008,7 +1598,7 @@ These mute you inside that app. The app has to be in front for its shortcut to w
 
 ## Mute buttons in Eddeh
 
-Eddeh's panel has a Brightness and sound tile. The volume slider is always there; rest the pointer on the tile and the microphone's slider appears under it.
+Eddeh's panel has a Brightness and sound tile. The volume slider and the microphone's slider are in it, one under the other.
 
 ![The Brightness and sound tile with four sliders: two screens, the volume with a speaker button and the microphone with a microphone button](https://eddeh.app/img/levels-tile.png)
 
@@ -1126,6 +1716,71 @@ Yes. To let the screen sleep while the Mac stays awake, turn off Keep the displa
 
 ---
 
+# Lock the keyboard while you clean it
+
+Source: https://eddeh.app/lock-keyboard-to-clean-mac/
+
+Wiping a MacBook's keyboard while it's on types gibberish, changes the volume and brightness, and can press shortcuts you'd rather not. Click Clean keys and Eddeh holds back every key for a minute while you wipe.
+
+The screens darken with a countdown so you know it's on. Unlock with the pointer whenever you're done, or let it end by itself.
+
+## How to clean your keyboard
+
+1. Click Clean keys in the Tools tile of Eddeh's panel.
+2. The screens darken and say "Keyboard locked" with the time left.
+3. Wipe the keys. Nothing you press types, and the brightness, volume and media keys do nothing either.
+4. Click Unlock when you're done, or wait for it to unlock itself after a minute.
+
+![A darkened screen with a card that says Keyboard locked, Wipe away. Nothing you press will type, Unlocks by itself in 0:52, and buttons 1 more minute and Unlock](https://eddeh.app/img/clean-keys.png)
+
+What every screen shows while the keys are locked.
+
+Need longer? Click 1 more minute, up to five minutes in all. When it unlocks, Eddeh tells you if Caps Lock was switched on or off while you wiped.
+
+Tip: The trackpad and mouse stay on, so you can always click Unlock. If you wipe the trackpad too, do it last, after you unlock.
+
+## You can't lock yourself out
+
+- The pointer always unlocks it, with the Unlock button on the screen.
+- It always ends by itself, after a minute or the time you added.
+- It ends at once when the Mac sleeps, the screen locks or the screen saver starts, so a password prompt always gets your keys.
+- Quitting Eddeh ends it too.
+
+## What it can't hold back
+
+The power button, Touch ID and ⌘⌥Esc (Force Quit) belong to macOS and always work. Caps Lock's light still toggles, since the keyboard does that itself. Wipe gently around the power button.
+
+There is no hotkey on purpose: a key would be the first thing a wipe presses.
+
+## Permission
+
+Holding back keys needs Accessibility permission, the same one Eddeh uses to paste for you. Eddeh explains it before macOS asks.
+
+## Cleaning a MacBook keyboard
+
+Apple's advice for cleaning a Mac: a soft, lint-free cloth, slightly damp, or a 70% isopropyl alcohol wipe. Never spray anything straight onto the keys, and keep moisture out of the openings.
+
+## Common questions
+
+### How do I lock my Mac keyboard to clean it?
+
+macOS has no switch for it. In Eddeh, click Clean keys in the Tools tile; every key is held back for a minute and the pointer unlocks it.
+
+### Can I clean my MacBook keyboard while it's on?
+
+Yes, with the keyboard locked. Otherwise shut it down or lock the screen first.
+
+### What if I get stuck?
+
+You can't: it unlocks with the pointer at any time, by itself after a minute, and as soon as the Mac sleeps or locks.
+
+### Does it lock the trackpad?
+
+No. The trackpad and mouse stay on so you can unlock.
+
+
+---
+
 # CPU and memory, and what is using them
 
 Source: https://eddeh.app/cpu-memory-monitor/
@@ -1138,7 +1793,7 @@ It's the part of Activity Monitor you use most, one click from the menu bar. For
 
 ## A quick look in the panel
 
-The Resources tile on Eddeh's panel shows CPU, memory and disk as plain numbers. Rest the pointer on it for battery charge and your last internet speed. A click on a number opens the full view behind it:
+The Resources tile on Eddeh's panel shows CPU, memory and disk as numbers in small rings that fill and change color as they rise. It also shows battery charge and your last internet speed. A click on a number opens the full view behind it:
 
 | Number | Shows | A click opens |
 | --- | --- | --- |
@@ -1146,9 +1801,9 @@ The Resources tile on Eddeh's panel shows CPU, memory and disk as plain numbers.
 | Memory | Memory used, of what is installed | Activity |
 | Disk | Space used on your Mac's drive | [Storage](https://eddeh.app/mac-ssd-battery-health/) |
 | Battery | The charge, on a Mac that has one | [Battery](https://eddeh.app/mac-ssd-battery-health/) |
-| Internet | Your last download speed | Runs an [internet speed test](https://eddeh.app/internet-speed-test/) |
+| Internet | Your last download and upload speed | Runs an [internet speed test](https://eddeh.app/internet-speed-test/) |
 
-![Eddeh's panel with the Resources tile open: CPU 23%, Memory 85%, Disk 98%, Battery 81% and Internet 677 Mbps](https://eddeh.app/img/tiles-resources.png)
+![Eddeh's panel with the Resources tile at the bottom right: CPU 59%, Memory 87%, Disk 97%, Battery 80% and Internet 668/52 Mbps](https://eddeh.app/img/panel.png)
 
 CPU, memory and disk in the Resources tile, with battery and internet under them.
 
@@ -1269,7 +1924,11 @@ A sample result: the disk by group, how much is safe to clear, and what takes th
 - If Time Machine keeps local snapshots, it says how many. macOS doesn't tell apps how much space they take.
 - Without Full Disk Access, macOS keeps apps out of places such as iPhone backups, Mail and the Trash. Eddeh lists what it couldn't look at, and counts it once you turn Eddeh on under Full Disk Access in System Settings.
 
-Eddeh never deletes anything. It shows you where the space went and what comes back by itself; you decide what to remove. For what to clear first, see [how to clear System Data on a Mac](https://eddeh.app/clear-system-data-mac/).
+The list never deletes anything. It shows you where the space went and what comes back by itself; you decide what to remove. For what to clear first, see [how to clear System Data on a Mac](https://eddeh.app/clear-system-data-mac/).
+
+### Uninstall an app from the list
+
+Right-click an app in the list and choose Uninstall to remove it with the caches, settings and support files it left in your Library. Every piece is shown with its size before anything moves, and it all goes to the Trash, with Undo. See [Uninstall apps](https://eddeh.app/uninstall-apps-mac/).
 
 ## Built-in ways
 
@@ -1291,7 +1950,77 @@ Eddeh's Storage view lists what takes the space by app and kind of data, biggest
 
 ### Does Eddeh delete files?
 
-No. It shows sizes and what is safe to clear. You clear what you choose, in Finder or in the app.
+Not by itself. It shows sizes and what is safe to clear, and you clear what you choose. Uninstall moves an app and its leftovers to the Trash, only after you see the list and click.
+
+
+---
+
+# Uninstall a Mac app with everything it left behind
+
+Source: https://eddeh.app/uninstall-apps-mac/
+
+Dragging an app to the Trash removes the app, but not the folders it made: caches, settings, saved data and helpers in your Library, sometimes gigabytes of them. Eddeh finds those, shows you every piece with its size, and moves what you tick to the Trash with the app.
+
+Nothing is deleted without you seeing it first, and everything goes to the Trash, so you can put it back.
+
+## How to uninstall an app
+
+1. Open Storage: click Disk in the Resources tile of Eddeh's panel, or press ⌃⌥M and click Storage.
+2. Right-click the app in What Takes the Space and choose Uninstall, or click Uninstall an App and pick any app in Applications.
+3. Look at the list. Every piece shows where it is and how big it is. Untick anything you want to keep.
+4. Click Move to the Trash, which shows how much it frees. The ticked pieces go to the Trash, the app last.
+
+If the app is open, Eddeh says so and offers to quit it first. It never removes an app while it runs.
+
+## What it finds
+
+| Where | What it is | Ticked |
+| --- | --- | --- |
+| ~/Library/Application Support | The app's data | Yes |
+| ~/Library/Caches, Logs, HTTPStorages, WebKit | Caches, logs and website data | Yes |
+| ~/Library/Preferences, Saved Application State | Settings and open windows | Yes |
+| ~/Library/LaunchAgents | Helpers that start when you log in (stopped first) | Yes |
+| ~/Library/Containers, Group Containers | Sandboxed data, with Full Disk Access | Yes |
+| Hidden folders in your home, such as ~/.config | Settings that another tool may share | No |
+
+Eddeh matches the app's own ID and names, so it finds Google Chrome's folders without taking those of Chrome Canary, and leaves a maker's shared folder alone while another of its apps is still installed.
+
+## What it leaves alone
+
+- macOS's own apps, which can't be removed, and Eddeh itself.
+- Folders shared by a maker's apps, such as Adobe's or Google's, and anything another installed app also uses.
+- iCloud Drive, where the Trash would delete from the cloud too.
+- Files in the Mac's main Library, which need an administrator: Eddeh names them and leaves them.
+
+Without Full Disk Access, macOS keeps apps out of the Containers folders, so Eddeh says they stay rather than asking. Turn Eddeh on under Full Disk Access in System Settings to include them.
+
+## Undo
+
+Changed your mind? Click Undo while the result is showing, and every piece goes back where it was. After that, the pieces are in the Trash, where Put Back works too, until you empty it.
+
+If macOS stops the move (App Management protects some apps, and some App Store apps belong to the system), Eddeh says so and opens the right setting or shows the app in the Finder.
+
+## Common questions
+
+### How do I uninstall an app completely on a Mac?
+
+Quit it, drag it from Applications to the Trash, then remove its folders from ~/Library. Eddeh's Uninstall finds those folders for you and moves them with the app.
+
+### Does dragging an app to the Trash uninstall it?
+
+It removes the app, but its caches, settings and support files stay in your Library.
+
+### Is it safe?
+
+Eddeh shows every piece first, leaves shared and system folders alone, and moves everything to the Trash, with Undo.
+
+### Can I keep the app and clear only its leftovers?
+
+Yes. Untick the app itself, and only what you tick goes.
+
+### Can it remove apps that came with macOS?
+
+No. macOS protects its own apps, and Eddeh doesn't offer them.
 
 
 ---
@@ -1312,7 +2041,7 @@ Eddeh uses networkQuality, the test Apple builds into macOS, against Apple's ser
 2. Wait about 20 seconds while it measures download, then upload.
 3. The confirmation comes back with your download and upload speed.
 
-You can also start it from the panel: rest the pointer on the Resources tile and click Internet. The number dims while the test runs, and a click then stops it. Afterwards it shows your download speed, and its tooltip has the upload speed, the ping, when the test ran and over which connection.
+You can also start it from the panel: click Internet in the Resources tile. The number dims while the test runs, and a click then stops it. Afterwards it shows your download and upload speed, such as 668/52, and its tooltip has the ping, when the test ran and over which connection.
 
 ## Reading the numbers
 
@@ -1369,7 +2098,7 @@ Video comes as MP4 that QuickTime plays, audio as MP3 or M4A, and the transcript
 
 ## How to download
 
-1. Press ⌃⌥Y, or rest the pointer on the panel's Tools tile and click Download. A link on your clipboard is filled in.
+1. Press ⌃⌥Y, or click Download in the Tools tile of Eddeh's panel. A link on your clipboard is filled in.
 2. Check the thumbnail and title.
 3. Choose Video (and a quality), Audio (MP3 or M4A) or Transcript.
 4. Click the button. Progress shows the size and speed; you can close the panel meanwhile.
@@ -1490,9 +2219,9 @@ macOS has no history of your screenshots, so last week's capture is wherever you
 
 Eddeh adds all three behind one menu bar icon. [Its screenshot tool](https://eddeh.app/screenshot-app/) has ⌃⌥A for an area, ⌃⌥W for a window and ⌃⌥F for the screen under your pointer, copies every capture to the clipboard and keeps a 30 day history.
 
-![Eddeh's panel with six tiles: Screenshot, Tools, Hidden icons, Enable, Resources, and Brightness and sound](https://eddeh.app/img/panel.png)
+![Eddeh's panel with six tiles: Tools, Hidden icons, Brightness and sound, Enable, Screenshot and Resources](https://eddeh.app/img/panel.png)
 
-Area, Window and Screen at the top left of Eddeh's panel.
+Area, Window, Screen, Web page, Text and Record in the Screenshot tile of Eddeh's panel.
 
 For long pages, [whole web page capture](https://eddeh.app/full-page-screenshot/) saves a page as one tall image with sticky headers shown once. To copy words instead of a picture of them, [text from the screen](https://eddeh.app/copy-text-from-screen/) reads any area you drag over and puts the text on the clipboard.
 
@@ -1813,7 +2542,7 @@ Not as a whole, and macOS doesn't let you. Clear the parts that come back by the
 
 ### Is Eddeh a Mac cleaner?
 
-No. It shows what takes the space and says what is safe to clear, but never deletes anything. You clear what you choose, in Finder or in the app.
+No. It shows what takes the space and says what is safe to clear, but never deletes anything by itself. You clear what you choose, in Finder or in the app.
 
 
 ---
@@ -1938,7 +2667,7 @@ If you have ever copied a link, then copied something else and lost the link, th
 | Pinning | No | Yes |
 | Images and files | Yes | Yes, images up to 300 MB in total |
 | Paste as plain text | Apple doesn't document it | Hold Option while you paste |
-| Passwords | Apple doesn't say whether it skips them | Skips what password managers mark as concealed |
+| Passwords | Apple doesn't say whether it skips them | Skips what password managers mark as concealed; hides other passwords and keys it recognizes |
 
 If 8 hours or a week of history is enough and you are on Tahoe, Spotlight's is fine. A manager is worth it for pinned snippets, a month of history, plain text pasting, or an older Mac.
 
@@ -1950,7 +2679,7 @@ A clipboard manager watches what you copy and keeps it. You open it with a hotke
 | --- | --- |
 | What it keeps | Text only, or also images and files. |
 | How long | A day, a month, or forever. |
-| Passwords | It should skip what password managers copy. |
+| Passwords | It should skip what password managers copy, and not keep keys you copy from elsewhere. |
 | Where it's stored | On your Mac, or synced through a server. |
 | Pinning | Keep snippets you paste often at the top. |
 
@@ -1958,7 +2687,7 @@ A clipboard manager watches what you copy and keeps it. You open it with a hotke
 
 Press ⌃⌥V and a panel lists what you copied: text with its formatting, links, images and files, each with the app it came from and how long ago.
 
-![Eddeh's clipboard history with a pinned line of text, then a link, a color, code, a PDF and an image](https://eddeh.app/img/clipboard.png)
+![Eddeh's clipboard history with a pinned line of text, then a link, a GitHub token and a password shown only as dots, a PDF, a shopping list and an image](https://eddeh.app/img/clipboard.png)
 
 Pinned items at the top, then everything you copied, newest first.
 
@@ -1971,6 +2700,8 @@ Eddeh keeps up to 200 items for 30 days, and images up to 300 MB in total. Pinne
 ### Passwords stay out
 
 Items that password managers mark as concealed or temporary are skipped, and nothing is recorded while 1Password, Bitwarden, Keychain Access or another password manager is in front. Eddeh's own [password generator](https://eddeh.app/password-generator/) marks its copies the same way, and clears them from the clipboard after a minute.
+
+Passwords, API keys and tokens copied from anywhere else are recognized on your Mac and hidden: the panel shows only their kind and dots, they are never saved to disk, search doesn't find them, and they are gone 10 minutes after you copied them. It catches most of them, not all: a password of plain words or a short code can slip through.
 
 ## How to clear your clipboard history
 
@@ -2011,7 +2742,7 @@ On macOS 26.1 and later, click Clear Clipboard History in System Settings, Spotl
 
 ### Does a clipboard manager see my passwords?
 
-A good one skips items password managers mark as concealed. Eddeh skips them and records nothing while a password manager is in front.
+A good one skips items password managers mark as concealed. Eddeh skips them, records nothing while a password manager is in front, and hides other passwords and keys it recognizes, keeping them in memory for 10 minutes only.
 
 
 ---
@@ -2132,7 +2863,7 @@ A live copy is a picture of the hidden icon as it looks right now, refreshed eve
 
 Click a copy and Eddeh brings out only that icon, clicks it so its own menu opens, and puts it back afterwards. The rest stay hidden.
 
-![Eddeh's panel with a Hidden icons tile showing three hidden menu bar icons and their names](https://eddeh.app/img/panel.png)
+![Eddeh's panel with a Hidden icons tile showing five hidden menu bar icons and their names](https://eddeh.app/img/panel.png)
 
 The same copies in Eddeh's panel, with their names.
 
@@ -2238,10 +2969,13 @@ Eddeh puts those tools behind one menu bar icon, each with its own hotkey. The n
 | A whole web page as one image | A browser extension | [Web page](https://eddeh.app/full-page-screenshot/), ⌃⌥U |
 | Text out of a picture | An OCR app | [Text from the screen](https://eddeh.app/copy-text-from-screen/), ⌃⌥T |
 | Copy and paste history | A clipboard manager | [Clipboard](https://eddeh.app/clipboard-manager/), ⌃⌥V |
+| Links without tracking | A link cleaner extension | [Clean link](https://eddeh.app/remove-tracking-from-links/), ⌃⌥L |
 | Files to a phone or a PC | A file sharing app | [Send files](https://eddeh.app/send-files/), ⌃⌥S |
+| Smaller pictures and videos, or a GIF | A converter app or website | [Convert](https://eddeh.app/compress-images-videos-mac/) |
 | Speech to text | A dictation app | [Voice typing](https://eddeh.app/voice-typing/), hold fn |
 | Copy or translate selected text | A selection toolbar | [Text actions](https://eddeh.app/translate-selected-text/), ⌃⌥X |
 | A color from the screen | A color picker | [Color picker](https://eddeh.app/color-picker/), ⌃⌥C |
+| Read or make a QR code | A QR code app | [QR codes](https://eddeh.app/qr-code-scanner-mac/), ⌃⌥J |
 | Draw on the screen as you present | A screen annotation app | [Draw](https://eddeh.app/draw-on-screen-mac/), ⌃⌥Q |
 | Measure on screen | A ruler app | [Screen ruler](https://eddeh.app/screen-ruler/), ⌃⌥R |
 | A strong password | A generator website | [Password generator](https://eddeh.app/password-generator/), ⌃⌥G |
@@ -2249,27 +2983,29 @@ Eddeh puts those tools behind one menu bar icon, each with its own hotkey. The n
 | External monitor brightness | A brightness app | [Display brightness](https://eddeh.app/external-monitor-brightness/), ⌃⌥B |
 | Mute the microphone anywhere | A mute app | [Volume and microphone](https://eddeh.app/mute-microphone-mac/) |
 | Stop the Mac sleeping | A caffeine app | [Keep awake](https://eddeh.app/keep-mac-awake/), ⌃⌥E |
+| Lock the keyboard to wipe it | A keyboard cleaning app | [Clean keys](https://eddeh.app/lock-keyboard-to-clean-mac/) |
 | CPU, memory, force quit | A system monitor | [Activity](https://eddeh.app/cpu-memory-monitor/), ⌃⌥M |
 | What fills the disk, and what is safe to clear | A disk space app | [Storage](https://eddeh.app/clear-system-data-mac/) |
+| Remove an app with its leftovers | An uninstaller | [Uninstall](https://eddeh.app/uninstall-apps-mac/) |
 | Drive and battery health | A disk or battery app | [Storage and battery](https://eddeh.app/mac-ssd-battery-health/) |
 | Internet speed | A speed test website | [Internet speed](https://eddeh.app/internet-speed-test/), ⌃⌥K |
 | Save a video, audio or transcript | A downloader | [Download](https://eddeh.app/video-downloader/), ⌃⌥Y |
 
 ## One panel, six tiles
 
-Eddeh's panel is six tiles in two columns, in the grays of Control Center. Each tile shows its three most used controls. Rest the pointer on a tile and it opens to show the rest; move away and it closes.
+Eddeh's panel is six tiles in two columns, in the grays of Control Center. Each tile shows all of its controls, so everything is one click away.
 
-![Eddeh's panel with six tiles: Screenshot, Tools, Hidden icons, Enable, Resources, and Brightness and sound](https://eddeh.app/img/panel.png)
+![Eddeh's panel with six tiles: Tools, Hidden icons, Brightness and sound, Enable, Screenshot and Resources](https://eddeh.app/img/panel.png)
 
-Eddeh's panel. The small +2 or +3 says how many more controls a tile holds.
+Eddeh's panel. Every tile shows all of its controls.
 
 | Tile | What is in it |
 | --- | --- |
-| Screenshot | Area, Window, Screen, Web page, Text |
-| Tools | Clipboard, Colors, Ruler, Password, Download, Send |
+| Screenshot | Area, Window, Screen, Web page, Text, Record |
+| Tools | Clipboard, Clean link, Colors, Ruler, Password, Download, Send, Convert, Windows, Draw, QR, Clean keys |
 | Hidden icons | Live copies of the menu bar icons you hid, with their names |
-| Enable | Switches: Tidy icons, Keep awake, Text actions, Voice typing |
-| Resources | CPU, memory, disk, battery and internet speed as plain numbers |
+| Enable | Switches: Tidy icons, Keep awake, Text actions, Voice typing, Text boxes |
+| Resources | CPU, memory, disk, battery and internet speed, each in a small ring |
 | Brightness and sound | A slider for each screen, the volume and the microphone, with mute |
 
 Most of the time you won't open it at all: nearly every tool has a ⌃⌥ hotkey.

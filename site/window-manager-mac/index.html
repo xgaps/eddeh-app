@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snap windows on Mac: halves, thirds, layouts | Eddeh</title>
+<meta name="description" content="Snap Mac windows to halves, thirds and quarters with ⌃⌥ and the arrows or by dragging, save layouts, and put windows back when a monitor reconnects. Free.">
+<link rel="canonical" href="https://eddeh.app/window-manager-mac/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eddeh">
+<meta property="og:title" content="Snap windows on Mac: halves, thirds, layouts | Eddeh">
+<meta property="og:description" content="Snap Mac windows to halves, thirds and quarters with ⌃⌥ and the arrows or by dragging, save layouts, and put windows back when a monitor reconnects. Free.">
+<meta property="og:url" content="https://eddeh.app/window-manager-mac/">
+<meta property="og:image" content="https://eddeh.app/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script id="counterscale-script" data-site-id="eddeh" src="https://analytics.gapsinc.xyz/tracker.js" defer></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YEZ688CTXP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YEZ688CTXP');
+  // download_click: every click on a Download button. link_type "file" is
+  // the DMG itself (the download page's button and its table of releases),
+  // "download_page" a click through to eddeh.app/download/.
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var file = /\.dmg([?#]|$)/i.test(href);
+    if (!file && !/(^|\/)download\/?([?#]|$)/.test(href)) return;
+    gtag('event', 'download_click', {
+      button_location: a.getAttribute('data-dl') || 'other',
+      link_type: file ? 'file' : 'download_page',
+      file_name: file ? new URL(a.href, location.href).pathname.split('/').pop() : '(download page)',
+      app_version: a.getAttribute('data-v') || '0.2.5',
+      link_url: a.href,
+      transport_type: 'beacon'
+    });
+  }, true);
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Snap and arrange windows on your Mac", "description": "Snap Mac windows to halves, thirds and quarters with ⌃⌥ and the arrows or by dragging, save layouts, and put windows back when a monitor reconnects. Free.", "dateModified": "2026-12-28", "mainEntityOfPage": "https://eddeh.app/window-manager-mac/", "image": "https://eddeh.app/img/windows.png", "author": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}, "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I snap windows side by side on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Press ⌃⌥← on one window and ⌃⌥→ on the other in Eddeh. On macOS 15 and later you can also drag them to the screen's left and right edges."}}, {"@type": "Question", "name": "How do I split my Mac screen into thirds?", "acceptedAnswer": {"@type": "Answer", "text": "Press ⌃⌥← or ⌃⌥→ twice for two thirds, three times for one third."}}, {"@type": "Question", "name": "Why are my windows all on the laptop after I reconnect a monitor?", "acceptedAnswer": {"@type": "Answer", "text": "macOS moves them when the screen goes away and doesn't move them back. Eddeh puts them back where they were by itself."}}, {"@type": "Question", "name": "Does it work with two monitors?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every key works on the screen the window is on, and ⌃⌥⌘← or ⌃⌥⌘→ moves it to the other one."}}, {"@type": "Question", "name": "Is it a Rectangle or Magnet alternative?", "acceptedAnswer": {"@type": "Answer", "text": "For halves, thirds, quarters and layouts, yes, and it's free. Rectangle has more places and shortcuts you can change; Eddeh's keys are fixed."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "Windows", "item": "https://eddeh.app/window-manager-mac/"}]}</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="Eddeh home">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" width="7" height="7" rx="1.8" fill="#33a6ff"/><rect y="9" width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" y="9" width="7" height="7" rx="1.8" fill="currentColor"/></svg>
+    Eddeh
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a class="by" href="https://gapslabs.co/">by gaps labs</a>
+    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.5</span></a>
+  </nav>
+</header>
+
+<main class="tool article">
+  <header>
+    <ol class="crumbs"><li><a href="../">Eddeh</a></li><li>Windows</li></ol>
+    <h1>Snap and arrange windows on your Mac</h1>
+    <p class="lede">Press ⌃⌥← or ⌃⌥→ and the front window takes that half of the screen. Press again for two thirds, again for one third. Add ⌃⌥↑ or ⌃⌥↓ for the top or bottom, and you have quarters.</p>
+    <p class="lede">Eddeh also remembers where your windows were for each set of screens. Unplug a monitor and plug it back in, and every window goes back where it was.</p>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="side-box">
+        <p class="side-label">In Eddeh</p><p class="side-name">Windows</p><p class="keys"><kbd>⌃⌥←</kbd><kbd>⌃⌥→</kbd><kbd>⌃⌥↩</kbd></p><p class="side-card">Snap windows to halves, thirds and quarters with the keyboard or by dragging. Save layouts, and get them back when a screen reconnects.</p>
+        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.5</span></a></p>
+        <p class="req">Free, always · macOS 13 or later, Apple silicon</p>
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <p class="side-label">On this page</p>
+        <ol>
+        <li><a href="#snap-with-the-keyboard">Snap with the keyboard</a></li>
+        <li><a href="#snap-by-dragging">Snap by dragging</a></li>
+        <li><a href="#the-windows-panel">The Windows panel</a></li>
+        <li><a href="#save-a-layout">Save a layout</a></li>
+        <li><a href="#windows-back-when-a-screen-reconnects">Windows back when a screen reconnects</a></li>
+        <li><a href="#what-it-can-t-move">What it can&#x27;t move</a></li>
+        <li><a href="#compared-with-macos-and-other-apps">Compared with macOS and other apps</a></li>
+        <li><a href="#permission">Permission</a></li>
+        <li><a href="#questions">Common questions</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <article class="body">
+    <h2 id="snap-with-the-keyboard">Snap with the keyboard</h2>
+    <div class="table"><table><thead><tr><th>Keys</th><th>The front window</th></tr></thead><tbody><tr><td>⌃⌥← or ⌃⌥→</td><td>Left or right half. Again: two thirds, then one third.</td></tr><tr><td>⌃⌥↑ or ⌃⌥↓</td><td>Top or bottom half, keeping the side: left then up is the top left quarter</td></tr><tr><td>⌃⌥↩</td><td>Fills the screen. Again: back to its size before.</td></tr><tr><td>⌃⌥⌘← or ⌃⌥⌘→</td><td>Moves to the other screen, at the same place</td></tr><tr><td>⌃⌥⌘↓</td><td>Stacks the app&#x27;s windows one over the other. Again: puts them back.</td></tr><tr><td>⌃⌥1 to ⌃⌥9</td><td>Puts a saved layout back</td></tr></tbody></table></div>
+    <p>Down on a window at the bottom gives it back the size and place it had before Eddeh first moved it. Halves meet exactly, with no gap between them.</p>
+    <h2 id="snap-by-dragging">Snap by dragging</h2>
+    <p>Drag a window by its title bar to an edge of the screen and a frosted outline shows where it will go. Let go and it snaps there.</p>
+    <ul><li>Left or right edge: that half. Near a corner: a quarter.</li><li>Top edge: the whole screen. Near its corners: the top quarters.</li><li>Bottom edge: the third under the pointer.</li></ul>
+    <p>Only outer edges snap: where one screen meets another, the window carries on across. Dragging is off by default on macOS 15 and later, which snaps windows by itself; turn it on in the Windows panel if you prefer Eddeh&#x27;s.</p>
+    <h2 id="the-windows-panel">The Windows panel</h2>
+    <p>Click Windows in the Tools tile of Eddeh&#x27;s panel for a button for every place, with the front window&#x27;s app named at the top. The panel stays open so you can try a few. It also has Center, which gives the window 70% of the screen in its middle, a row to stack the app&#x27;s windows, and the switches for keys, dragging and putting windows back.</p>
+    <figure class="shot-app"><img src="../img/windows.png" alt="Eddeh&#x27;s Windows panel with buttons for halves, thirds, quarters and the other screen, switches for keyboard moves and edge snapping, layouts, and putting windows back when screens change" width="500" height="387" loading="lazy"><figcaption>The Windows panel: a button per place, the switches and your layouts.</figcaption></figure>
+    <h2 id="save-a-layout">Save a layout</h2>
+    <p>Set your windows up the way you like them, then click Save the Windows as They Are Now in the Windows panel. Your first nine layouts get ⌃⌥1 to ⌃⌥9. Putting one back moves each window to the same part of the same screen, or of the main screen when that one isn&#x27;t connected, and opens the layout&#x27;s apps that aren&#x27;t running. Point at a layout to take the windows as they are now or delete it, and right-click it to rename it.</p>
+    <h2 id="windows-back-when-a-screen-reconnects">Windows back when a screen reconnects</h2>
+    <p>With a laptop and a monitor, macOS piles every window onto the laptop when you unplug, and leaves them there when you plug back in. Eddeh keeps the windows&#x27; places for each set of screens, such as &quot;MacBook alone&quot; and &quot;MacBook with the monitor&quot;, and when the set changes it puts every open window back where it was the last time, then says &quot;Windows back in place&quot;. Turn it off in the Windows panel.</p>
+    <h2 id="what-it-can-t-move">What it can&#x27;t move</h2>
+    <ul><li>Windows on another Space, minimized windows and full screen windows.</li><li>Windows too small to fit a place keep their own size and are kept on the screen.</li></ul>
+    <h2 id="compared-with-macos-and-other-apps">Compared with macOS and other apps</h2>
+    <p>Since macOS 15, you can drag a window to a screen&#x27;s edge to tile it, or use Move &amp; Resize in the Window menu. It has no thirds, no layouts and no memory per set of screens. Rectangle (free, open source) and Magnet are window managers on their own. Eddeh does the everyday part of what they do, alongside the rest of its tools.</p>
+    <h2 id="permission">Permission</h2>
+    <p>Moving other apps&#x27; windows needs Accessibility. Allow Eddeh in System Settings, Privacy &amp; Security, Accessibility. Window titles that Eddeh keeps for its layouts stay on your Mac.</p>
+
+    <h2 id="questions">Common questions</h2>
+    <div class="faq">
+      <div><h3>How do I snap windows side by side on a Mac?</h3><p>Press ⌃⌥← on one window and ⌃⌥→ on the other in Eddeh. On macOS 15 and later you can also drag them to the screen&#x27;s left and right edges.</p></div>
+      <div><h3>How do I split my Mac screen into thirds?</h3><p>Press ⌃⌥← or ⌃⌥→ twice for two thirds, three times for one third.</p></div>
+      <div><h3>Why are my windows all on the laptop after I reconnect a monitor?</h3><p>macOS moves them when the screen goes away and doesn&#x27;t move them back. Eddeh puts them back where they were by itself.</p></div>
+      <div><h3>Does it work with two monitors?</h3><p>Yes. Every key works on the screen the window is on, and ⌃⌥⌘← or ⌃⌥⌘→ moves it to the other one.</p></div>
+      <div><h3>Is it a Rectangle or Magnet alternative?</h3><p>For halves, thirds, quarters and layouts, yes, and it&#x27;s free. Rectangle has more places and shortcuts you can change; Eddeh&#x27;s keys are fixed.</p></div>
+    </div>
+    </article>
+  </div>
+
+  <section class="keep">
+    <h2>Keep reading</h2>
+    <ul class="cards">
+      <li><a href="../external-monitor-brightness/"><b>Display brightness</b><span>One slider for every screen, external monitors included, and the brightness keys can follow your pointer.</span></a></li>
+      <li><a href="../hide-menu-bar-icons/"><b>Hidden menu bar icons</b><span>Hide the icons you rarely use and see them as live copies in Eddeh.</span></a></li>
+      <li><a href="../mac-utilities-in-one-app/"><b>Mac utilities in one app</b><span>The small Mac utilities people install one by one, and how one menu bar app keeps screenshots, clipboard history, a color picker and more together.</span></a></li>
+      <li><a href="../keep-mac-awake/"><b>Keep awake</b><span>Keep your Mac from sleeping for a while, while an app runs, or on a schedule.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="../">eddeh.app</a>
+  <span>© 2026 gaps labs</span>
+</footer>
+
+</body>
+</html>

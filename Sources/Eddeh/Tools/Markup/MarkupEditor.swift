@@ -31,6 +31,10 @@ final class MarkupEditor {
     private let window = MarkupWindow()
     private let canvas: MarkupCanvasView
     private let matView = MarkupFrameView()
+    /// The background the picture stands on, when it has one.
+    private let backdropView = MarkupBackdropView()
+    /// The visible part of the screen the editor opened on.
+    private var screenFrame = NSRect(x: 0, y: 0, width: 1280, height: 720)
     private let bar: NSHostingView<MarkupBar>
     private weak var model: AppModel?
     private var previousApp: NSRunningApplication?
@@ -72,6 +76,7 @@ final class MarkupEditor {
             copy: { [weak self] in self?.copy() }))
         window.onKey = { [weak self] event in self?.key(event) ?? false }
         canvas.onKey = { [weak self] event in self?.key(event) ?? false }
+        session.onLayout = { [weak self] in self?.relayOut() }
     }
 
     private func show(previousApp front: NSRunningApplication?) {
@@ -83,10 +88,12 @@ final class MarkupEditor {
         let screen = NSScreen.screens.first { NSMouseInRect(mouse, $0.frame, false) } ?? NSScreen.main
         let root = NSView(frame: .zero)
         root.addSubview(matView)
+        root.addSubview(backdropView)
         root.addSubview(canvas)
         root.addSubview(bar)
         window.contentView = root
-        layOut(in: screen?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1280, height: 720))
+        screenFrame = screen?.visibleFrame ?? screenFrame
+        layOut(in: screenFrame)
         // Typing a text needs Eddeh active, as the Clipboard's search does.
         NSApp.activate(ignoringOtherApps: true)
         window.makeKeyAndOrderFront(nil)
@@ -97,10 +104,15 @@ final class MarkupEditor {
     /// The picture at its own size where the screen has room (a small one
     /// up to twice that, so there is room to draw) in its frame, the bar
     /// centered under it, and the window just around the two, in the
-    /// middle of the screen.
-    private func layOut(in visible: NSRect) {
+    /// middle of the screen, or around `center` once it is open. With a
+    /// background the picture and its background are fitted together.
+    private func layOut(in visible: NSRect, center: NSPoint? = nil) {
         let barSize = bar.fittingSize
-        let points = CGSize(width: session.size.width / session.unit, height: session.size.height / session.unit)
+        let unit = session.unit
+        let backdrop = session.backdrop
+        let placed = backdrop?.layout(for: session.size, unit: unit)
+        let whole = placed?.size ?? session.size
+        let points = CGSize(width: whole.width / unit, height: whole.height / unit)
         let mat = Self.mat
         let room = CGSize(width: max(200, visible.width - 80 - 2 * mat),
                           height: max(120, visible.height - 80 - 2 * mat - Self.gap - barSize.height))
@@ -114,14 +126,46 @@ final class MarkupEditor {
         let framed = CGSize(width: shown.width + 2 * mat, height: shown.height + 2 * mat)
         let width = max(framed.width, barSize.width)
         let height = framed.height + Self.gap + barSize.height
-        window.setFrame(NSRect(x: (visible.midX - width / 2).rounded(), y: (visible.midY - height / 2).rounded(),
-                               width: width, height: height), display: false)
+        let middle = center ?? NSPoint(x: visible.midX, y: visible.midY)
+        let x = min(max(middle.x - width / 2, visible.minX), max(visible.minX, visible.maxX - width))
+        let y = min(max(middle.y - height / 2, visible.minY), max(visible.minY, visible.maxY - height))
+        window.setFrame(NSRect(x: x.rounded(), y: y.rounded(), width: width, height: height), display: false)
         // The root's y runs up: the bar is at the bottom.
         bar.frame = NSRect(x: ((width - barSize.width) / 2).rounded(), y: 0,
                            width: barSize.width, height: barSize.height)
         matView.frame = NSRect(x: ((width - framed.width) / 2).rounded(), y: barSize.height + Self.gap,
                              width: framed.width, height: framed.height)
-        canvas.frame = matView.frame.insetBy(dx: mat, dy: mat)
+        let inner = matView.frame.insetBy(dx: mat, dy: mat)
+        backdropView.frame = inner
+        backdropView.wantsLayer = true
+        backdropView.layer?.cornerRadius = MarkupFrameView.radius - mat
+        backdropView.layer?.masksToBounds = true
+        guard let backdrop, let placed else {
+            canvas.frame = inner
+            canvas.layer?.cornerRadius = MarkupFrameView.radius - mat
+            backdropView.show(nil, layout: nil, unit: unit, image: session.image)
+            return
+        }
+        // View points per pixel of the picture; the layout's y runs down.
+        let k = inner.width / whole.width
+        let picture = placed.picture
+        let left = (picture.minX * k).rounded(), top = (picture.minY * k).rounded()
+        let size = CGSize(width: max(1, (picture.width * k).rounded()), height: max(1, (picture.height * k).rounded()))
+        canvas.frame = NSRect(x: inner.minX + left, y: inner.maxY - top - size.height,
+                              width: size.width, height: size.height)
+        canvas.layer?.cornerRadius = backdrop.radius(for: picture.size, unit: unit) * k
+        backdropView.show(backdrop, layout: placed, unit: unit, image: session.image)
+    }
+
+    /// A background was put on, changed or taken away: the window is laid
+    /// out again around where it is.
+    private func relayOut() {
+        canvas.endTyping()
+        let frame = window.frame
+        layOut(in: screenFrame, center: NSPoint(x: frame.midX, y: frame.midY))
+        canvas.needsLayout = true
+        canvas.refresh()
+        window.invalidateShadow()
     }
 
     // MARK: Keys
@@ -170,6 +214,11 @@ final class MarkupEditor {
             return true
         default:
             break
+        }
+        if letter == "g" {
+            // The background on (as last time) or off.
+            session.backdrop = session.backdrop == nil ? .saved : nil
+            return true
         }
         if let tool = MarkupTool.allCases.first(where: { $0.key == letter }) {
             session.tool = tool
@@ -256,9 +305,19 @@ final class MarkupEditor {
         guard let made = finished(), let model else { return failed() }
         let kept = session.crop ?? session.bounds
         let zoom = canvas.zoom
-        let inCanvas = NSRect(x: kept.minX * zoom, y: kept.minY * zoom,
-                              width: kept.width * zoom, height: kept.height * zoom)
-        let onScreen = window.convertToScreen(canvas.convert(inCanvas, to: nil))
+        let onScreen: NSRect
+        if session.backdrop != nil {
+            // The picture with its background (around the crop, if any),
+            // at the editor's zoom, centered where the background was.
+            let around = window.convertToScreen(backdropView.convert(backdropView.bounds, to: nil))
+            let size = CGSize(width: CGFloat(made.image.width) * zoom, height: CGFloat(made.image.height) * zoom)
+            onScreen = NSRect(x: around.midX - size.width / 2, y: around.midY - size.height / 2,
+                              width: size.width, height: size.height)
+        } else {
+            let inCanvas = NSRect(x: kept.minX * zoom, y: kept.minY * zoom,
+                                  width: kept.width * zoom, height: kept.height * zoom)
+            onScreen = window.convertToScreen(canvas.convert(inCanvas, to: nil))
+        }
         let kind = session.kind
         close()
         MarkupPin.show(image: made.image, url: made.url, kind: kind, frame: onScreen, model: model)
@@ -270,6 +329,7 @@ final class MarkupEditor {
         guard Self.current === self else { return }
         Self.current = nil
         session.onChange = {}
+        session.onLayout = {}
         window.orderOut(nil)
         if returnsFocus, NSApp.isActive, let previousApp, !previousApp.isTerminated,
            previousApp != NSRunningApplication.current {
@@ -318,6 +378,12 @@ final class MarkupEditor {
             "canUndo": session.canUndo,
             "canRedo": session.canRedo,
             "crop": session.crop.map(numbers) ?? [],
+            "backdrop": session.backdrop.map {
+                ["style": $0.style.rawValue, "padding": Double($0.padding), "shadow": Double($0.shadow),
+                 "rounded": $0.rounded, "ratio": $0.ratio.rawValue,
+                 "shown": numbers(window.convertToScreen(backdropView.convert(backdropView.bounds, to: nil)))]
+                    as [String: Any]
+            } ?? [:],
             "key": window.isKeyWindow,
             "shapes": session.shapes.map {
                 ["kind": $0.kind.rawValue, "from": [Int($0.start.x), Int($0.start.y)],

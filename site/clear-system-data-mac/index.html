@@ -40,14 +40,14 @@
       button_location: a.getAttribute('data-dl') || 'other',
       link_type: file ? 'file' : 'download_page',
       file_name: file ? new URL(a.href, location.href).pathname.split('/').pop() : '(download page)',
-      app_version: a.getAttribute('data-v') || '0.2.4',
+      app_version: a.getAttribute('data-v') || '0.2.5',
       link_url: a.href,
       transport_type: 'beacon'
     });
   }, true);
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to clear System Data on a Mac", "description": "What System Data is on a Mac, what you can clear safely, what to leave alone, and why it grows past 100 GB. With a free app that shows it part by part.", "dateModified": "2026-12-27", "mainEntityOfPage": "https://eddeh.app/clear-system-data-mac/", "image": "https://eddeh.app/img/storage.png", "author": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}, "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I reduce System Data storage on my Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Clear app caches, delete old installers and iPhone backups, let Time Machine's local snapshots go, clear developer files you don't need, and restart. Eddeh's Storage view shows which of these is the big one on your Mac."}}, {"@type": "Question", "name": "Why is my System Data suddenly so high?", "acceptedAnswer": {"@type": "Answer", "text": "Usually one new large thing: Time Machine snapshots after you deleted a lot, a big app cache, a new iPhone backup, a virtual machine or a macOS update. Restart, wait a day for snapshots to go, then look again."}}, {"@type": "Question", "name": "Is it normal to have 100 GB of System Data?", "acceptedAnswer": {"@type": "Answer", "text": "There is no normal number. On a Mac with developer tools, virtual machines or many apps, 100 GB is common. On a Mac used for mail and the web, look for one large backup or cache."}}, {"@type": "Question", "name": "Why do I have 400 GB of System Data?", "acceptedAnswer": {"@type": "Answer", "text": "Something very large is counted there, such as a virtual machine, Docker's disk image, years of iPhone backups or a stuck snapshot. A tool that lists the space by app finds it in a minute."}}, {"@type": "Question", "name": "Is it safe to delete System Data?", "acceptedAnswer": {"@type": "Answer", "text": "Not as a whole, and macOS doesn't let you. Clear the parts that come back by themselves, such as caches, and leave folders you don't recognize."}}, {"@type": "Question", "name": "Is Eddeh a Mac cleaner?", "acceptedAnswer": {"@type": "Answer", "text": "No. It shows what takes the space and says what is safe to clear, but never deletes anything. You clear what you choose, in Finder or in the app."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to clear System Data on a Mac", "description": "What System Data is on a Mac, what you can clear safely, what to leave alone, and why it grows past 100 GB. With a free app that shows it part by part.", "dateModified": "2026-12-28", "mainEntityOfPage": "https://eddeh.app/clear-system-data-mac/", "image": "https://eddeh.app/img/storage.png", "author": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}, "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I reduce System Data storage on my Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Clear app caches, delete old installers and iPhone backups, let Time Machine's local snapshots go, clear developer files you don't need, and restart. Eddeh's Storage view shows which of these is the big one on your Mac."}}, {"@type": "Question", "name": "Why is my System Data suddenly so high?", "acceptedAnswer": {"@type": "Answer", "text": "Usually one new large thing: Time Machine snapshots after you deleted a lot, a big app cache, a new iPhone backup, a virtual machine or a macOS update. Restart, wait a day for snapshots to go, then look again."}}, {"@type": "Question", "name": "Is it normal to have 100 GB of System Data?", "acceptedAnswer": {"@type": "Answer", "text": "There is no normal number. On a Mac with developer tools, virtual machines or many apps, 100 GB is common. On a Mac used for mail and the web, look for one large backup or cache."}}, {"@type": "Question", "name": "Why do I have 400 GB of System Data?", "acceptedAnswer": {"@type": "Answer", "text": "Something very large is counted there, such as a virtual machine, Docker's disk image, years of iPhone backups or a stuck snapshot. A tool that lists the space by app finds it in a minute."}}, {"@type": "Question", "name": "Is it safe to delete System Data?", "acceptedAnswer": {"@type": "Answer", "text": "Not as a whole, and macOS doesn't let you. Clear the parts that come back by themselves, such as caches, and leave folders you don't recognize."}}, {"@type": "Question", "name": "Is Eddeh a Mac cleaner?", "acceptedAnswer": {"@type": "Answer", "text": "No. It shows what takes the space and says what is safe to clear, but never deletes anything by itself. You clear what you choose, in Finder or in the app."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "Clear System Data on a Mac", "item": "https://eddeh.app/clear-system-data-mac/"}]}</script>
 </head>
 <body>
@@ -59,7 +59,7 @@
   </a>
   <nav class="nav" aria-label="Site">
     <a class="by" href="https://gapslabs.co/">by gaps labs</a>
-    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.4</span></a>
+    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.5</span></a>
   </nav>
 </header>
 
@@ -74,8 +74,8 @@
   <div class="layout">
     <aside class="side">
       <div class="side-box">
-        <p class="side-label">In Eddeh</p><p class="side-name"><a href="../mac-ssd-battery-health/">Storage and battery health</a></p><p class="keys"><kbd>⌃⌥M</kbd></p><p class="side-card">SSD wear, what takes the space app by app, and battery capacity and cycles.</p>
-        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.4</span></a></p>
+        <p class="side-label">In Eddeh</p><p class="side-name"><a href="../mac-ssd-battery-health/">Storage and battery health</a></p><p class="keys"><kbd>⌃⌥M</kbd></p><p class="side-card">SSD wear, what takes the space app by app, uninstalling an app with its leftovers, and battery capacity and cycles.</p>
+        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.5</span></a></p>
         <p class="req">Free, always · macOS 13 or later, Apple silicon</p>
       </div>
       <nav class="toc" aria-label="On this page">
@@ -138,7 +138,7 @@
       <div><h3>Is it normal to have 100 GB of System Data?</h3><p>There is no normal number. On a Mac with developer tools, virtual machines or many apps, 100 GB is common. On a Mac used for mail and the web, look for one large backup or cache.</p></div>
       <div><h3>Why do I have 400 GB of System Data?</h3><p>Something very large is counted there, such as a virtual machine, Docker&#x27;s disk image, years of iPhone backups or a stuck snapshot. A tool that lists the space by app finds it in a minute.</p></div>
       <div><h3>Is it safe to delete System Data?</h3><p>Not as a whole, and macOS doesn&#x27;t let you. Clear the parts that come back by themselves, such as caches, and leave folders you don&#x27;t recognize.</p></div>
-      <div><h3>Is Eddeh a Mac cleaner?</h3><p>No. It shows what takes the space and says what is safe to clear, but never deletes anything. You clear what you choose, in Finder or in the app.</p></div>
+      <div><h3>Is Eddeh a Mac cleaner?</h3><p>No. It shows what takes the space and says what is safe to clear, but never deletes anything by itself. You clear what you choose, in Finder or in the app.</p></div>
     </div>
     </article>
   </div>
@@ -146,7 +146,7 @@
   <section class="keep">
     <h2>Keep reading</h2>
     <ul class="cards">
-      <li><a href="../mac-ssd-battery-health/"><b>Storage and battery health</b><span>SSD wear, what takes the space app by app, and battery capacity and cycles.</span></a></li>
+      <li><a href="../mac-ssd-battery-health/"><b>Storage and battery health</b><span>SSD wear, what takes the space app by app, uninstalling an app with its leftovers, and battery capacity and cycles.</span></a></li>
       <li><a href="../task-manager-for-mac/"><b>Task Manager for Mac</b><span>The Mac&#x27;s Task Manager is two tools: Force Quit (⌘⌥Esc) for frozen apps and Activity Monitor for what uses your CPU and memory. How to use both.</span></a></li>
       <li><a href="../cpu-memory-monitor/"><b>Activity</b><span>CPU, memory, disk, battery and internet at a glance, and every app and process with Quit and Force Quit.</span></a></li>
       <li><a href="../mac-utilities-in-one-app/"><b>Mac utilities in one app</b><span>The small Mac utilities people install one by one, and how one menu bar app keeps screenshots, clipboard history, a color picker and more together.</span></a></li>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compress pictures and videos on Mac, or make a GIF | Eddeh</title>
+<meta name="description" content="Make photos and videos smaller on your Mac, convert HEIC to JPEG or MOV to MP4, or turn a screen recording into a GIF. The original is kept. Free.">
+<link rel="canonical" href="https://eddeh.app/compress-images-videos-mac/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eddeh">
+<meta property="og:title" content="Compress pictures and videos on Mac, or make a GIF | Eddeh">
+<meta property="og:description" content="Make photos and videos smaller on your Mac, convert HEIC to JPEG or MOV to MP4, or turn a screen recording into a GIF. The original is kept. Free.">
+<meta property="og:url" content="https://eddeh.app/compress-images-videos-mac/">
+<meta property="og:image" content="https://eddeh.app/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script id="counterscale-script" data-site-id="eddeh" src="https://analytics.gapsinc.xyz/tracker.js" defer></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YEZ688CTXP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YEZ688CTXP');
+  // download_click: every click on a Download button. link_type "file" is
+  // the DMG itself (the download page's button and its table of releases),
+  // "download_page" a click through to eddeh.app/download/.
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var file = /\.dmg([?#]|$)/i.test(href);
+    if (!file && !/(^|\/)download\/?([?#]|$)/.test(href)) return;
+    gtag('event', 'download_click', {
+      button_location: a.getAttribute('data-dl') || 'other',
+      link_type: file ? 'file' : 'download_page',
+      file_name: file ? new URL(a.href, location.href).pathname.split('/').pop() : '(download page)',
+      app_version: a.getAttribute('data-v') || '0.2.5',
+      link_url: a.href,
+      transport_type: 'beacon'
+    });
+  }, true);
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Make pictures and videos smaller, or turn them into a GIF", "description": "Make photos and videos smaller on your Mac, convert HEIC to JPEG or MOV to MP4, or turn a screen recording into a GIF. The original is kept. Free.", "dateModified": "2027-01-01", "mainEntityOfPage": "https://eddeh.app/compress-images-videos-mac/", "image": "https://eddeh.app/hero.jpg", "author": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}, "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I make a video smaller on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Drop it on Eddeh's Convert panel and click Smaller, Small or Smallest. Or in QuickTime Player, choose File, Export As and a lower resolution."}}, {"@type": "Question", "name": "How do I convert HEIC to JPEG on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Drop the photos on Convert and click JPEG. Preview can also do it one photo at a time with File, Export."}}, {"@type": "Question", "name": "How do I turn a screen recording into a GIF?", "acceptedAnswer": {"@type": "Answer", "text": "Drop it on Convert and pick a GIF size, or click Make a GIF on the recording in Eddeh's capture history."}}, {"@type": "Question", "name": "Does converting change my original file?", "acceptedAnswer": {"@type": "Answer", "text": "No. The result is a new file beside it; the original stays as it was."}}, {"@type": "Question", "name": "Are my files uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Eddeh converts on your Mac with Apple's own frameworks."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "Compress and convert", "item": "https://eddeh.app/compress-images-videos-mac/"}]}</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="Eddeh home">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" width="7" height="7" rx="1.8" fill="#33a6ff"/><rect y="9" width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" y="9" width="7" height="7" rx="1.8" fill="currentColor"/></svg>
+    Eddeh
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a class="by" href="https://gapslabs.co/">by gaps labs</a>
+    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.5</span></a>
+  </nav>
+</header>
+
+<main class="tool article">
+  <header>
+    <ol class="crumbs"><li><a href="../">Eddeh</a></li><li>Compress and convert</li></ol>
+    <h1>Make pictures and videos smaller, or turn them into a GIF</h1>
+    <p class="lede">Drop pictures or videos on Eddeh&#x27;s Convert panel and click what you want: smaller, another format, or a GIF. A HEIC photo becomes a JPEG for a website, a 200 MB screen recording becomes an MP4 small enough for mail, and a recording becomes a GIF for a bug report.</p>
+    <p class="lede">Your original is never changed. The result is saved beside it with a new name, and it all happens on your Mac with Apple&#x27;s own frameworks, so nothing is uploaded.</p>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="side-box">
+        <p class="side-label">In Eddeh</p><p class="side-name">Compress and convert</p><p class="side-card">Drop pictures or videos to make them smaller, save them in another format, or turn a recording into a GIF.</p>
+        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.5</span></a></p>
+        <p class="req">Free, always · macOS 13 or later, Apple silicon</p>
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <p class="side-label">On this page</p>
+        <ol>
+        <li><a href="#how-to-convert-a-file">How to convert a file</a></li>
+        <li><a href="#make-it-smaller">Make it smaller</a></li>
+        <li><a href="#change-the-format">Change the format</a></li>
+        <li><a href="#turn-a-video-into-a-gif">Turn a video into a GIF</a></li>
+        <li><a href="#where-results-go">Where results go</a></li>
+        <li><a href="#questions">Common questions</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <article class="body">
+    <h2 id="how-to-convert-a-file">How to convert a file</h2>
+    <ol><li>Click Convert in the Tools tile of Eddeh&#x27;s panel.</li><li>Drop pictures or videos on the panel, click Choose Files, or click Add Copied Files for files you copied in the Finder.</li><li>Click a button: Smaller, Small or Smallest, a format, or a GIF size. Each button works on every file it fits.</li><li>Each result shows its size before and after. Hover it to copy it, show it in the Finder or send it to a phone with <a href="../send-files/">Send files</a>, or drag it into any app.</li></ol>
+    <p>On a MacBook with a notch, drag files from the Finder onto the notch: two drop places open, Send and Convert. Drop on Convert and the panel opens with your files.</p>
+    <h2 id="make-it-smaller">Make it smaller</h2>
+    <div class="table"><table><thead><tr><th>Button</th><th>Pictures</th><th>Videos (MP4)</th></tr></thead><tbody><tr><td>Smaller</td><td>Same size, high quality</td><td>1080p, HEVC (Apple devices and recent PCs)</td></tr><tr><td>Small</td><td>Up to 2560 px on the long side</td><td>720p, H.264 (plays everywhere)</td></tr><tr><td>Smallest</td><td>Up to 1600 px on the long side</td><td>540p, H.264</td></tr></tbody></table></div>
+    <p>A JPEG stays a JPEG and a HEIC stays a HEIC. A PNG with see-through parts stays a PNG; other PNG, TIFF and BMP pictures become JPEGs, which is usually where most of the space goes. If a result isn&#x27;t at least a little smaller, Eddeh throws it away and says &quot;Already small&quot;.</p>
+    <p>On a sample 1080p screen recording, Smaller saved 30%, Small 49% and Smallest 67%. A 12 megapixel photo came out 13%, 59% and 84% smaller.</p>
+    <h2 id="change-the-format">Change the format</h2>
+    <div class="table"><table><thead><tr><th></th><th>Formats</th></tr></thead><tbody><tr><td>Pictures</td><td>JPEG, PNG, HEIC, TIFF, and WebP where macOS can write it</td></tr><tr><td>Videos</td><td>MP4, MOV, or the sound alone as M4A</td></tr></tbody></table></div>
+    <p>Changing a video between MP4 and MOV copies the picture and sound as they are when it can, so it takes seconds and loses nothing. Photos keep their orientation and their camera, place and caption details.</p>
+    <h2 id="turn-a-video-into-a-gif">Turn a video into a GIF</h2>
+    <div class="table"><table><thead><tr><th>Size</th><th>Width</th><th>Frames a second</th></tr></thead><tbody><tr><td>Small</td><td>480 px</td><td>10</td></tr><tr><td>Medium</td><td>640 px</td><td>12</td></tr><tr><td>Large</td><td>960 px</td><td>15</td></tr></tbody></table></div>
+    <p>GIFs loop and play anywhere a picture shows: a bug report, a pull request, a chat without video previews. Clips up to a minute long work; a longer clip gets fewer frames a second.</p>
+    <p>Your own recordings are one click away: in the capture history, hover a <a href="../screen-recorder-mac/">screen recording</a> and click Make a GIF, or right-click any capture and choose Compress or Convert.</p>
+    <h2 id="where-results-go">Where results go</h2>
+    <ul><li>Beside the original, as &quot;name (smaller).jpg&quot;, &quot;name.png&quot; or &quot;name.gif&quot;. A name that is taken gets a number.</li><li>Results of Eddeh&#x27;s own captures, and files in folders Eddeh can&#x27;t write to, go to Downloads.</li><li>Nothing is ever overwritten, and the original is never deleted.</li></ul>
+
+    <h2 id="questions">Common questions</h2>
+    <div class="faq">
+      <div><h3>How do I make a video smaller on a Mac?</h3><p>Drop it on Eddeh&#x27;s Convert panel and click Smaller, Small or Smallest. Or in QuickTime Player, choose File, Export As and a lower resolution.</p></div>
+      <div><h3>How do I convert HEIC to JPEG on a Mac?</h3><p>Drop the photos on Convert and click JPEG. Preview can also do it one photo at a time with File, Export.</p></div>
+      <div><h3>How do I turn a screen recording into a GIF?</h3><p>Drop it on Convert and pick a GIF size, or click Make a GIF on the recording in Eddeh&#x27;s capture history.</p></div>
+      <div><h3>Does converting change my original file?</h3><p>No. The result is a new file beside it; the original stays as it was.</p></div>
+      <div><h3>Are my files uploaded?</h3><p>No. Eddeh converts on your Mac with Apple&#x27;s own frameworks.</p></div>
+    </div>
+    </article>
+  </div>
+
+  <section class="keep">
+    <h2>Keep reading</h2>
+    <ul class="cards">
+      <li><a href="../screen-recorder-mac/"><b>Screen recording</b><span>Drag over an area and record it as an MP4 with the pointer. Resize or move it while it records. Copied and kept with your captures.</span></a></li>
+      <li><a href="../send-files/"><b>Send files</b><span>Send files to any phone or computer on your network. They scan a code and download; no app needed.</span></a></li>
+      <li><a href="../screenshot-app/"><b>Screenshots</b><span>Capture an area, a window or the whole screen. Every shot is copied and kept in a history.</span></a></li>
+      <li><a href="../annotate-screenshot-mac/"><b>Screenshot markup</b><span>Click a capture to mark it up: arrows, boxes, circles, a pen, text, a highlighter, blur and crop. Put it on a background with a shadow, then copy it.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="../">eddeh.app</a>
+  <span>© 2026 gaps labs</span>
+</footer>
+
+</body>
+</html>

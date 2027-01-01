@@ -40,13 +40,13 @@
       button_location: a.getAttribute('data-dl') || 'other',
       link_type: file ? 'file' : 'download_page',
       file_name: file ? new URL(a.href, location.href).pathname.split('/').pop() : '(download page)',
-      app_version: a.getAttribute('data-v') || '0.2.4',
+      app_version: a.getAttribute('data-v') || '0.2.5',
       link_url: a.href,
       transport_type: 'beacon'
     });
   }, true);
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Download a video, its audio or its transcript", "description": "Download videos from YouTube and other sites on your Mac: MP4 up to 4K, audio as MP3 or M4A, or the transcript as text. Paste a link and choose.", "dateModified": "2026-12-25", "mainEntityOfPage": "https://eddeh.app/video-downloader/", "image": "https://eddeh.app/img/download-progress.png", "author": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}, "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Download a video, its audio or its transcript", "description": "Download videos from YouTube and other sites on your Mac: MP4 up to 4K, audio as MP3 or M4A, or the transcript as text. Paste a link and choose.", "dateModified": "2026-12-28", "mainEntityOfPage": "https://eddeh.app/video-downloader/", "image": "https://eddeh.app/img/download-progress.png", "author": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}, "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I download a YouTube video on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Press ⌃⌥Y in Eddeh, paste the link, choose Video and a quality, and click download. It saves an MP4 in Downloads."}}, {"@type": "Question", "name": "How do I turn a YouTube video into an MP3 on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Choose Audio in the same panel and pick MP3 or M4A."}}, {"@type": "Question", "name": "How do I get a YouTube transcript?", "acceptedAnswer": {"@type": "Answer", "text": "Choose Transcript in the same panel. See how it works."}}, {"@type": "Question", "name": "Why won't my 4K video play in QuickTime?", "acceptedAnswer": {"@type": "Answer", "text": "YouTube only offers 4K in VP9 or AV1. Play it in VLC or IINA, or choose 1080p."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "Video and audio download", "item": "https://eddeh.app/video-downloader/"}]}</script>
 </head>
@@ -59,7 +59,7 @@
   </a>
   <nav class="nav" aria-label="Site">
     <a class="by" href="https://gapslabs.co/">by gaps labs</a>
-    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.4</span></a>
+    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.5</span></a>
   </nav>
 </header>
 
@@ -75,7 +75,7 @@
     <aside class="side">
       <div class="side-box">
         <p class="side-label">In Eddeh</p><p class="side-name">Video and audio download</p><p class="keys"><kbd>⌃⌥Y</kbd></p><p class="side-card">Paste a link and save the video, its audio as MP3 or M4A, or a transcript.</p>
-        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.4</span></a></p>
+        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.5</span></a></p>
         <p class="req">Free, always · macOS 13 or later, Apple silicon</p>
       </div>
       <nav class="toc" aria-label="On this page">
@@ -93,7 +93,7 @@
 
     <article class="body">
     <h2 id="how-to-download">How to download</h2>
-    <ol><li>Press ⌃⌥Y, or rest the pointer on the panel&#x27;s Tools tile and click Download. A link on your clipboard is filled in.</li><li>Check the thumbnail and title.</li><li>Choose Video (and a quality), Audio (MP3 or M4A) or Transcript.</li><li>Click the button. Progress shows the size and speed; you can close the panel meanwhile.</li></ol>
+    <ol><li>Press ⌃⌥Y, or click Download in the Tools tile of Eddeh&#x27;s panel. A link on your clipboard is filled in.</li><li>Check the thumbnail and title.</li><li>Choose Video (and a quality), Audio (MP3 or M4A) or Transcript.</li><li>Click the button. Progress shows the size and speed; you can close the panel meanwhile.</li></ol>
     <figure class="shot-app"><img src="../img/download-progress.png" alt="Eddeh downloading a video at 720p with size and speed" width="364" height="281" loading="lazy"><figcaption>A video downloading, with size and speed.</figcaption></figure>
     <h2 id="formats-and-quality">Formats and quality</h2>
     <div class="table"><table><thead><tr><th>Choice</th><th>You get</th></tr></thead><tbody><tr><td>Video, Best</td><td>The highest quality available, as MP4</td></tr><tr><td>Video, 4K to 360p</td><td>Only the heights the video has</td></tr><tr><td>Audio, M4A</td><td>The original audio track, no quality lost</td></tr><tr><td>Audio, MP3</td><td>Converted, plays everywhere</td></tr><tr><td>Transcript</td><td>A text file with paragraphs, also copied</td></tr></tbody></table></div>

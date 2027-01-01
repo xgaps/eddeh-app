@@ -366,6 +366,20 @@ final class ClipboardHistory: ObservableObject {
         if !items.contains(where: { $0.id == selectedID }) { selectedID = nil }
     }
 
+    /// Clean link: the tracked copy goes once its clean one is on the
+    /// clipboard (the 0.5 s check records that one). Pinned ones stay.
+    func forgetText(_ text: String) {
+        guard let item = items.first(where: { $0.kind == .text && $0.text == text && !$0.pinned && $0.secret == nil }) else { return }
+        delete(item)
+    }
+
+    /// An edited item in place of the one with its id (Clean link).
+    func replace(_ item: ClipItem) {
+        guard let index = items.firstIndex(where: { $0.id == item.id }) else { return }
+        items[index] = item
+        save()
+    }
+
     func delete(_ item: ClipItem) {
         items.removeAll { $0.id == item.id }
         removeFiles(of: item)

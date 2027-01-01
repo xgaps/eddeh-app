@@ -2,8 +2,8 @@
 
 Eddeh is a free, open source Mac app that lives in your MacBook's notch and
 menu bar: many small everyday tools behind one icon. Screenshots, clipboard
-history, text from the screen, a color picker, window snapping, voice typing,
-keep awake and more. On a Mac without a notch it opens from the menu bar.
+history, text from the screen, QR codes, a color picker, window snapping, voice
+typing, keep awake and more. On a Mac without a notch it opens from the menu bar.
 
 <p align="center"><img src="site/img/readme-hero.png" width="100%" alt="Eddeh's panel opening out of a MacBook's notch"></p>
 
@@ -23,6 +23,7 @@ Every tool has a hotkey with ⌃⌥ (Control and Option).
 | Copy text from the screen, as Markdown with headings, lists and tables | ⌃⌥T |
 | Record an area of the screen as a video (.mp4, with the pointer, no sound); resize or move the area while it records | ⌃⌥⇧A |
 | Mark up a capture: arrows, boxes, circles, pen, text, highlight, blur, crop, keep it on screen | |
+| Put a capture on a background, with padding, a shadow, round corners and a shape (16:9, 4:3, 1:1) | G in markup |
 | Draw on the screen as a presenter, across every screen; marks can fade after a few seconds, and scrolling still works underneath | ⌃⌥Q |
 
 ### Text and typing
@@ -30,6 +31,7 @@ Every tool has a hotkey with ⌃⌥ (Control and Option).
 | Tool | Hotkey |
 | --- | --- |
 | Clipboard history | ⌃⌥V |
+| Clean a copied link: take out utm_ tags, fbclid, gclid and each site's own tracking, and open redirects | ⌃⌥L |
 | Copy and Translate on text selected in any app | ⌃⌥X |
 | Type with your voice: hold fn, speak, let go | fn, ⌃⌥O |
 | Eddeh at text boxes: a small icon beside the box you type in, with the clipboard items that fit it (emails in an email box, links in a website box), voice typing, and a strong password in password boxes | |
@@ -41,8 +43,10 @@ Every tool has a hotkey with ⌃⌥ (Control and Option).
 | --- | --- |
 | Color picker with formats and names | ⌃⌥C |
 | Screen ruler | ⌃⌥R |
+| Read QR codes on the screen, or make one from a link, text or a Wi-Fi network | ⌃⌥J |
 | Download a video, its audio or its transcript (yt-dlp) | ⌃⌥Y |
 | Send files to phones and computers nearby (a QR link, or the LocalSend protocol) | ⌃⌥S |
+| Convert pictures and videos: make them smaller, change their format, or turn a recording into a GIF | |
 
 ### Windows and the menu bar
 
@@ -61,10 +65,12 @@ Every tool has a hotkey with ⌃⌥ (Control and Option).
 | Keep the Mac awake, with timers and schedules | ⌃⌥E |
 | CPU, memory, processes, battery health, SSD health | ⌃⌥M |
 | Storage: what takes the space, app by app, and what is safe to clear | |
+| Uninstall an app with the caches, settings and support files it left, all shown first and moved to the Trash | |
+| Clean keys: lock the keyboard for a minute while you wipe it | |
 | Internet speed test, with a small daily check that tells you when your speed changes | ⌃⌥K |
 
-Everything runs on the Mac. Text recognition, speech and translation use
-Apple's on-device frameworks; nothing is uploaded.
+Everything runs on the Mac. Text and QR code recognition, speech, translation
+and file conversion use Apple's on-device frameworks; nothing is uploaded.
 
 ### A look
 

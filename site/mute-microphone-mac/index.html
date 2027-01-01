@@ -40,13 +40,13 @@
       button_location: a.getAttribute('data-dl') || 'other',
       link_type: file ? 'file' : 'download_page',
       file_name: file ? new URL(a.href, location.href).pathname.split('/').pop() : '(download page)',
-      app_version: a.getAttribute('data-v') || '0.2.4',
+      app_version: a.getAttribute('data-v') || '0.2.5',
       link_url: a.href,
       transport_type: 'beacon'
     });
   }, true);
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Mute your Mac's microphone, everywhere at once", "description": "Mute your Mac's microphone for every app at once, not only in one call. The built-in ways, each call app's shortcut, and a mute button beside the volume.", "dateModified": "2026-12-25", "mainEntityOfPage": "https://eddeh.app/mute-microphone-mac/", "image": "https://eddeh.app/img/levels-tile.png", "author": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}, "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Mute your Mac's microphone, everywhere at once", "description": "Mute your Mac's microphone for every app at once, not only in one call. The built-in ways, each call app's shortcut, and a mute button beside the volume.", "dateModified": "2026-12-28", "mainEntityOfPage": "https://eddeh.app/mute-microphone-mac/", "image": "https://eddeh.app/img/levels-tile.png", "author": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}, "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I mute my microphone on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "For every app: System Settings, Sound, Input, and drag Input volume to the left, or click the microphone button in Eddeh's panel. In a call, use the app's own mute."}}, {"@type": "Question", "name": "Is there a keyboard shortcut to mute the microphone on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Not one built into macOS. Call apps have their own: ⌘⇧A in Zoom, ⌘D in Google Meet and ⌘⇧M in Teams."}}, {"@type": "Question", "name": "How do I know if my microphone is on?", "acceptedAnswer": {"@type": "Answer", "text": "An orange dot in the menu bar means an app is using it. Control Center names the app."}}, {"@type": "Question", "name": "Does muting in Eddeh mute me in Zoom?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The microphone itself is muted, so every app gets silence. Zoom's own button will still show you as unmuted."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "Volume and microphone", "item": "https://eddeh.app/mute-microphone-mac/"}]}</script>
 </head>
@@ -59,7 +59,7 @@
   </a>
   <nav class="nav" aria-label="Site">
     <a class="by" href="https://gapslabs.co/">by gaps labs</a>
-    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.4</span></a>
+    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.5</span></a>
   </nav>
 </header>
 
@@ -75,7 +75,7 @@
     <aside class="side">
       <div class="side-box">
         <p class="side-label">In Eddeh</p><p class="side-name">Volume and microphone</p><p class="side-card">A slider for the volume and one for the microphone, each with a mute button.</p>
-        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.4</span></a></p>
+        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.5</span></a></p>
         <p class="req">Free, always · macOS 13 or later, Apple silicon</p>
       </div>
       <nav class="toc" aria-label="On this page">
@@ -100,7 +100,7 @@
     <div class="table"><table><thead><tr><th>App</th><th>Mute and unmute</th></tr></thead><tbody><tr><td>Zoom</td><td>⌘⇧A</td></tr><tr><td>Google Meet</td><td>⌘D</td></tr><tr><td>Microsoft Teams</td><td>⌘⇧M</td></tr><tr><td>FaceTime</td><td>The microphone button in the call&#x27;s controls</td></tr></tbody></table></div>
     <p>These mute you inside that app. The app has to be in front for its shortcut to work, and other apps still hear the microphone. Shortcuts change now and then, so check the app&#x27;s own help if one doesn&#x27;t answer.</p>
     <h2 id="mute-buttons-in-eddeh">Mute buttons in Eddeh</h2>
-    <p>Eddeh&#x27;s panel has a Brightness and sound tile. The volume slider is always there; rest the pointer on the tile and the microphone&#x27;s slider appears under it.</p>
+    <p>Eddeh&#x27;s panel has a Brightness and sound tile. The volume slider and the microphone&#x27;s slider are in it, one under the other.</p>
     <figure class="shot-app"><img src="../img/levels-tile.png" alt="The Brightness and sound tile with four sliders: two screens, the volume with a speaker button and the microphone with a microphone button" width="241" height="151" loading="lazy"><figcaption>Volume is the second slider and the microphone the fourth. The glyph before each is its mute button.</figcaption></figure>
     <ul><li>Click the speaker to mute the sound, or the microphone to mute the microphone. Click again to unmute.</li><li>Muted, the glyph is struck through and the slider fades. The knob stays where it was, so unmuting brings back the same level.</li><li>Dragging a muted slider up unmutes it, the way the volume keys do.</li><li>Each slider&#x27;s tooltip names the device it controls, such as MacBook Pro Speakers or an external microphone.</li></ul>
     <h2 id="what-muting-here-means">What muting here means</h2>

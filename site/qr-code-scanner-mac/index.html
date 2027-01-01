@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan a QR code on your Mac screen, or make one | Eddeh</title>
+<meta name="description" content="Read any QR code on your Mac screen with one hotkey, no phone needed. Or make a QR code from a link, text or your Wi-Fi network. On your Mac, free.">
+<link rel="canonical" href="https://eddeh.app/qr-code-scanner-mac/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eddeh">
+<meta property="og:title" content="Scan a QR code on your Mac screen, or make one | Eddeh">
+<meta property="og:description" content="Read any QR code on your Mac screen with one hotkey, no phone needed. Or make a QR code from a link, text or your Wi-Fi network. On your Mac, free.">
+<meta property="og:url" content="https://eddeh.app/qr-code-scanner-mac/">
+<meta property="og:image" content="https://eddeh.app/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script id="counterscale-script" data-site-id="eddeh" src="https://analytics.gapsinc.xyz/tracker.js" defer></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YEZ688CTXP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YEZ688CTXP');
+  // download_click: every click on a Download button. link_type "file" is
+  // the DMG itself (the download page's button and its table of releases),
+  // "download_page" a click through to eddeh.app/download/.
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var file = /\.dmg([?#]|$)/i.test(href);
+    if (!file && !/(^|\/)download\/?([?#]|$)/.test(href)) return;
+    gtag('event', 'download_click', {
+      button_location: a.getAttribute('data-dl') || 'other',
+      link_type: file ? 'file' : 'download_page',
+      file_name: file ? new URL(a.href, location.href).pathname.split('/').pop() : '(download page)',
+      app_version: a.getAttribute('data-v') || '0.2.5',
+      link_url: a.href,
+      transport_type: 'beacon'
+    });
+  }, true);
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Read and make QR codes on your Mac", "description": "Read any QR code on your Mac screen with one hotkey, no phone needed. Or make a QR code from a link, text or your Wi-Fi network. On your Mac, free.", "dateModified": "2027-01-01", "mainEntityOfPage": "https://eddeh.app/qr-code-scanner-mac/", "image": "https://eddeh.app/img/qr.png", "author": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}, "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I scan a QR code on my Mac screen?", "acceptedAnswer": {"@type": "Answer", "text": "Press ⌃⌥J in Eddeh. It reads every QR code on your screens and copies what it holds."}}, {"@type": "Question", "name": "Is anything uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Eddeh reads the screen with Apple's Vision framework on your Mac, and the codes it reads are never saved to disk."}}, {"@type": "Question", "name": "How do I make a QR code on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Open QR in Eddeh's Tools tile, type a link or text, and copy or save the code. For Wi-Fi, choose Wi-Fi and the network is filled in."}}, {"@type": "Question", "name": "How do I share my Wi-Fi password with a QR code?", "acceptedAnswer": {"@type": "Answer", "text": "In Eddeh's QR panel choose Wi-Fi, click Fill In Saved, and let guests scan the code with their phone's camera."}}, {"@type": "Question", "name": "Does Eddeh open the link in a QR code?", "acceptedAnswer": {"@type": "Answer", "text": "Not by itself. It copies the link and shows it; you click to open it."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "QR codes", "item": "https://eddeh.app/qr-code-scanner-mac/"}]}</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="Eddeh home">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" width="7" height="7" rx="1.8" fill="#33a6ff"/><rect y="9" width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" y="9" width="7" height="7" rx="1.8" fill="currentColor"/></svg>
+    Eddeh
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a class="by" href="https://gapslabs.co/">by gaps labs</a>
+    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.5</span></a>
+  </nav>
+</header>
+
+<main class="tool article">
+  <header>
+    <ol class="crumbs"><li><a href="../">Eddeh</a></li><li>QR codes</li></ol>
+    <h1>Read and make QR codes on your Mac</h1>
+    <p class="lede">Press ⌃⌥J and Eddeh reads every QR code on your screens: in a PDF, a web page, a video call or a picture someone sent you. A link is copied, a Wi-Fi code gives you its password, and anything else is copied as text. You don&#x27;t need to hold your phone up to your own screen.</p>
+    <p class="lede">The same panel makes codes: type a link or some text, or pick your Wi-Fi network, and you get a QR code to copy, save or drag into a slide. Everything happens on your Mac.</p>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="side-box">
+        <p class="side-label">In Eddeh</p><p class="side-name">QR codes</p><p class="keys"><kbd>⌃⌥J</kbd></p><p class="side-card">Read a QR code on your screen with one key, or make one from a link, some text or your Wi-Fi.</p>
+        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.5</span></a></p>
+        <p class="req">Free, always · macOS 13 or later, Apple silicon</p>
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <p class="side-label">On this page</p>
+        <ol>
+        <li><a href="#how-to-scan-a-qr-code-on-your-screen">How to scan a QR code on your screen</a></li>
+        <li><a href="#what-happens-with-what-it-reads">What happens with what it reads</a></li>
+        <li><a href="#how-to-make-a-qr-code">How to make a QR code</a></li>
+        <li><a href="#a-qr-code-for-your-wi-fi">A QR code for your Wi-Fi</a></li>
+        <li><a href="#private-by-design">Private by design</a></li>
+        <li><a href="#questions">Common questions</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <article class="body">
+    <h2 id="how-to-scan-a-qr-code-on-your-screen">How to scan a QR code on your screen</h2>
+    <ol><li>Make sure the code is visible on any of your screens.</li><li>Press ⌃⌥J, or click QR in the Tools tile of Eddeh&#x27;s panel and then Scan the Screen.</li><li>If there is one code, it is used at once. The confirmation at the top of the screen says what was copied.</li><li>If there are several, the panel opens with each one, with Copy and Open.</li></ol>
+    <figure class="shot-app"><img src="../img/qr.png" alt="Eddeh&#x27;s QR panel with Scan the Screen and Scan an Area, and a QR code made from the link eddeh.app with Copy and Save" width="500" height="330" loading="lazy"><figcaption>The QR panel: scan the screen or an area, or make a code. Here, the code for eddeh.app.</figcaption></figure>
+    <p>If the code is very small or half hidden, click Scan an Area and drag a rectangle around it, as for a screenshot.</p>
+    <h2 id="what-happens-with-what-it-reads">What happens with what it reads</h2>
+    <div class="table"><table><thead><tr><th>The code holds</th><th>Eddeh</th></tr></thead><tbody><tr><td>A link</td><td>Copies it. It never opens a link by itself: click the confirmation to open it.</td></tr><tr><td>A Wi-Fi network</td><td>Copies the password, kept out of the clipboard history and cleared after a minute.</td></tr><tr><td>An email address or a phone number</td><td>Copies the address or the number.</td></tr><tr><td>Anything else</td><td>Copies the text.</td></tr></tbody></table></div>
+    <p>QR codes, micro QR codes and Aztec codes are all read. The last codes you read are listed in the panel under Read Lately, kept in memory only and gone when Eddeh quits, since a Wi-Fi code holds a password.</p>
+    <p class="tip">A link from a QR code can go anywhere. Eddeh shows you the address before you open it, so look at it first.</p>
+    <h2 id="how-to-make-a-qr-code">How to make a QR code</h2>
+    <ol><li>Click QR in the Tools tile.</li><li>Under Make a QR Code, choose Link or Text and type or paste. A link you just copied is filled in for you.</li><li>The code appears as you type. Click Copy to put it on the clipboard as a picture, or Save to put a PNG in Downloads, or drag it straight into a document, a slide or a chat.</li></ol>
+    <p>Codes are black on white with a clear margin, so phones read them easily, even printed. A text too long for one code (about 2,900 characters) is refused, with a note.</p>
+    <h2 id="a-qr-code-for-your-wi-fi">A QR code for your Wi-Fi</h2>
+    <p>Choose Wi-Fi to make a code that guests scan to join your network without typing the password. The network your Mac is on is filled in, and your other saved networks are in the menu beside it.</p>
+    <ul><li>Type the password, or click Fill In Saved to use the one your Mac remembers. macOS asks for your Mac&#x27;s password before it hands it over.</li><li>Pick the security (WPA, WEP or none) and whether the network is hidden.</li><li>Print it, or keep it on a tablet by the door.</li></ul>
+    <h2 id="private-by-design">Private by design</h2>
+    <p>The screen is read with Apple&#x27;s Vision framework on your Mac. Nothing is uploaded, and the codes you read are never written to disk. Reading the screen needs Screen Recording permission, the same as screenshots; making codes needs none.</p>
+
+    <h2 id="questions">Common questions</h2>
+    <div class="faq">
+      <div><h3>How do I scan a QR code on my Mac screen?</h3><p>Press ⌃⌥J in Eddeh. It reads every QR code on your screens and copies what it holds.</p></div>
+      <div><h3>Is anything uploaded?</h3><p>No. Eddeh reads the screen with Apple&#x27;s Vision framework on your Mac, and the codes it reads are never saved to disk.</p></div>
+      <div><h3>How do I make a QR code on a Mac?</h3><p>Open QR in Eddeh&#x27;s Tools tile, type a link or text, and copy or save the code. For Wi-Fi, choose Wi-Fi and the network is filled in.</p></div>
+      <div><h3>How do I share my Wi-Fi password with a QR code?</h3><p>In Eddeh&#x27;s QR panel choose Wi-Fi, click Fill In Saved, and let guests scan the code with their phone&#x27;s camera.</p></div>
+      <div><h3>Does Eddeh open the link in a QR code?</h3><p>Not by itself. It copies the link and shows it; you click to open it.</p></div>
+    </div>
+    </article>
+  </div>
+
+  <section class="keep">
+    <h2>Keep reading</h2>
+    <ul class="cards">
+      <li><a href="../copy-text-from-screen/"><b>Text from the screen</b><span>Drag over anything on screen and copy its text, with headings, lists and tables kept.</span></a></li>
+      <li><a href="../send-files/"><b>Send files</b><span>Send files to any phone or computer on your network. They scan a code and download; no app needed.</span></a></li>
+      <li><a href="../remove-tracking-from-links/"><b>Clean link</b><span>Take the tracking parts out of a link you copied, such as utm_source and fbclid, before you share it.</span></a></li>
+      <li><a href="../screenshot-app/"><b>Screenshots</b><span>Capture an area, a window or the whole screen. Every shot is copied and kept in a history.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="../">eddeh.app</a>
+  <span>© 2026 gaps labs</span>
+</footer>
+
+</body>
+</html>

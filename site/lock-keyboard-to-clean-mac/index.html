@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lock your Mac keyboard to clean it | Eddeh</title>
+<meta name="description" content="Lock your MacBook&#x27;s keyboard for a minute while you wipe it, so nothing types or changes. Unlock with the pointer at any time; it ends by itself. Free.">
+<link rel="canonical" href="https://eddeh.app/lock-keyboard-to-clean-mac/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eddeh">
+<meta property="og:title" content="Lock your Mac keyboard to clean it | Eddeh">
+<meta property="og:description" content="Lock your MacBook&#x27;s keyboard for a minute while you wipe it, so nothing types or changes. Unlock with the pointer at any time; it ends by itself. Free.">
+<meta property="og:url" content="https://eddeh.app/lock-keyboard-to-clean-mac/">
+<meta property="og:image" content="https://eddeh.app/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script id="counterscale-script" data-site-id="eddeh" src="https://analytics.gapsinc.xyz/tracker.js" defer></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YEZ688CTXP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YEZ688CTXP');
+  // download_click: every click on a Download button. link_type "file" is
+  // the DMG itself (the download page's button and its table of releases),
+  // "download_page" a click through to eddeh.app/download/.
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var file = /\.dmg([?#]|$)/i.test(href);
+    if (!file && !/(^|\/)download\/?([?#]|$)/.test(href)) return;
+    gtag('event', 'download_click', {
+      button_location: a.getAttribute('data-dl') || 'other',
+      link_type: file ? 'file' : 'download_page',
+      file_name: file ? new URL(a.href, location.href).pathname.split('/').pop() : '(download page)',
+      app_version: a.getAttribute('data-v') || '0.2.5',
+      link_url: a.href,
+      transport_type: 'beacon'
+    });
+  }, true);
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Lock the keyboard while you clean it", "description": "Lock your MacBook's keyboard for a minute while you wipe it, so nothing types or changes. Unlock with the pointer at any time; it ends by itself. Free.", "dateModified": "2027-01-01", "mainEntityOfPage": "https://eddeh.app/lock-keyboard-to-clean-mac/", "image": "https://eddeh.app/img/clean-keys.png", "author": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}, "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I lock my Mac keyboard to clean it?", "acceptedAnswer": {"@type": "Answer", "text": "macOS has no switch for it. In Eddeh, click Clean keys in the Tools tile; every key is held back for a minute and the pointer unlocks it."}}, {"@type": "Question", "name": "Can I clean my MacBook keyboard while it's on?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with the keyboard locked. Otherwise shut it down or lock the screen first."}}, {"@type": "Question", "name": "What if I get stuck?", "acceptedAnswer": {"@type": "Answer", "text": "You can't: it unlocks with the pointer at any time, by itself after a minute, and as soon as the Mac sleeps or locks."}}, {"@type": "Question", "name": "Does it lock the trackpad?", "acceptedAnswer": {"@type": "Answer", "text": "No. The trackpad and mouse stay on so you can unlock."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "Clean keys", "item": "https://eddeh.app/lock-keyboard-to-clean-mac/"}]}</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="Eddeh home">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" width="7" height="7" rx="1.8" fill="#33a6ff"/><rect y="9" width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" y="9" width="7" height="7" rx="1.8" fill="currentColor"/></svg>
+    Eddeh
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a class="by" href="https://gapslabs.co/">by gaps labs</a>
+    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.5</span></a>
+  </nav>
+</header>
+
+<main class="tool article">
+  <header>
+    <ol class="crumbs"><li><a href="../">Eddeh</a></li><li>Clean keys</li></ol>
+    <h1>Lock the keyboard while you clean it</h1>
+    <p class="lede">Wiping a MacBook&#x27;s keyboard while it&#x27;s on types gibberish, changes the volume and brightness, and can press shortcuts you&#x27;d rather not. Click Clean keys and Eddeh holds back every key for a minute while you wipe.</p>
+    <p class="lede">The screens darken with a countdown so you know it&#x27;s on. Unlock with the pointer whenever you&#x27;re done, or let it end by itself.</p>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="side-box">
+        <p class="side-label">In Eddeh</p><p class="side-name">Clean keys</p><p class="side-card">Lock the keyboard for a minute while you wipe it. Nothing you press types. The pointer unlocks it.</p>
+        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.5</span></a></p>
+        <p class="req">Free, always · macOS 13 or later, Apple silicon</p>
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <p class="side-label">On this page</p>
+        <ol>
+        <li><a href="#how-to-clean-your-keyboard">How to clean your keyboard</a></li>
+        <li><a href="#you-can-t-lock-yourself-out">You can&#x27;t lock yourself out</a></li>
+        <li><a href="#what-it-can-t-hold-back">What it can&#x27;t hold back</a></li>
+        <li><a href="#permission">Permission</a></li>
+        <li><a href="#cleaning-a-macbook-keyboard">Cleaning a MacBook keyboard</a></li>
+        <li><a href="#questions">Common questions</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <article class="body">
+    <h2 id="how-to-clean-your-keyboard">How to clean your keyboard</h2>
+    <ol><li>Click Clean keys in the Tools tile of Eddeh&#x27;s panel.</li><li>The screens darken and say &quot;Keyboard locked&quot; with the time left.</li><li>Wipe the keys. Nothing you press types, and the brightness, volume and media keys do nothing either.</li><li>Click Unlock when you&#x27;re done, or wait for it to unlock itself after a minute.</li></ol>
+    <figure class="shot-app"><img src="../img/clean-keys.png" alt="A darkened screen with a card that says Keyboard locked, Wipe away. Nothing you press will type, Unlocks by itself in 0:52, and buttons 1 more minute and Unlock" width="720" height="480" loading="lazy"><figcaption>What every screen shows while the keys are locked.</figcaption></figure>
+    <p>Need longer? Click 1 more minute, up to five minutes in all. When it unlocks, Eddeh tells you if Caps Lock was switched on or off while you wiped.</p>
+    <p class="tip">The trackpad and mouse stay on, so you can always click Unlock. If you wipe the trackpad too, do it last, after you unlock.</p>
+    <h2 id="you-can-t-lock-yourself-out">You can&#x27;t lock yourself out</h2>
+    <ul><li>The pointer always unlocks it, with the Unlock button on the screen.</li><li>It always ends by itself, after a minute or the time you added.</li><li>It ends at once when the Mac sleeps, the screen locks or the screen saver starts, so a password prompt always gets your keys.</li><li>Quitting Eddeh ends it too.</li></ul>
+    <h2 id="what-it-can-t-hold-back">What it can&#x27;t hold back</h2>
+    <p>The power button, Touch ID and ⌘⌥Esc (Force Quit) belong to macOS and always work. Caps Lock&#x27;s light still toggles, since the keyboard does that itself. Wipe gently around the power button.</p>
+    <p>There is no hotkey on purpose: a key would be the first thing a wipe presses.</p>
+    <h2 id="permission">Permission</h2>
+    <p>Holding back keys needs Accessibility permission, the same one Eddeh uses to paste for you. Eddeh explains it before macOS asks.</p>
+    <h2 id="cleaning-a-macbook-keyboard">Cleaning a MacBook keyboard</h2>
+    <p>Apple&#x27;s advice for cleaning a Mac: a soft, lint-free cloth, slightly damp, or a 70% isopropyl alcohol wipe. Never spray anything straight onto the keys, and keep moisture out of the openings.</p>
+
+    <h2 id="questions">Common questions</h2>
+    <div class="faq">
+      <div><h3>How do I lock my Mac keyboard to clean it?</h3><p>macOS has no switch for it. In Eddeh, click Clean keys in the Tools tile; every key is held back for a minute and the pointer unlocks it.</p></div>
+      <div><h3>Can I clean my MacBook keyboard while it&#x27;s on?</h3><p>Yes, with the keyboard locked. Otherwise shut it down or lock the screen first.</p></div>
+      <div><h3>What if I get stuck?</h3><p>You can&#x27;t: it unlocks with the pointer at any time, by itself after a minute, and as soon as the Mac sleeps or locks.</p></div>
+      <div><h3>Does it lock the trackpad?</h3><p>No. The trackpad and mouse stay on so you can unlock.</p></div>
+    </div>
+    </article>
+  </div>
+
+  <section class="keep">
+    <h2>Keep reading</h2>
+    <ul class="cards">
+      <li><a href="../keep-mac-awake/"><b>Keep awake</b><span>Keep your Mac from sleeping for a while, while an app runs, or on a schedule.</span></a></li>
+      <li><a href="../mac-utilities-in-one-app/"><b>Mac utilities in one app</b><span>The small Mac utilities people install one by one, and how one menu bar app keeps screenshots, clipboard history, a color picker and more together.</span></a></li>
+      <li><a href="../external-monitor-brightness/"><b>Display brightness</b><span>One slider for every screen, external monitors included, and the brightness keys can follow your pointer.</span></a></li>
+      <li><a href="../cpu-memory-monitor/"><b>Activity</b><span>CPU, memory, disk, battery and internet at a glance, and every app and process with Quit and Force Quit.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="../">eddeh.app</a>
+  <span>© 2026 gaps labs</span>
+</footer>
+
+</body>
+</html>

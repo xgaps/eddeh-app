@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uninstall apps on Mac completely, with their leftovers | Eddeh</title>
+<meta name="description" content="Uninstall a Mac app with the caches, settings and support files it left in your Library. See every piece and its size first. All goes to the Trash.">
+<link rel="canonical" href="https://eddeh.app/uninstall-apps-mac/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eddeh">
+<meta property="og:title" content="Uninstall apps on Mac completely, with their leftovers | Eddeh">
+<meta property="og:description" content="Uninstall a Mac app with the caches, settings and support files it left in your Library. See every piece and its size first. All goes to the Trash.">
+<meta property="og:url" content="https://eddeh.app/uninstall-apps-mac/">
+<meta property="og:image" content="https://eddeh.app/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script id="counterscale-script" data-site-id="eddeh" src="https://analytics.gapsinc.xyz/tracker.js" defer></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YEZ688CTXP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YEZ688CTXP');
+  // download_click: every click on a Download button. link_type "file" is
+  // the DMG itself (the download page's button and its table of releases),
+  // "download_page" a click through to eddeh.app/download/.
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var file = /\.dmg([?#]|$)/i.test(href);
+    if (!file && !/(^|\/)download\/?([?#]|$)/.test(href)) return;
+    gtag('event', 'download_click', {
+      button_location: a.getAttribute('data-dl') || 'other',
+      link_type: file ? 'file' : 'download_page',
+      file_name: file ? new URL(a.href, location.href).pathname.split('/').pop() : '(download page)',
+      app_version: a.getAttribute('data-v') || '0.2.5',
+      link_url: a.href,
+      transport_type: 'beacon'
+    });
+  }, true);
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Uninstall a Mac app with everything it left behind", "description": "Uninstall a Mac app with the caches, settings and support files it left in your Library. See every piece and its size first. All goes to the Trash.", "dateModified": "2027-01-01", "mainEntityOfPage": "https://eddeh.app/uninstall-apps-mac/", "image": "https://eddeh.app/hero.jpg", "author": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}, "publisher": {"@type": "Organization", "@id": "https://gapslabs.co/#organization", "name": "gaps labs", "url": "https://gapslabs.co/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I uninstall an app completely on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Quit it, drag it from Applications to the Trash, then remove its folders from ~/Library. Eddeh's Uninstall finds those folders for you and moves them with the app."}}, {"@type": "Question", "name": "Does dragging an app to the Trash uninstall it?", "acceptedAnswer": {"@type": "Answer", "text": "It removes the app, but its caches, settings and support files stay in your Library."}}, {"@type": "Question", "name": "Is it safe?", "acceptedAnswer": {"@type": "Answer", "text": "Eddeh shows every piece first, leaves shared and system folders alone, and moves everything to the Trash, with Undo."}}, {"@type": "Question", "name": "Can I keep the app and clear only its leftovers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Untick the app itself, and only what you tick goes."}}, {"@type": "Question", "name": "Can it remove apps that came with macOS?", "acceptedAnswer": {"@type": "Answer", "text": "No. macOS protects its own apps, and Eddeh doesn't offer them."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eddeh", "item": "https://eddeh.app/"}, {"@type": "ListItem", "position": 2, "name": "Uninstall apps", "item": "https://eddeh.app/uninstall-apps-mac/"}]}</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="Eddeh home">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" width="7" height="7" rx="1.8" fill="#33a6ff"/><rect y="9" width="7" height="7" rx="1.8" fill="currentColor"/><rect x="9" y="9" width="7" height="7" rx="1.8" fill="currentColor"/></svg>
+    Eddeh
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a class="by" href="https://gapslabs.co/">by gaps labs</a>
+    <a class="pill dark" href="../download/" data-dl="top_bar">Download <span class="v">0.2.5</span></a>
+  </nav>
+</header>
+
+<main class="tool article">
+  <header>
+    <ol class="crumbs"><li><a href="../">Eddeh</a></li><li>Uninstall apps</li></ol>
+    <h1>Uninstall a Mac app with everything it left behind</h1>
+    <p class="lede">Dragging an app to the Trash removes the app, but not the folders it made: caches, settings, saved data and helpers in your Library, sometimes gigabytes of them. Eddeh finds those, shows you every piece with its size, and moves what you tick to the Trash with the app.</p>
+    <p class="lede">Nothing is deleted without you seeing it first, and everything goes to the Trash, so you can put it back.</p>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="side-box">
+        <p class="side-label">In Eddeh</p><p class="side-name">Uninstall apps</p><p class="side-card">Remove an app with what it left behind: caches, settings and support files, shown first, all to the Trash.</p>
+        <p><a class="soon" href="../download/" data-dl="side_box">Download for Mac <span class="v">0.2.5</span></a></p>
+        <p class="req">Free, always · macOS 13 or later, Apple silicon</p>
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <p class="side-label">On this page</p>
+        <ol>
+        <li><a href="#how-to-uninstall-an-app">How to uninstall an app</a></li>
+        <li><a href="#what-it-finds">What it finds</a></li>
+        <li><a href="#what-it-leaves-alone">What it leaves alone</a></li>
+        <li><a href="#undo">Undo</a></li>
+        <li><a href="#questions">Common questions</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <article class="body">
+    <h2 id="how-to-uninstall-an-app">How to uninstall an app</h2>
+    <ol><li>Open Storage: click Disk in the Resources tile of Eddeh&#x27;s panel, or press ⌃⌥M and click Storage.</li><li>Right-click the app in What Takes the Space and choose Uninstall, or click Uninstall an App and pick any app in Applications.</li><li>Look at the list. Every piece shows where it is and how big it is. Untick anything you want to keep.</li><li>Click Move to the Trash, which shows how much it frees. The ticked pieces go to the Trash, the app last.</li></ol>
+    <p>If the app is open, Eddeh says so and offers to quit it first. It never removes an app while it runs.</p>
+    <h2 id="what-it-finds">What it finds</h2>
+    <div class="table"><table><thead><tr><th>Where</th><th>What it is</th><th>Ticked</th></tr></thead><tbody><tr><td>~/Library/Application Support</td><td>The app&#x27;s data</td><td>Yes</td></tr><tr><td>~/Library/Caches, Logs, HTTPStorages, WebKit</td><td>Caches, logs and website data</td><td>Yes</td></tr><tr><td>~/Library/Preferences, Saved Application State</td><td>Settings and open windows</td><td>Yes</td></tr><tr><td>~/Library/LaunchAgents</td><td>Helpers that start when you log in (stopped first)</td><td>Yes</td></tr><tr><td>~/Library/Containers, Group Containers</td><td>Sandboxed data, with Full Disk Access</td><td>Yes</td></tr><tr><td>Hidden folders in your home, such as ~/.config</td><td>Settings that another tool may share</td><td>No</td></tr></tbody></table></div>
+    <p>Eddeh matches the app&#x27;s own ID and names, so it finds Google Chrome&#x27;s folders without taking those of Chrome Canary, and leaves a maker&#x27;s shared folder alone while another of its apps is still installed.</p>
+    <h2 id="what-it-leaves-alone">What it leaves alone</h2>
+    <ul><li>macOS&#x27;s own apps, which can&#x27;t be removed, and Eddeh itself.</li><li>Folders shared by a maker&#x27;s apps, such as Adobe&#x27;s or Google&#x27;s, and anything another installed app also uses.</li><li>iCloud Drive, where the Trash would delete from the cloud too.</li><li>Files in the Mac&#x27;s main Library, which need an administrator: Eddeh names them and leaves them.</li></ul>
+    <p>Without Full Disk Access, macOS keeps apps out of the Containers folders, so Eddeh says they stay rather than asking. Turn Eddeh on under Full Disk Access in System Settings to include them.</p>
+    <h2 id="undo">Undo</h2>
+    <p>Changed your mind? Click Undo while the result is showing, and every piece goes back where it was. After that, the pieces are in the Trash, where Put Back works too, until you empty it.</p>
+    <p>If macOS stops the move (App Management protects some apps, and some App Store apps belong to the system), Eddeh says so and opens the right setting or shows the app in the Finder.</p>
+
+    <h2 id="questions">Common questions</h2>
+    <div class="faq">
+      <div><h3>How do I uninstall an app completely on a Mac?</h3><p>Quit it, drag it from Applications to the Trash, then remove its folders from ~/Library. Eddeh&#x27;s Uninstall finds those folders for you and moves them with the app.</p></div>
+      <div><h3>Does dragging an app to the Trash uninstall it?</h3><p>It removes the app, but its caches, settings and support files stay in your Library.</p></div>
+      <div><h3>Is it safe?</h3><p>Eddeh shows every piece first, leaves shared and system folders alone, and moves everything to the Trash, with Undo.</p></div>
+      <div><h3>Can I keep the app and clear only its leftovers?</h3><p>Yes. Untick the app itself, and only what you tick goes.</p></div>
+      <div><h3>Can it remove apps that came with macOS?</h3><p>No. macOS protects its own apps, and Eddeh doesn&#x27;t offer them.</p></div>
+    </div>
+    </article>
+  </div>
+
+  <section class="keep">
+    <h2>Keep reading</h2>
+    <ul class="cards">
+      <li><a href="../mac-ssd-battery-health/"><b>Storage and battery health</b><span>SSD wear, what takes the space app by app, uninstalling an app with its leftovers, and battery capacity and cycles.</span></a></li>
+      <li><a href="../clear-system-data-mac/"><b>Clear System Data on a Mac</b><span>What System Data is on a Mac, what you can clear safely, what to leave alone, and why it grows past 100 GB. With a free app that shows it part by part.</span></a></li>
+      <li><a href="../cpu-memory-monitor/"><b>Activity</b><span>CPU, memory, disk, battery and internet at a glance, and every app and process with Quit and Force Quit.</span></a></li>
+      <li><a href="../mac-utilities-in-one-app/"><b>Mac utilities in one app</b><span>The small Mac utilities people install one by one, and how one menu bar app keeps screenshots, clipboard history, a color picker and more together.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="../">eddeh.app</a>
+  <span>© 2026 gaps labs</span>
+</footer>
+
+</body>
+</html>
